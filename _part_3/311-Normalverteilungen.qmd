@@ -3,12 +3,13 @@
 
 Die multivariate Normalverteilung ist die multivariate Generalisierung der
 univariaten Normalverteilung. Die Motivation für die verbreiteten
-Normalverteilungsannahmen in der probabilistischen Modellierung liegt bekanntermaßen
-im Zentralen Grenzwertsatz: In probabilistischen Modellen repräsentieren probabilistische
-Terme die Summation sehr vieler Zufallsvorgänge, die durch die deterministischen Bestandteile
-des jeweiligen Modells, also eine formalisierte wissenschaftliche Theorie, nicht
-erklärt werden. Nach dem Zentralen Grenzwertsatz ist die Summe dieser nicht erklärten
-Zufallsvorgänge dann aber gerade normalverteilt.
+Normalverteilungsannahmen in der probabilistischen Modellierung liegt
+bekanntermaßen im Zentralen Grenzwertsatz: In probabilistischen Modellen
+repräsentieren probabilistische Terme die Summation sehr vieler Zufallsvorgänge,
+die durch die deterministischen Bestandteile des jeweiligen Modells, also eine
+formalisierte wissenschaftliche Theorie, nicht erklärt werden. Der Zentrale
+Grenzwertsatz motiviert unter geeigneten Voraussetzungen eine näherungsweise
+Normalverteilung der Summe dieser nicht erklärten Zufallsvorgänge.
 
 Über diesen grundlegenden Aspekt hinaus hat die Normalverteilung viele günstige
 mathematische Eigenschaften, die ihren Einsatz in vielen Bereichen der probabilistischen
@@ -150,26 +151,26 @@ $\mu$ und $\Sigma$ der resultierenden bivariaten WDF aus.
 \tiny
 ```{r}
 # Parameterdefinitionen
-mu_1   = 5.0                                              # \mu_1
-mu_2   = 4.0                                              # \mu_2
-sig_1  = 1.5                                              # \sigma_1
-sig_2  = 1.0                                              # \sigma_2
-rho    = 0.9                                              # \rho
+mu_1   = 5.0                                               # \mu_1
+mu_2   = 4.0                                               # \mu_2
+sig_1  = 1.5                                               # \sigma_1
+sig_2  = 1.0                                               # \sigma_2
+rho    = 0.9                                               # \rho
 
 # Realisierungen der standardnormalverteilten ZVen
-n      = 100                                              # Anzahl Realisierungen
-zeta_1 = rnorm(n)                                         # \zeta_1 \sim N(0,1)
-zeta_2 = rnorm(n)                                         # \zeta_1 \sim N(0,1)
+n      = 100                                               # Anzahl Realisierungen
+zeta_1 = rnorm(n)                                          # \zeta_1 \sim N(0,1)
+zeta_2 = rnorm(n)                                          # \zeta_2 \sim N(0,1)
 
 # Evaluation von Realisierungen von \xi_1 und \xi_2
-xi_1   = sig_1*zeta_1 + mu_1                              # Realsierungen von zeta_1
-xi_2   = sig_2*(rho*zeta_1 + sqrt(1-rho^2)*zeta_2) + mu_2 # Realsierungen von zeta_2
+xi_1   = sig_1*zeta_1 + mu_1                               # Realisierungen von xi_1
+xi_2   = sig_2*(rho*zeta_1 + sqrt(1-rho^2)*zeta_2) + mu_2  # Realisierungen von xi_2
 
 # Parameter der gemeinsamen Verteilung von \xi_1 und \xi_2
-mu     = matrix(c(mu_1,                                   # \mu \in \mathbb{R}^2
+mu     = matrix(c(mu_1,                                    # \mu \in \mathbb{R}^2
                   mu_2),
                  nrow = 2, byrow = TRUE)
-Sigma  = matrix(c(sig_1^2        , rho*sig_1*sig_2,       # \Sigma \in \mathbb{R}^{2 x 2}
+Sigma  = matrix(c(sig_1^2        , rho*sig_1*sig_2,        # \Sigma \in \mathbb{R}^{2 x 2}
                  rho*sig_1*sig_2, sig_2^2),
                  nrow = 2, byrow = TRUE)
 print(mu)
@@ -242,12 +243,12 @@ $\xi$ sei ein $n$-dimensionaler Zufallsvektor mit Ergebnisraum $\mathbb{R}^n$ un
 \begin{equation}
 p : \mathbb{R}^n \to \mathbb{R}_{>0},\, x \mapsto p(x) := (2\pi)^{-\frac{n}{2}}|\Sigma|^{-\frac{1}{2}}\exp\left(-\frac{1}{2}(x-\mu)^T \Sigma^{-1} (x-\mu)\right).
 \end{equation}
-Dann sagen wird, dass $\xi$ einer *multivariaten (oder $n$-dimensionalen)
+Dann sagen wir, dass $\xi$ einer *multivariaten (oder $n$-dimensionalen)
 Normalverteilung* mit *Erwartungswertparameter* $\mu \in \mathbb{R}^n$ und
-positiv-definitem *Kovarianzmatrixparameter* $\Sigma \in \mathbb{R}^{n \times n}$
-unterliegt und nennen $\xi$ einen *(multivariat) normalverteilten Zufallsvektor*.
-Wir kürzen dies mit $\xi \sim N(\mu,\Sigma)$ ab. Die WDF eines multivariat
-normalverteilten Zufallsvektors bezeichnen wir mit
+positiv-definitem *Kovarianzmatrixparameter* $\Sigma \in \mathbb{R}^{n \times
+n}$ unterliegt und nennen $\xi$ einen *(multivariat) normalverteilten
+Zufallsvektor*. Wir kürzen dies mit $\xi \sim N(\mu,\Sigma)$ ab. Die WDF eines
+multivariat normalverteilten Zufallsvektors bezeichnen wir mit
 \begin{equation}
 N(x;\mu,\Sigma):= (2\pi)^{-\frac{n}{2}}|\Sigma|^{-\frac{1}{2}}\exp\left(-\frac{1}{2}(x-\mu)^T \Sigma^{-1} (x-\mu)\right).
 \end{equation}
@@ -286,9 +287,9 @@ xaxs        = "i",
 yaxs        = "i",
 font.main   = 1)
 
-# Ergebnisraumdefintion
+# Ergebnisraumdefinition
 x_min  = 0                                           # x_i Minimum
-x_max  = 2                                           # x_i Maxim
+x_max  = 2                                           # x_i Maximum
 x_res  = 1e3                                         # x_i Auflösung
 x_1    = seq(x_min, x_max, length.out = x_res)       # x_1 Raum
 x_2    = seq(x_min, x_max, length.out = x_res)       # x_2 Raum
@@ -304,7 +305,7 @@ S      = list(matrix(c(0.2,  0.15,  0.15, 0.2), 2),  # \Sigma in \mathbb{R}^{2 \
 i = 1
 for (Sigma in S){
 
-  # Wahrscheinlichkeitsdichtefunktionauswertung
+  # Wahrscheinlichkeitsdichtefunktionsauswertung
   p      = matrix(                                   # Matrixkonversion des von
                   dmvnorm(as.matrix(X), mu, Sigma),  # dmvnorm() ausgegebenen Vektors
                   nrow = x_res)
@@ -348,9 +349,9 @@ font.main   = 1,
 cex         = .9,
 cex.main    = 1)
 
-# Ergebnisraumdefintion
+# Ergebnisraumdefinition
 x_min  = -1                                          # x_i Minimum
-x_max  = 4                                           # x_i Maxim
+x_max  = 4                                           # x_i Maximum
 x_res  = 1e3                                         # x_i Auflösung
 x      = seq(x_min, x_max, length.out = x_res)       # x_1 Raum
 y      = seq(x_min, x_max, length.out = x_res)       # x_2 Raum
@@ -433,9 +434,9 @@ font.main   = 1,
 cex         = .8,
 cex.main    = 1)
 
-# Ergebnisraumdefintion
+# Ergebnisraumdefinition
 x_min  = 0                                           # x_i Minimum
-x_max  = 4                                           # x_i Maxim
+x_max  = 4                                           # x_i Maximum
 x_res  = 1e3                                         # x_i Auflösung
 x      = seq(x_min, x_max, length.out = x_res)       # x Raum
 y      = seq(x_min, x_max, length.out = x_res)       # y Raum
@@ -463,15 +464,15 @@ ylab      = TeX("$y$"),
 main      = TeX("$p(x,y) = N((x,y)^T; \\mu_{\\xi,\\upsilon},\\Sigma_{\\xi,\\upsilon})$"),
 nlevels   = 8)
 abline(1.5,0)
-abline(2.5,0)
+abline(2.8,0)
 text(3.5,1, TeX("$y = 1.5$"))
 text(3.5,3, TeX("$y = 2.8$"))
 mtext(LETTERS[1], adj=1, line=2, cex = 1.5, at = -.8)
 
-# Visualsierung bedingter Verteilung
+# Visualisierung bedingter Verteilung
 plot(
 x,
-dnorm(x, mu_x + Sigma[1,2]*(1/Sigma[2,2])*(1.5 - mu[2]),sqrt(Sigma[1,1] - Sigma[1,2]*(1/Sigma[2,2]*Sigma[2,1]))),
+dnorm(x, mu[1] + Sigma[1,2]*(1/Sigma[2,2])*(1.5 - mu[2]),sqrt(Sigma[1,1] - Sigma[1,2]*(1/Sigma[2,2]*Sigma[2,1]))),
 type = "l",
 xlim = c(x_min,x_max),
 ylim = c(0,2),
@@ -481,10 +482,10 @@ main = TeX("$p(x|y) = N(x; \\mu_{\\xi|\\upsilon},\\Sigma_{\\xi|\\upsilon})$"))
 text(3.5,1.8, TeX("$y = 1.5$"))
 mtext(LETTERS[2], adj=1, line=2, cex = 1.5, at = -.8)
 
-# Visualsierung bedingter Verteilung
+# Visualisierung bedingter Verteilung
 plot(
 x,
-dnorm(x, mu_x + Sigma[1,2]*(1/Sigma[2,2])*(2.8 - mu[2]),sqrt(Sigma[1,1] - Sigma[1,2]*(1/Sigma[2,2]*Sigma[2,1]))),
+dnorm(x, mu[1] + Sigma[1,2]*(1/Sigma[2,2])*(2.8 - mu[2]),sqrt(Sigma[1,1] - Sigma[1,2]*(1/Sigma[2,2]*Sigma[2,1]))),
 type = "l",
 xlim = c(x_min,x_max),
 ylim = c(0,2),
@@ -602,15 +603,15 @@ für alle $x = (x_1,...,x_n)^T \in \mathbb{R}^n$.
 
 :::{.proof}
 Wir zeigen die Identität der multivariaten WDF $N(x;\mu,\sigma^2 I_n)$ mit dem
-Produkt von $n$ univariaten WDFen $N(x_i;\mu_i,\sigma^2 I_n)$, wobei $\mu_i$
-der $i$te Eintrag von $\mu \in \mathbb{R}^n$ ist. Es ergibt sich
-\begin{align}
+Produkt von $n$ univariaten WDFen $N(x_i;\mu_i,\sigma^2)$, wobei $\mu_i$ der
+$i$te Eintrag von $\mu \in \mathbb{R}^n$ ist. Es ergibt sich
+\begin{equation}
 \begin{split}
 N\left(x;\mu,\sigma^{2}I_{n} \right)
 & = \left(2\pi \right)^{-\frac{n}{2}}
 	\left|\sigma^2 I_n \right|^{-\frac{1}{2}}
 	\exp\left(-\frac{1}{2}(x-\mu)^{T}(\sigma^2 I_n)^{-1}(x-\mu)\right)\\
-& = \left(\prod_{i=1}^n 2\pi ^{-\frac{1}{2}} \right)
+& = \left(\prod_{i=1}^n (2\pi)^{-\frac{1}{2}} \right)
 	\left(\sigma^2\right)^{-\frac{n}{2}}
 	\exp\left(-\frac{1}{2\sigma^2}(x-\mu)^{T}(x-\mu)\right) \\
 & = \left(\prod_{i=1}^n \left(2\pi\sigma^2 \right) ^{-\frac{1}{2}} \right)
@@ -621,22 +622,24 @@ N\left(x;\mu,\sigma^{2}I_{n} \right)
 	 				\exp\left(-\frac{1}{2\sigma^2} (x_i - \mu_i)^2\right) \\
 & = \prod_{i=1}^n N\left(x_i; \mu_i,\sigma^2\right).
 \end{split}
-\end{align}
+\end{equation}
 :::
 
-Einen Kovarianzmatrixparameter der Form $\Sigma = \sigma^2 I_n$ nennt man auch *sphärisch*,
-da die Isokonturen der WDF eines normalverteilten Zufallsvektors mit einem solchen
-Kovarianzmatrixparameter *Sphären* bilden (zum Beispiel Kreise bei $n = 2$ und
-Kugeln bei $n = 3$). Eine multivariate Normalverteilung mit sphärischem Kovarianzmatrixparameter
-nennt man entsprechend eine *sphärische Normalverteilung*. @thm-sphärizität besagt,
-dass die WDF eines $n$-dimensionalen normalverteilten Zufallsvektors mit
-sphärischem Kovarianzparameter der gemeinsamen WDF von $n$ unabhängigen
-univariat normalverteilten Zufallsvariablen entspricht und umgekehrt. Eine
-Realisierung eines $n$-dimensionalen normalverteilten Zufallsvektors entspricht
-also den Realisierungen von $n$ unabhängigen univariat normalverteilten Zufallsvariablen
-und umgekehrt. Man beachte, dass die Identität der Verteilungen der $\xi_i, i = 1,...,n$ hier
-nicht vorausgesetzt ist, insbesondere können sich ihre Erwartungswertparameter
-$\mu_i, i = 1,...,n$ explizit unterscheiden.
+Einen Kovarianzmatrixparameter der Form $\Sigma = \sigma^2 I_n$ nennt man auch
+*sphärisch*, da die Isokonturen der WDF eines normalverteilten Zufallsvektors
+mit einem solchen Kovarianzmatrixparameter *Sphären* bilden (zum Beispiel Kreise
+bei $n = 2$ und Kugeln bei $n = 3$). Eine multivariate Normalverteilung mit
+sphärischem Kovarianzmatrixparameter nennt man entsprechend eine *sphärische
+Normalverteilung*. @thm-sphärizität besagt, dass die WDF eines $n$-dimensionalen
+normalverteilten Zufallsvektors mit sphärischem Kovarianzparameter der
+gemeinsamen WDF von $n$ unabhängigen univariat normalverteilten Zufallsvariablen
+mit gleicher Varianz entspricht und umgekehrt. Eine Realisierung eines
+$n$-dimensionalen normalverteilten Zufallsvektors entspricht also den
+Realisierungen von $n$ unabhängigen univariat normalverteilten Zufallsvariablen
+mit gleicher Varianz und umgekehrt. Man beachte, dass die Identität der
+Verteilungen der $\xi_i, i = 1,...,n$ hier nicht vorausgesetzt ist, insbesondere
+können sich ihre Erwartungswertparameter $\mu_i, i = 1,...,n$ explizit
+unterscheiden.
 
 ## Marginale, bedingte und gemeinsame Verteilungen {#sec-marginale-bedingte-und-gemeinsame-verteilungen}
 
@@ -663,7 +666,7 @@ normalverteilter Zufallsvektor mit Erwartungswertparameter
 \mu_\zeta
 \end{matrix}\right) \in \mathbb{R}^n,
 \end{equation}
-mit $\mu_\upsilon \in \mathbb{R}^k$ and $\mu_\zeta \in \mathbb{R}^l$ und Kovarianzmatrixparameter
+mit $\mu_\upsilon \in \mathbb{R}^k$ und $\mu_\zeta \in \mathbb{R}^l$ und Kovarianzmatrixparameter
 \begin{equation}
 \Sigma =
 \left(\begin{matrix}
@@ -676,7 +679,7 @@ mit $\Sigma_{\upsilon\upsilon}  \in \mathbb{R}^{k \times k}$,
     $\Sigma_{\zeta\upsilon}     \in \mathbb{R}^{l \times k}$,
 und $\Sigma_{\zeta\zeta}        \in \mathbb{R}^{l \times l}$.
 Dann sind $\upsilon := (\xi_1,...,\xi_k)^T$ und $\zeta := (\xi_{k+1}, ...,\xi_n)^T$
-$k$- und $l$-dimensionale normalverteilte Zufallsvektoren, respektive, und es gilt
+normalverteilte Zufallsvektoren der Dimension $k$ bzw. $l$, und es gilt
 \begin{equation}
 \upsilon \sim N(\mu_\upsilon,\Sigma_{\upsilon\upsilon}) \mbox{ und } \zeta \sim N(\mu_\zeta,\Sigma_{\zeta\zeta}).
 \end{equation}
@@ -686,7 +689,7 @@ Die Marginalverteilungen einer multivariaten Normalverteilung sind also auch Nor
 und die Parameter der Marginalverteilungen ergeben sich aus den Parametern der gemeinsamen Verteilung.
 Für Beweise dieses Theorems verweisen wir auf @mardia1979 und @anderson2003.
 
-:::{exm-marginale-normalverteilungen}
+:::{#exm-marginale-normalverteilungen}
 ## Marginale Normalverteilungen
 
 @fig-marginale-normalverteilungen visualisiert @thm-marginale-normalverteilungen für den
@@ -722,9 +725,9 @@ font.main   = 1,
 cex         = 1,
 cex.main    = 1.2)
 
-# Ergebnisraumdefintion
+# Ergebnisraumdefinition
 x_min  = 0                                           # x_i Minimum
-x_max  = 3                                           # x_i Maxim
+x_max  = 3                                           # x_i Maximum
 x_res  = 1e3                                         # x_i Auflösung
 x_1    = seq(x_min, x_max, length.out = x_res)       # x_1 Raum
 x_2    = seq(x_min, x_max, length.out = x_res)       # x_2 Raum
@@ -772,7 +775,7 @@ for(i in 1:length(p_marg)){
 dev.off()
 ```
 
-![Marginale Verteilungen eines bivariaten normalverteilten Zufallsvektor.](./_figures/311-marginale-normalverteilungen){#fig-marginale-normalverteilungen fig-align="center" width=100%}
+![Marginale Verteilungen eines bivariat normalverteilten Zufallsvektors.](./_figures/311-marginale-normalverteilungen){#fig-marginale-normalverteilungen fig-align="center" width=100%}
 
 Mithilfe einer marginalen und einer bedingten multivariaten Normalverteilung
 lässt sich eine gemeinsame multivariate Normalverteilung konstruieren, deren
@@ -793,16 +796,19 @@ und $\upsilon$ sei ein $n$-dimensionaler bedingt normalverteilter Zufallsvektor 
 bedingter WDF
 \begin{equation}
 p_{\upsilon|\xi}(\cdot|x) : \mathbb{R}^n \to \mathbb{R}_{>0},\, y\mapsto
-p_{\upsilon|\xi}(y|x) := N(y;A\xi+b,\Sigma_{\upsilon\upsilon}) \mbox{ mit }
+p_{\upsilon|\xi}(y|x) := N(y;Ax+b,\Sigma_{\upsilon\upsilon}) \mbox{ mit }
 \Sigma_{\upsilon\upsilon} \in \mathbb{R}^{n\times n}.
 \end{equation}
+Die Matrizen $\Sigma_{\xi\xi}$ und $\Sigma_{\upsilon\upsilon}$ seien symmetrisch
+und positiv definit. Die bedingte Kovarianzmatrix $\Sigma_{\upsilon\upsilon}$
+sei unabhängig von $x$.
 Dann ist der $m+n$-dimensionale Zufallsvektor $(\xi,\upsilon)^T$ normalverteilt mit (gemeinsamer) WDF
 \begin{equation}\label{eq:gauss_joint}
 p_{\xi,\upsilon} : \mathbb{R}^{m+n} \to \mathbb{R}_{>0},\, \begin{pmatrix} x \\ y \end{pmatrix} \mapsto
 p_{\xi,\upsilon}\left(\begin{pmatrix} x \\ y \end{pmatrix}\right) = N\left(\begin{pmatrix} x \\ y \end{pmatrix};
 \mu_{\xi,\upsilon}, \Sigma_{\xi,\upsilon} \right),
 \end{equation}
-mit $\mu_{\xi,\upsilon} \in \mathbb{R}^{m+n}$ und $\Sigma_{\xi,\upsilon} \in \mathbb{R}^{m+n \times m+n}$ und insbesondere
+mit $\mu_{\xi,\upsilon} \in \mathbb{R}^{m+n}$ und $\Sigma_{\xi,\upsilon} \in \mathbb{R}^{(m+n) \times (m+n)}$ und insbesondere
 \begin{equation}
 \mu_{\xi,\upsilon} = \left( \begin{matrix} \mu_\xi \\ A\mu_\xi + b \end{matrix} \right)
 \mbox{ und }
@@ -816,16 +822,18 @@ Transformationen der Parameter der induzierenden marginalen und bedingten Vertei
 :::{#exm-gemeinsame-normalverteilungen}
 ## Gemeinsame Normalverteilungen
 
-@fig-gemeinsame-normalverteilungen visualisiert @thm-gemeinsame-normalverteilungen für den
-Fall $m := 1, n := 1, \mu_\xi := 1, \Sigma_{\xi\xi} := 0.2, A := 1, b := 1$ und
-$\Sigma_{\upsilon\upsilon} := 0.1$. @fig-gemeinsame-normalverteilungen A zeigt dabei
-die WDF der Zufallsvariable $\xi$,  @fig-gemeinsame-normalverteilungen B zeigt die
-WDF der bedingten Verteilung der Zufallsvariable  $\upsilon$ gegeben $\xi$ und
-@fig-marginale-normalverteilungen C schließlich zeigt die WDFen des induzierten bivariaten
-Zufallsvektors $(\xi,\upsilon)$.
+@fig-gemeinsame-normalverteilungen visualisiert
+@thm-gemeinsame-normalverteilungen für den Fall $m := 1, n := 1, \mu_\xi := 1,
+\Sigma_{\xi\xi} := 0.2, A := 1, b := 1$ und $\Sigma_{\upsilon\upsilon} := 0.1$.
+@fig-gemeinsame-normalverteilungen A zeigt dabei die WDF der Zufallsvariable
+$\xi$,  @fig-gemeinsame-normalverteilungen B zeigt die WDF der bedingten
+Verteilung der Zufallsvariable  $\upsilon$ gegeben $\xi$ und
+@fig-gemeinsame-normalverteilungen C schließlich zeigt die WDF des induzierten
+bivariaten Zufallsvektors $(\xi,\upsilon)$.
 :::
 
-![Gemeinsame Verteilungen einer marginalen und einer auf dieser bedingten normalverteilten Zufallsvariablen.](./_figures/311-gemeinsame-normalverteilungen){#fig-gemeinsame-normalverteilungen fig-align="center" width=100%}
+![Gemeinsame Verteilungen einer marginalen und einer auf dieser bedingten
+normalverteilten Zufallsvariablen.](./_figures/311-gemeinsame-normalverteilungen){#fig-gemeinsame-normalverteilungen fig-align="center" width=100%}
 
 Die Definition einer multivariaten Normalverteilung erlaubt es weiterhin, die
 bedingten Verteilungen aller Komponenten des entsprechenden Zufallsvektors direkt
@@ -870,8 +878,8 @@ Parametern der komplementären bedingten und marginalen Normalverteilungen besti
 :::{#exm-bedingte-normalverteilungen}
 ## Bedingte Normalverteilungen
 
-@fig-bedingte-normalverteilungen visualisiert @thm-bedingte-normalverteilungen für den Fall
-$m := 2, n := 1$,
+@fig-bedingte-normalverteilungen visualisiert @thm-bedingte-normalverteilungen
+für den Fall $m := 1, n := 1$,
 \begin{equation}
 \mu := \begin{pmatrix} 1 \\ 2 \end{pmatrix}
 \mbox{ und }
@@ -904,10 +912,11 @@ Dann gilt
 :::
 
 Nach @thm-invertierbare-lineare-transformation ergibt die invertierbare lineare
-Transformation eines multivariat normalverteilten Zuallsvektors also wiederum einen
-multivariat normalverteilten Zufallsvektor und die Parameter der Verteilung
-dieses normalverteilten Zufallsvektors ergeben sich aus den Parametern der Verteilung
-des ursprünglichen Zufallsvektors und der Transformationsmatrix.
+Transformation eines multivariat normalverteilten Zufallsvektors also wiederum
+einen multivariat normalverteilten Zufallsvektor und die Parameter der
+Verteilung dieses normalverteilten Zufallsvektors ergeben sich aus den
+Parametern der Verteilung des ursprünglichen Zufallsvektors und der
+Transformationsmatrix.
 
 
 :::{#exm-invertierbare-lineare-transformation-einer-bivariaten-normalverteilung}
@@ -924,7 +933,7 @@ der Erwartungswert- und Kovarianzmatrixparameter von $\xi$, respektive, und es s
 \begin{equation}
 A := \begin{pmatrix} -2 & 1 \\ - 1 & 2 \end{pmatrix}
 \end{equation}
-die Transformationsmatrix. Da $|A| = -3 \neq 0$ ist $A$ invertierbar und es
+die Transformationsmatrix. Da $|A| = -3 \neq 0$, ist $A$ invertierbar und es
 gilt nach @thm-invertierbare-lineare-transformation, dass
 \begin{equation}
 \zeta \sim N(\mu_\zeta,\Sigma_\zeta) \mbox{ mit }
@@ -1035,16 +1044,20 @@ linear-affinen Transformation wahr. Dies ist die Aussage folgenden zentralen The
 $\xi \sim N(\mu_\xi,\Sigma_\xi)$ sei ein normalverteilter $n$-dimensionaler Zufallsvektor
 und es sei
 \begin{equation}
-\zeta := Ax + b \mbox{ mit } A \in \mathbb{R}^{m \times n} \mbox{ und } b \in \mathbb{R}^m.
+\zeta := A\xi + b \mbox{ mit } A \in \mathbb{R}^{m \times n} \mbox{ und } b \in \mathbb{R}^m.
 \end{equation}
 Dann gilt
 \begin{equation}
 \zeta \sim N(\mu_\zeta, \Sigma_\zeta)
 \mbox{ mit }
-\mu_\zeta    = A\mu + b \in \mathbb{R}^m \mbox{ und }
-\Sigma_\zeta = A\Sigma A^T \in \mathbb{R}^{m \times m}.
+\mu_\zeta    = A\mu_\xi + b \in \mathbb{R}^m \mbox{ und }
+\Sigma_\zeta = A\Sigma_\xi A^T \in \mathbb{R}^{m \times m}.
 \end{equation}
 :::
+
+Die resultierende Normalverteilung kann degeneriert sein. Ist
+$\Sigma_\xi$ positiv definit, so ist $A\Sigma_\xi A^T$ genau dann positiv
+definit, wenn $A$ vollen Zeilenrang besitzt.
 
 Für einen Beweis verweisen wir auf @anderson2003.
 
@@ -1052,29 +1065,31 @@ Für einen Beweis verweisen wir auf @anderson2003.
 
 In diesem Abschnitt diskutieren wir sechs Transformationen normalverteilter
 Zufallsvariablen, die in der Frequentistischen Inferenz zentrale Rollen spielen
-und bei denen es sich um Anwendungen von den in @sec-transformationen eingeführten
-Transformationstheoremen handelt. Unsere Aussagen sind dabei meist von der allgemeinen Form
-"Wenn $\xi_i, i = 1,...,n$ unabhängig und identisch normalverteilte Zufallsvariablen
-sind und $\upsilon := f(\xi_1,...,\xi_n)$ eine Transformation dieser Zufallsvariablen ist,
-dann ist die WDF von $\upsilon$ durch die Formel $p_\upsilon := \{\mbox{Formel}\}$ gegeben und
-man nennt die Verteilung von $\upsilon$ *Verteilungsname*". Aussagen dieser Form sind
-für die Frequentistische Inferenz zentral, weil erstens die Zentralen Grenzwertsätze
-die Annahme additiv unabhängig normalverteilter Störvariablen, und damit normalverteilter
-Daten, begründet, zweitens, wie wir in @sec-frequentistische-inferenz
-sehen werden, es sich bei Schätzern und Statistiken um Transformationen von
-Zufallsvariablen handelt, und drittens, Parameterschätzergütekriterien,
-Konfidenzintervalle und Hypothesentests der Frequentistischen Inferenz durch die
-Verteilungen der jeweiligen Schätzer und Statistiken charakterisiert und begründet sind.
+und bei denen es sich um Anwendungen von den in @sec-transformationen
+eingeführten Transformationstheoremen handelt. Unsere Aussagen sind dabei meist
+von der allgemeinen Form "Wenn $\xi_i, i = 1,...,n$ unabhängig und identisch
+normalverteilte Zufallsvariablen sind und $\upsilon := f(\xi_1,...,\xi_n)$ eine
+Transformation dieser Zufallsvariablen ist, dann ist die WDF von $\upsilon$
+durch die Formel $p_\upsilon := \{\mbox{Formel}\}$ gegeben und man nennt die
+Verteilung von $\upsilon$ *Verteilungsname*". Aussagen dieser Form sind für die
+Frequentistische Inferenz zentral, weil erstens die Zentralen Grenzwertsätze die
+Annahme additiv unabhängig normalverteilter Störvariablen, und damit
+normalverteilter Daten, begründen, zweitens, wie wir in
+@sec-frequentistische-inferenz sehen werden, es sich bei Schätzern und
+Statistiken um Transformationen von Zufallsvariablen handelt, und drittens,
+Parameterschätzergütekriterien, Konfidenzintervalle und Hypothesentests der
+Frequentistischen Inferenz durch die Verteilungen der jeweiligen Schätzer und
+Statistiken charakterisiert und begründet sind.
 
 ### Summationstransformation {-}
 
 In diesem Abschnitt betrachten wir die resultierenden Verteilungen bei Summation
-und Mittelwertbildung von unabhängig und identisch normalverteilten Zufallsvariablen.
-Speziell besagt @thm-summationstransformation, dass die Summe
-unabhängig normalverteilter Zufallsvariablen wiederum normalverteilt ist und gibt die
-Parameter dieser Verteilung an, während @thm-mittelwerttransformation
-besagt, dass das Stichprobenmittel unabhängig normalverteilter Zufallsvariablen
-wiederum normalverteilt ist und gibt die Parameter dieser Verteilung an.
+und Mittelwertbildung von unabhängig und identisch normalverteilten
+Zufallsvariablen. Speziell besagt @thm-summationstransformation, dass die Summe
+unabhängig normalverteilter Zufallsvariablen wiederum normalverteilt ist, und
+gibt die Parameter dieser Verteilung an. @thm-mittelwerttransformation besagt,
+dass das Stichprobenmittel unabhängig normalverteilter Zufallsvariablen wiederum
+normalverteilt ist, und gibt die Parameter dieser Verteilung an.
 
 :::{#thm-summationstransformation}
 ## Summationstransformation
@@ -1177,7 +1192,7 @@ Für das verbleibende Integral zeigt man mithilfe der Integration durch Substitu
 = \frac{\sqrt{2\pi}\sigma_1\sigma_2}{\sqrt{\sigma_1^2 + \sigma_2^2}}.
 \end{equation}
 Es ergibt sich also
-\begin{align}
+\begin{equation}
 \begin{split}
 p_\upsilon(y)
 & = \frac{1}{2 \pi \sigma_1\sigma_2}
@@ -1187,7 +1202,7 @@ p_\upsilon(y)
       {2(\sigma_1^2 + \sigma_2^2)}
     \right)
 \\
-& = \frac{(2\pi)^{-1}(2\pi)^2}{\sqrt{\sigma_1^2 + \sigma_2^2}}
+& = \frac{(2\pi)^{-1}(2\pi)^{1/2}}{\sqrt{\sigma_1^2 + \sigma_2^2}}
 	\exp\left(
  	-\frac{(y - \mu_1 - \mu_2)^2}
       {2(\sigma_1^2 + \sigma_2^2)}
@@ -1199,7 +1214,7 @@ p_\upsilon(y)
       {2(\sigma_1^2 + \sigma_2^2)}
     \right).
 \end{split}
-\end{align}
+\end{equation}
 Schließlich folgt, dass
 \begin{align}
 \begin{split}
@@ -1215,9 +1230,9 @@ In diesem Fall würde die Faltung der WDFen der Multiplikation der charakteristi
 Funktionen entsprechen.
 :::
 
-Ein wichtiger Anwendungsfall von @thm-summationstransformation
-ist das nachfolgende @thm-mittelwerttransformation
-sowie die in @eq-generalisierung-zentraler-grenzwertsatz-lindeberg-levy und
+Wichtige Anwendungsfälle von @thm-summationstransformation sind das nachfolgende
+@thm-mittelwerttransformation sowie die in
+@eq-generalisierung-zentraler-grenzwertsatz-lindeberg-levy und
 @eq-generalisierung-zentraler-grenzwertsatz-liapunov erwähnten Generalisierungen
 der Zentralen Grenzwertsätze. Wir visualisieren @thm-summationstransformation
 exemplarisch in @fig-summation.
@@ -1316,7 +1331,7 @@ dev.off()
 ### Mittelwerttransformation {-}
 
 :::{#thm-mittelwerttransformation}
-## Mittelwertstransformation
+## Mittelwerttransformation
 
 Für $i = 1,...,n$ seien $\xi_i \sim N(\mu,\sigma^2)$ unabhängig und identisch
 normalverteilte Zufallsvariablen. Dann gilt für das Stichprobenmittel
@@ -1330,12 +1345,10 @@ $\bar{\xi}_n := \frac{1}{n}\sum_{i=1}^n \xi_i$ , dass
 Wir halten zunächst fest, dass mit dem Theorem zur Summe von unabhängig
 normalverteilten Zufallsvariablen gilt, dass $\bar{\xi}_n = \frac{1}{n}\upsilon$ mit
 $\upsilon := \sum_{i=1}^n \xi_i \sim N(n\mu,n\sigma^2)$. Einsetzen in @thm-univariates-wdf-transformationstheorem-bei-linear-affinen-abbildungen ergibt dann
-\begin{align}
+\begin{equation}
 \begin{split}
 p_{\bar{\xi}_n}(\bar{x}_n)
 & = \frac{1}{|1/n|}N\left(n\bar{x}_n; n\mu , n\sigma^2 \right) \\
-& = \frac{n}{\sqrt{2\pi n\sigma^2}}\exp\left(-\frac{1}{2n\sigma^2}
-\left(n\bar{x}_n - n\mu\right)^2 \right) \\
 & = \frac{n}{\sqrt{2\pi n\sigma^2}}\exp\left(-\frac{1}{2n\sigma^2}
 \left(n\bar{x}_n - n\mu\right)^2 \right) \\
 & = nn^{-\frac{1}{2}}\frac{1}{\sqrt{2\pi\sigma^2}}
@@ -1362,7 +1375,7 @@ p_{\bar{\xi}_n}(\bar{x}_n)
 		 \right) \\
 & = N\left(\bar{x}_n;\mu,\sigma^2/n \right)
 \end{split}
-\end{align}
+\end{equation}
 :::
 
 Wichtige Anwendungsfälle von @thm-mittelwerttransformation
@@ -1455,8 +1468,9 @@ dev.off()
 ### $Z$-Transformation {-}
 
 Das @thm-z-transformation besagt, dass Subtraktion des Erwartungswertparameters
-und gleichzeitige Division mit der Wurzel des Varianzparameters die Verteilung
-einer normalverteilten Zufallsvariable in eine Standardnormalverteilung transformiert.
+und gleichzeitige Division durch die Wurzel des Varianzparameters die Verteilung
+einer normalverteilten Zufallsvariable in eine Standardnormalverteilung
+transformieren.
 
 :::{#thm-z-transformation}
 ## $Z$-Transformation
@@ -1478,10 +1492,11 @@ entspricht. Wir stellen weiterhin fest, dass die Umkehrfunktion von $f$ durch
 \begin{equation}
 f^{-1}(Z) := \sigma Z + \mu
 \end{equation}
-gegeben ist, da für alle $z \in \mathbb{R}$ mit $z = {y - \mu}{\sigma}$ gilt, dass
+gegeben ist, da für alle $z \in \mathbb{R}$ mit $z = \frac{y - \mu}{\sigma}$
+gilt, dass
 \begin{equation}
-\zeta^{-1}(z)
-= \zeta^{-1}\left(\frac{y - \mu}{\sigma}\right)
+f^{-1}(z)
+= f^{-1}\left(\frac{y - \mu}{\sigma}\right)
 = \frac{\sigma(y- \mu)}{\sigma} + \mu
 = y - \mu + \mu
 = y.
@@ -1604,7 +1619,8 @@ betrachteten Gammazufallsvariablen (vgl. @def-gamma-zufallsvariable).
 
 :::{#def-chi-quadrat-zufallsvariable}
 ## $\chi^2$-Zufallsvariable
-$U$ sei eine Zufallsvariable mit Ergebnisraum $\mathbb{R}_{>0}$ und WDF
+Es sei $n > 0$. $U$ sei eine Zufallsvariable mit Ergebnisraum $\mathbb{R}_{>0}$
+und WDF
 \begin{equation}
 p : \mathbb{R}_{>0} \to \mathbb{R}_{>0},
 u \mapsto p(u)
@@ -1643,8 +1659,8 @@ font.main  = 1,
 cex.main   = 1.2)
 
 # chi^2 space
-u_min   = 1e-5                                                                   # minimum z-value
-u_max   = 10                                                                     # maximum z-value
+u_min   = 1e-5                                                                   # minimum u-value
+u_max   = 10                                                                     # maximum u-value
 u_res   = 1e3                                                                    # z-space resolution
 u       = seq(u_min,u_max, len = u_res)                                          # z-space
 
@@ -1749,7 +1765,7 @@ col   = "gray90",
 prob  = TRUE,
 xlim  = c(-5, 10),
 ylim  = c(0,1),
-xlab  = "x",
+xlab  = "u",
 ylab  = "",
 main  = TeX("$U = Z^2 \\sim \\chi^2(1)$"))
 
@@ -1868,8 +1884,8 @@ col   = "darkorange")
 # chi^2 sample
 df          = 3                                                                  # degrees of freedom
 U           = rchisq(n,df)                                                       # n samples of U \sim \chi^2(3)
-u_min       = 1e-5                                                               # minimum z-value
-u_max       = 10                                                                 # maximum z-value
+u_min       = 1e-5                                                               # minimum u-value
+u_max       = 10                                                                 # maximum u-value
 u_res       = 1e3                                                                # u-space resolution
 u           = seq(u_min, u_max, len = u_res)                                     # u-space
 p_U         = dchisq(u,df)                                                       # u density
@@ -1899,8 +1915,8 @@ Tee         = Tee[!abs(Tee) > 10]                                               
 t_min       = -4                                                                 # minimum t-value
 t_max       = 4                                                                  # maximum t-value
 t_res       = 1e3                                                                # t-space resolution
-t           = seq(z_min, z_max, len = z_res)                                     # t-space
-p_T         = dt(z,df)                                                           # t density
+t           = seq(t_min, t_max, len = t_res)                                     # t-space
+p_T         = dt(t,df)                                                           # t density
 
 # histogram
 hist(
@@ -1964,10 +1980,10 @@ type        = "l",
 lty         = c(1,2,1,2,1,2),
 col         = c("gray10", "gray10", "gray50", "gray50", "gray70", "gray70"),
 lwd         = 2,
-xlab        = "T",
+xlab        = "t",
 ylab        = "",
 ylim        = c(0,.4),
-main        = TeX("$t(T;\\delta,n)$"))
+main        = TeX("$T(t;\\delta,n)$"))
 legend(
 18,
 .4,
@@ -2011,7 +2027,7 @@ ns          = 1e5                                                               
 
 
 # X sample
-X           = rnorm(ns,mu,1)                                                     # ns samples of X \sim N(0,1)
+X           = rnorm(ns,mu,1)                                                     # ns samples of X \sim N(5,1)
 x_min       = 0                                                                  # minimum x-value
 x_max       = 10                                                                 # maximum x-value
 x_res       = 1e3                                                                # x-space resolution
@@ -2026,9 +2042,9 @@ col         = "gray90",
 prob        = TRUE,
 xlim        = c(x_min,x_max),
 ylim        = c(0,.5),
-xlab        = "y",
+xlab        = "x",
 ylab        =  "",
-main        = TeX("$y \\sim N(5,1)$"))
+main        = TeX("$X \\sim N(5,1)$"))
 lines(
 x,
 p_X,
@@ -2037,8 +2053,8 @@ col         = "darkorange")
 
 # chi^2 sample
 U           = rchisq(ns,n)                                                       # ns samples of U \sim \chi^2(n)
-u_min       = 1e-5                                                               # minimum z-value
-u_max       = 20                                                                 # maximum z-value
+u_min       = 1e-5                                                               # minimum u-value
+u_max       = 20                                                                 # maximum u-value
 u_res       = 1e3                                                                # u-space resolution
 u           = seq(u_min, u_max, len = u_res)                                     # u-space
 p_U         = dchisq(u,n)                                                        # u density
@@ -2080,7 +2096,7 @@ xlim        = c(t_min, t_max),
 ylim        = c(0,0.3),
 xlab        = "t",
 ylab        = "",
-main        = TeX("$T = y/\\sqrt{U/n} \\sim t(5,5)$"))
+main        = TeX("$T = X/\\sqrt{U/n} \\sim t(5,5)$"))
 lines(
 t,
 p_T,
@@ -2141,7 +2157,7 @@ c("n = 2,  m = 2",
 "n = 2,  m = 10",
 "n = 5,  m = 2",
 "n = 5,  m = 10",
-"n = 10, m = 5",
+"n = 10, m = 2",
 "n = 10, m = 10"),
 lty         = c(1,2,1,2,1,2),
 lwd         = 2,
@@ -2223,10 +2239,10 @@ col   = "darkorange")
 
 # F-transformation
 Eff         = (V/n)/(W/m)                                                        # element-wise vector arithmetic
-f_min       = 0                                                                  # minimum t-value
-f_max       = 6                                                                  # maximum t-value
-f_res       = 1e3                                                                # t-space resolution
-f           = seq(f_min, f_max, len = f_res)                                     # t-space
+f_min       = 0                                                                  # minimum f-value
+f_max       = 6                                                                  # maximum f-value
+f_res       = 1e3                                                                # f-space resolution
+f           = seq(f_min, f_max, len = f_res)                                     # f-space
 p_F         = df(f,n,m)                                                          # F density
 
 # histogram
@@ -2263,48 +2279,49 @@ $U \sim \chi^2(1)$.
 :::
 
 :::{.proof}
-Wir zeigen das Theorem nur für den Fall $n := 1$ mithilfe von  @thm-univariate-wdf-transformation-bei-stückweise-bijektiven-abbildungen.
-Danach ist die WDF einer Zufallsvariable $U := f(Z)$, welche aus der Transformation einer
-Zufallsvariable $Z$ mit WDF $p_\zeta$ durch eine stückweise bijektive Abbildung
-hervorgeht, gegeben durch
+Wir zeigen das Theorem nur für den Fall $n := 1$ mithilfe von
+@thm-univariate-wdf-transformation-bei-stückweise-bijektiven-abbildungen. Danach
+ist die WDF einer Zufallsvariable $U := f(Z)$, welche aus der Transformation
+einer Zufallsvariable $Z$ mit WDF $p_Z$ durch eine stückweise bijektive
+Abbildung hervorgeht, gegeben durch
 \begin{equation}\label{eq:piecewise_pdf_transform}
-p_U(u) = \sum_{i=1}^k 1_{\mathcal{U}_i} \frac{1}{|f'_i(f_i^{-1}(u))|}p_\zeta\left(f_i^{-1} (u)\right).
+p_U(u) = \sum_{i=1}^k 1_{\mathcal{U}_i}(u) \frac{1}{|f'_i(f_i^{-1}(u))|}p_Z\left(f_i^{-1} (u)\right).
 \end{equation}
 Wir definieren
 \begin{equation}
-\mathcal{U}_1 := ]-\infty,0[,
-\mathcal{U}_2 := ]0,\infty[, \mbox{ und }
+\mathcal{Z}_1 := ]-\infty,0[,
+\mathcal{Z}_2 := ]0,\infty[, \mbox{ und }
 \mathcal{U}_i := \mathbb{R}_{>0} \mbox{ für } i = 1,2,
 \end{equation}
 sowie
 \begin{equation}
-f_i : \mathcal{Z}_i \to \mathcal{U}_i, x \mapsto f_i(z) := z^2 =: u \mbox{ für } i = 1,2.
+f_i : \mathcal{Z}_i \to \mathcal{U}_i, z \mapsto f_i(z) := z^2 =: u \mbox{ für } i = 1,2.
 \end{equation}
 Die Ableitung und die Umkehrfunktion der $f_i$ ergeben sich zu
 \begin{equation}
-f_i' : \mathcal{Z}_i \to \mathcal{Z}_i, x \mapsto f_i'(z) = 2z \mbox{ für } i = 1,2,
+f_i' : \mathcal{Z}_i \to \mathcal{Z}_i, z \mapsto f_i'(z) = 2z \mbox{ für } i = 1,2,
 \end{equation}
 und
 \begin{equation}
-f_1^{-1} : \mathcal{U}_1 \to \mathcal{U}_1, u \mapsto f_1^{-1}(u) = - \sqrt{u}
+f_1^{-1} : \mathcal{U}_1 \to \mathcal{Z}_1, u \mapsto f_1^{-1}(u) = - \sqrt{u}
 \mbox{ und }
-f_2^{-1} : \mathcal{U}_2 \to \mathcal{U}_2, u \mapsto f_2^{-1}(u) = \sqrt{u},
+f_2^{-1} : \mathcal{U}_2 \to \mathcal{Z}_2, u \mapsto f_2^{-1}(u) = \sqrt{u},
 \end{equation}
-respektive.
-Einsetzen ergibt dann
-\begin{align}
+respektive. Für $u > 0$ ergibt Einsetzen dann
+\begin{equation}
 \begin{split}
 p_U(u)
-& = 1_{\mathcal{U}_1}(u) \frac{1}{|f'_1(f_1^{-1}(u))|}p_\zeta\left(f_1^{-1} (u)\right) +
-    1_{\mathcal{U}_2}(u) \frac{1}{|f'_2(f_2^{-1}(u))|}p_\zeta\left(f_2^{-1} (u)\right) \\
+& = 1_{\mathcal{U}_1}(u) \frac{1}{|f'_1(f_1^{-1}(u))|}p_Z\left(f_1^{-1} (u)\right) +
+    1_{\mathcal{U}_2}(u) \frac{1}{|f'_2(f_2^{-1}(u))|}p_Z\left(f_2^{-1} (u)\right) \\
 & = \frac{1}{|2(-\sqrt{u})|}\frac{1}{\sqrt{2\pi}}\exp\left(-\frac{1}{2}(-\sqrt{u})^2\right) +
     \frac{1}{|2( \sqrt{u})|}\frac{1}{\sqrt{2\pi}}\exp\left(-\frac{1}{2}( \sqrt{u})^2\right) \\
 & = \frac{1}{2\sqrt{u}}\frac{1}{\sqrt{2\pi}}\exp\left(-\frac{1}{2}u\right) +
      \frac{1}{2\sqrt{u}}\frac{1}{\sqrt{2\pi}}\exp\left(-\frac{1}{2}u\right)\\
 & = \frac{1}{\sqrt{2\pi}}\frac{1}{\sqrt{u}}\exp\left(-\frac{1}{2}u\right).
 \end{split}
-\end{align}
-Andererseits gilt, dass mit $\Gamma\left(\frac{1}{2}\right) = \sqrt{\pi}$, die PDF einer $\chi^2$-Zufallsvariable $U$ mit $n = 1$ durch
+\end{equation}
+Andererseits gilt, dass mit $\Gamma\left(\frac{1}{2}\right) = \sqrt{\pi}$, die
+WDF einer $\chi^2$-Zufallsvariable $U$ mit $n = 1$ für $u > 0$ durch
 \begin{equation}
 \frac{1}{\Gamma\left(\frac{1}{2}\right)2^{\frac{1}{2}}} u^{\frac{1}{2}-1}\exp\left(-\frac{1}{2}u\right)
 = \frac{1}{\sqrt{2\pi}}\frac{1}{\sqrt{u}}\exp\left(-\frac{1}{2}u\right)
@@ -2321,18 +2338,20 @@ im Folgenden eingeführten $t$- und $F$-Zufallsvariablen. Wir visualisieren
 
 ### $T$-Transformation {-}
 
-Das in diesem Abschnitt betrachtete Theorem geht auf @student1908 zurück und ist das
-zentrale und stilprägende Resultat der Entwicklung der Frequentistischen Inferenz
-in der ersten Hälfte der 20. Jahrhunderts. @hald2007 und @zabell2008 geben
-hierzu einen historischen Überblick. Das zentrale @thm-t-transformation besagt dabei,
-dass die Zufallsvariable, die sich durch Division einer standardnormalverteilten
-Zufallsvariable durch die Quadratwurzel einer $\chi^2$-verteilten Zufallsvariable
-geteilt durch ein $n$, ergibt, eine $t$-verteilte Zufallsvariable ist. Dabei ist
-eine $t$-verteilte Zufallsvariable wie folgt definiert.
+Das in diesem Abschnitt betrachtete Theorem geht auf @student1908 zurück und ist
+das zentrale und stilprägende Resultat der Entwicklung der Frequentistischen
+Inferenz in der ersten Hälfte des 20. Jahrhunderts. @hald2007 und @zabell2008
+geben hierzu einen historischen Überblick. Das zentrale @thm-t-transformation
+besagt dabei, dass die Zufallsvariable, die sich durch Division einer
+standardnormalverteilten Zufallsvariable durch die Quadratwurzel einer
+$\chi^2$-verteilten Zufallsvariable geteilt durch ein $n$, ergibt, eine
+$t$-verteilte Zufallsvariable ist. Dabei ist eine $t$-verteilte Zufallsvariable
+wie folgt definiert.
 
 :::{#def-t-zufallsvariable}
 ## $t$-Zufallsvariable
-$T$ sei eine Zufallsvariable mit Ergebnisraum $\mathbb{R}$ und WDF
+Es sei $n > 0$. $T$ sei eine Zufallsvariable mit Ergebnisraum $\mathbb{R}$ und
+WDF
 \begin{equation}
 p : \mathbb{R} \to \mathbb{R}_{>0}, t \mapsto p(t)
 := \frac{\Gamma\left(\frac{n+1}{2}\right)}{\sqrt{n\pi}\Gamma\left(\frac{n}{2}\right)}
@@ -2348,10 +2367,11 @@ T(t;n) := \frac{\Gamma\left(\frac{n+1}{2}\right)}{\sqrt{n\pi}\Gamma\left(\frac{n
 \end{equation}
 :::
 
-In @fig-t-wdf visualisieren wir exemplarisch einige WDFen von $t$-Zufallsvariablen.
-Wir beobachten, dass die $t$-Verteilung immer um $0$ symmetrisch ist und ein
-steigendes $n$ Wahrscheinlichkeitsmasse aus den Ausläufen zum Zentrum verschiebt.
-Wir merken an, dass ab etwa $n = 30$ gilt, dass $T(t;n) \approx N(0,1)$.
+In @fig-t-wdf visualisieren wir exemplarisch einige WDFen von
+$t$-Zufallsvariablen. Wir beobachten, dass die $t$-Verteilung immer um $0$
+symmetrisch ist und ein steigendes $n$ Wahrscheinlichkeitsmasse aus den
+Ausläufen zum Zentrum verschiebt. Wir merken an, dass ab etwa $n = 30$ gilt,
+dass $T(t;n) \approx N(t;0,1)$.
 
 ![WDFen von $T$-Zufallsvariablen.](./_figures/311-t-wdf){#fig-t-wdf fig-align="center" width=60%}
 
@@ -2377,7 +2397,7 @@ p_{Z,U}(z,u)
 \end{equation}
 gegeben ist. Wir betrachten dann die multivariate vektorwertige Abbildung
 \begin{equation}
-f : \mathbb{R}^2 \to \mathbb{R}^2,
+f : \mathbb{R}\times\mathbb{R}_{>0} \to \mathbb{R}\times\mathbb{R}_{>0},
 (z,u)
 \mapsto
 f(z,u)
@@ -2398,7 +2418,7 @@ y \mapsto p_\upsilon(y) :=
 \end{equation}
 gegeben ist. Für die im vorliegenden Fall betrachtete Abbildung halten wir zunächst fest, dass
 \begin{equation}
-f^{-1}:\mathbb{R}^2 \to \mathbb{R}^2,
+f^{-1}:\mathbb{R}\times\mathbb{R}_{>0} \to \mathbb{R}\times\mathbb{R}_{>0},
 (t,w)
 \mapsto
 f^{-1}
@@ -2416,7 +2436,7 @@ f^{-1}\left(\frac{z}{\sqrt{u/n}},u\right)
 (z,u)
 \mbox{ für alle }
 (z,u)
-\in \mathbb{R}^2.
+\in \mathbb{R}\times\mathbb{R}_{>0}.
 \end{equation}
 Wir halten dann fest, dass die Determinante der Jacobi-Matrix von $f$ an der Stelle $(z,u)$ durch
 \begin{equation}
@@ -2428,19 +2448,19 @@ Wir halten dann fest, dass die Determinante der Jacobi-Matrix von $f$ an der Ste
   \frac{\partial}{\partial z} u
 & \frac{\partial}{\partial u} u\\
 \end{vmatrix}
-= \left(\frac{v}{n}\right)^{-1/2},
+= \left(\frac{u}{n}\right)^{-1/2},
 \end{equation}
 gegeben ist, sodass folgt, dass
 \begin{equation}
-\frac{1}{|J^f\left(f^{-1}(z,u)\right)|}
+\frac{1}{|J^f\left(f^{-1}(t,w)\right)|}
 = \left(\frac{w}{n}\right)^{1/2}.
 \end{equation}
 Einsetzen ergibt dann
 \begin{equation}
-p_{T,W}(t,w) = \left(\frac{w}{n}\right)^{1/2}p_{Z,V}\left(\sqrt{w/n}t,w\right),
+p_{T,W}(t,w) = \left(\frac{w}{n}\right)^{1/2}p_{Z,U}\left(\sqrt{w/n}t,w\right),
 \end{equation}
 Es folgt also
-\begin{align}
+\begin{equation}
 \begin{split}
 p_T(t)
 & =
@@ -2449,7 +2469,7 @@ p_T(t)
 & =
 \int_0^\infty
 \left(\frac{w}{n}\right)^{1/2}
-p_{Z,V}\left(\sqrt{w/n}t,w\right)
+p_{Z,U}\left(\sqrt{w/n}t,w\right)
 \,dw  \\
 & =
 \int_0^\infty
@@ -2478,15 +2498,16 @@ w^{\frac{n + 1}{2}-1}
 & =
 \frac{1}{\sqrt{2\pi}}\frac{1}{\Gamma(\frac{n}{2})2^{\frac{n}{2}}n^{\frac{1}{2}}}
 \int_0^\infty
-\exp\left(-\frac{1}{2}\left(1 + \frac{t^2}{n}\right)\right)
+\exp\left(-\frac{1}{2}\left(1 + \frac{t^2}{n}\right)w\right)
 w^{\frac{n + 1}{2}-1}
 \,dw \\
 \end{split}
-\end{align}
-Wir stellen dann fest, dass der Integrand auf der linken Seite der obigen Gleichung
-dem Kern einer Gamma WDF mit Parametern  $\alpha = \frac{n+1}{2}$ und
+\end{equation}
+Wir stellen dann fest, dass der Integrand auf der rechten Seite der obigen
+Gleichung dem Kern einer Gamma WDF mit Parametern  $\alpha = \frac{n+1}{2}$ und
 $\beta = \frac{2}{1+\frac{t^2}{n}}$ entspricht, wie man leicht einsieht:
-\begin{align*}
+\begin{equation}
+\begin{aligned}
 \Gamma(w;\alpha,\beta)
 = \frac{1}{\Gamma(\alpha)\beta^{\alpha}}w^{\alpha-1}\exp\left(-\frac{w}{\beta}\right) & \\
 \Rightarrow
@@ -2494,19 +2515,25 @@ $\beta = \frac{2}{1+\frac{t^2}{n}}$ entspricht, wie man leicht einsieht:
 & = \frac{1}{\Gamma(\frac{n+1}{2})\left(\frac{2}{1+\frac{t^2}{n}}\right)^{\frac{n+1}{2}}}
 w^{\frac{n+1}{2}-1}\exp\left(-\frac{w}{\frac{2}{1+\frac{t^2}{n}}}\right) \\
 & = \frac{1}{\Gamma( \frac{n+1}{2})\left(\frac{2}{1+\frac{t^2}{n}}\right)^{ \frac{n+1}{2}}}
-\exp\left(-\frac{1}{2}\left(1 + \frac{t^2}{n}\right)\right) w^{\frac{n+1}{2}-1}.
-\end{align*}
+\exp\left(-\frac{1}{2}\left(1 + \frac{t^2}{n}\right)w\right) w^{\frac{n+1}{2}-1}.
+\end{aligned}
+\end{equation}
 Es ergibt sich also
 \begin{equation}
+\begin{aligned}
 p_T(t)
-=
+& =
 \frac{1}{\sqrt{2\pi}}\frac{1}{\Gamma(\frac{n}{2})2^{\frac{n}{2}}n^{\frac{1}{2}}}
-\int_0^\infty
+\Gamma\left(\frac{n+1}{2}\right)
+\left(\frac{2}{1+t^2/n}\right)^{\frac{n+1}{2}}
+\\
+& \quad\times\int_0^\infty
 \Gamma\left(w;\frac{n+1}{2},\frac{2}{1+\frac{t^2}{n}}\right)
 \,dw .
+\end{aligned}
 \end{equation}
-Schließlich stellen wir fest, dass der Integralterm in obiger Gleichung dem
-Normalisierungsterm einer Gamma WDF entspricht. Abschließend ergibt sich also
+Das Integral über die normierte Gammadichte in obiger Gleichung ist gleich $1$.
+Abschließend ergibt sich also
 \begin{equation}
 p_T(t) =
 \frac{1}{\sqrt{2\pi}}\frac{1}{\Gamma(\frac{n}{2})2^{\frac{n}{2}}n^{\frac{1}{2}}}
@@ -2528,36 +2555,43 @@ der Zählervariable der in @thm-t-transformation betrachteten Zufallsvariable $T
 von null verschieden ist, dass es sich bei der Zählervariable also nicht um eine
 nach $N(0,1)$, sondern eine nach $N(\mu,1)$ verteilte Zufallsvariable für ein
 beliebiges $\mu \in \mathbb{R}$ handelt. Die so entstehende Zufallsvariable $T$
-folgt dann einer sogenannten *nichtzentralen-t-Verteilung*. Eine frühe ausführliche
-Diskussion dieser Verteilung findet sich zum Beispiel in @johnson1940. Eine entsprechende
-nichtzentralen-$t$-verteilte Zufallsvariable ist wie folgt definiert (vgl. @lehmann1986).
+folgt dann einer sogenannten *nichtzentralen-t-Verteilung*. Eine frühe
+ausführliche Diskussion dieser Verteilung findet sich zum Beispiel in
+@johnson1940. Eine entsprechende nichtzentral $t$-verteilte Zufallsvariable ist
+wie folgt definiert (vgl. @lehmann1986).
 
 :::{#def-nichtzentrale-t-zufallsvariable}
 ## Nichtzentrale $t$-Zufallsvariable
-$T$ sei eine Zufallsvariable mit Ergebnisraum $\mathbb{R}$ und WDF
-\begin{multline}
-p : \mathbb{R} \to \mathbb{R}_{>0}, t \mapsto p(t) :=
-\frac{1}{2^{\frac{n-1}{2}}\Gamma\left(\frac{n}{2} \right)(n \pi)^{\frac{1}{2}}} \\
-\times \int_{0}^\infty \tau^{\frac{n-1}{2}} \exp\left(-\frac{\tau}{2}\right)
+Es seien $n > 0$ und $\delta \in \mathbb{R}$. $T$ sei eine Zufallsvariable mit
+Ergebnisraum $\mathbb{R}$ und WDF
+\begin{equation}
+\begin{aligned}
+& p : \mathbb{R} \to \mathbb{R}_{>0}, t \mapsto p(t) :=
+\frac{1}{2^{\frac{n+1}{2}}\Gamma\left(\frac{n}{2} \right)(n \pi)^{\frac{1}{2}}} \\
+& \times \int_{0}^\infty \tau^{\frac{n-1}{2}} \exp\left(-\frac{\tau}{2}\right)
 \exp\left(-\frac{1}{2}\left(t \left(\frac{\tau}{n}\right)^{\frac{1}{2}} - \delta \right)^2 \right)\,d\tau.
-\end{multline}
+\end{aligned}
+\end{equation}
 Dann sagen wir, dass $T$ einer nichtzentralen $t$-Verteilung mit
 Nichtzentralitätsparameter $\delta$ und Freiheitsgradparameter $n$ unterliegt
-und nennen $T$ eine *nichtzentrale $t$-Zufallsvariable mit Nichtzentralitätsparameter $\delta$ und Freiheitsgradparameter $n$*. Wir kürzen dies mit $t(\delta, n)$ ab.
-Die WDF einer nichtzentralen $t$-Zufallsvariable bezeichnen wir mit
-$t(T;\delta,n)$. Die KVF und inverse KVF einer nichtzentralen $t$-Zufallsvariable
-bezeichnen wir mit $\Psi(\cdot; \delta, n)$ und $\Psi^{-1}(\cdot; \delta, n)$, respektive.
+und nennen $T$ eine *nichtzentrale $t$-Zufallsvariable mit
+Nichtzentralitätsparameter $\delta$ und Freiheitsgradparameter $n$*. Wir kürzen
+dies mit $T \sim t(\delta,n)$ ab. Die WDF einer nichtzentralen
+$t$-Zufallsvariable bezeichnen wir mit $T(t;\delta,n)$. Die KVF und inverse KVF
+einer nichtzentralen $t$-Zufallsvariable bezeichnen wir mit $\Psi(\cdot; \delta,
+n)$ und $\Psi^{-1}(\cdot; \delta, n)$, respektive.
 :::
 
 Ohne Beweis merken wir an, dass eine nichtzentrale $t$-Zufallsvariable mit
 $\delta = 0$ einer $t$-Zufallsvariable entspricht, es gelten also
 \begin{equation}
-t(T;0,n) = t(T;n)
+T(t;0,n) = T(t;n)
 \end{equation}
 sowie
 \begin{equation}
-\Psi(T;0,n) = \Psi(T;n)  \mbox{ und } \Psi^{-1}(T;0,n) = \Psi^{-1}(T;n).
+\Psi(t;0,n) = \Psi(t;n) \mbox{ und } \Psi^{-1}(p;0,n) = \Psi^{-1}(p;n)
 \end{equation}
+für $t \in \mathbb{R}$ und $p \in ]0,1[$.
 
 In @fig-nichtzentrale-t-wdf visualisieren wir exemplarisch einige WDFen von nichtzentralen
 $t$-Zufallsvariablen. Wir beobachten, dass ein positiver Nichtzentralitätsparameter
@@ -2595,9 +2629,10 @@ Dabei ist eine $F$-verteilte Zufallsvariable wie folgt definiert.
 
 :::{#def-f-zufallsvariable}
 ## $F$-Zufallsvariable
-$F$ sei eine Zufallsvariable mit Ergebnisraum $\mathbb{R}_{>0}$ und WDF
+Es seien $n > 0$ und $m > 0$. $F$ sei eine Zufallsvariable mit Ergebnisraum
+$\mathbb{R}_{>0}$ und WDF
 \begin{equation}
-p_F: \mathbb{R} \to \mathbb{R}_{>0}, f \mapsto p_F(f)
+p_F: \mathbb{R}_{>0} \to \mathbb{R}_{>0}, f \mapsto p_F(f)
 := \left(\frac{n}{m}\right)^{\frac{n}{2}}
    \frac{\Gamma\left(\frac{n+m}{2}\right)}{\Gamma\left(\frac{n}{2}\right)\Gamma\left(\frac{m}{2}\right)}
    \frac{f^{\frac{n}{2}-1}}{\left(1 + \frac{n}{m}f \right)^{\frac{n+m}{2}}},
@@ -2614,9 +2649,10 @@ F(f;n,m)
 \end{equation}
 :::
 
-In @fig-f-wdf visualisieren wir exemplarisch einige WDFen von $F$-Zufallsvariablen.
-Wir beobachten, dass die Form der WDFen zunächst primär durch den Freiheitsgradparameter
-$n$ und dann sekundär durch den Freiheitsgradparameter $m$ bestimmt werden.
+In @fig-f-wdf visualisieren wir exemplarisch einige WDFen von
+$F$-Zufallsvariablen. Wir beobachten, dass die Form der WDFen zunächst primär
+durch den Freiheitsgradparameter $n$ und dann sekundär durch den
+Freiheitsgradparameter $m$ bestimmt wird.
 
 ![WDFen von $F$-verteilten Zufallsvariablen.](./_figures/311-f-wdf){#fig-f-wdf fig-align="center" width=60%}
 
@@ -2654,21 +2690,34 @@ gibt einen umfassenden Überblick zur Theorie und Anwendung der multivariaten No
 ## Selbstkontrollfragen {.unnumbered .unlisted}
 \footnotesize
 
-1. Geben Sie das Summationstransformationstheorem wieder.
-1. Geben Sie das Mittelwerttransformationstheorem wieder.
+1. Erläutern Sie die Bedeutung der Transformationen normalverteilter
+   Zufallsvariablen für die Frequentistische Inferenz.
+1. Geben Sie das Theorem zur Summe unabhängig normalverteilter Zufallsvariablen
+   wieder.
+1. Geben Sie das Theorem zum Stichprobenmittel von u.i.v. normalverteilten
+   Zufallsvariablen wieder.
 1. Geben Sie das $Z$-Transformationstheorem wieder.
 1. Geben Sie das $\chi^2$-Transformationstheorem wieder.
-1. Beschreiben Sie die WDF der $t$-Verteilung in Abhängigkeit ihres Freiheitsgradparameters.
+1. Beschreiben Sie die WDF der $t$-Verteilung in Abhängigkeit von ihrem
+   Freiheitsgradparameter.
 1. Geben Sie das $T$-Transformationstheorem wieder.
 1. Geben Sie das $F$-Transformationstheorem wieder.
 
 ## Lösungen {.unnumbered .unlisted}
 
+1. Viele Modelle der Frequentistischen Inferenz gehen von normalverteilten
+   Fehlervariablen aus. Datenvariablen und Statistiken entstehen durch
+   Transformationen dieser Variablen. Die entsprechenden Transformationstheoreme
+   erlauben es, ihre Verteilungen zu bestimmen.
 1. Siehe @thm-summationstransformation.
 1. Siehe @thm-mittelwerttransformation.
 1. Siehe @thm-z-transformation.
 1. Siehe @thm-chi2-transformation.
-1. Siehe @fig-t-wdf.
+1. Die WDF der $t$-Verteilung ist für jeden Freiheitsgradparameter um $0$
+   symmetrisch. Bei kleinen Freiheitsgraden sind ihre Ausläufer schwerer als die
+   der Standardnormalverteilung. Mit steigendem Freiheitsgradparameter nähert
+   sich die WDF der Standardnormaldichte an. Für größere Freiheitsgrade ist die
+   Näherung insbesondere im Zentrum gut. Siehe auch @fig-t-wdf.
 1. Siehe @thm-t-transformation.
 1. Siehe @thm-f-transformation.
 

@@ -1,44 +1,46 @@
 # Transformationen {#sec-transformationen}
 \normalsize
 
-Die Transformation von Zufallsvektoren und die Analyse ihrer resultierenden 
-Verteilungen ist ein zentrales Thema der probabilistischen Modellierung und in 
-besonderem Maße der Frequentistischen Inferenz. Mit einer *Transformation* soll 
-hier die Anwendung einer Funktion auf einen Zufallsvektor gemeint sein, die seine 
-Komponenten entweder individuell transformiert oder miteinander verknüpft.
-Die zentrale Fragestellung dabei ist folgende: "Wenn ein Zufallsvektor $\xi$ 
+Die Transformation von Zufallsvektoren und die Analyse ihrer resultierenden
+Verteilungen sind ein zentrales Thema der probabilistischen Modellierung und in
+besonderem Maße der Frequentistischen Inferenz. Mit einer *Transformation* soll
+hier die Anwendung einer Funktion auf einen Zufallsvektor gemeint sein, die
+seine Komponenten entweder individuell transformiert oder miteinander verknüpft.
+Die zentrale Fragestellung dabei ist folgende: "Wenn ein Zufallsvektor $\xi$
 eine vorgegebene Verteilung hat, wie ist dann der Zufallsvektor $\upsilon$, der
-sich durch Transformation von $\xi$ ergibt, verteilt?" Für die in diesem Kapitel 
-behandelten Fälle gilt dabei, dass man explizite Lösungen für die Verteilung der 
-transformierten Zufallsvektoren angeben kann. Diese gehören zu den klassischen 
-Resultaten der Frequentistischen Inferenz und sind für das Verständnis von 
-klassischer Frequentistischer Inferenzverfahren wie Konfidenzintervallen und 
+sich durch Transformation von $\xi$ ergibt, verteilt?" Für die in diesem Kapitel
+behandelten Fälle gilt dabei, dass man explizite Lösungen für die Verteilung der
+transformierten Zufallsvektoren angeben kann. Diese gehören zu den klassischen
+Resultaten der Frequentistischen Inferenz und sind für das Verständnis
+klassischer frequentistischer Inferenzverfahren wie Konfidenzintervallen und
 Hypothesentests essenziell.
 
-Für eine erste Intuition hierzu beschränken wir uns auf den Fall einer einzelnen 
-Zufallsvariable. Man kann sich dann die Transformation einer Zufallsvariable 
-anhand der Transformation ihrer unabhängig und identisch verteilten Realisierungen 
-verdeutlichen. Betrachtet man beispielsweise die Zufallsvariable $\xi \sim N(0,1)$ und ihre 
-Transformation $\upsilon := \xi^2$ und sind $x_1 = 0.10, x_2 = -0.20, x_3 = 0.80$
-drei Realisierungen von drei unabhängigen Kopien von $\xi$, so entspricht dies 
-den Realisierungen $y_1 = x_1^2 = 0.01, y_2 = x_2^2 = 0.04, y_3 = x_3^2 = 0.64$ 
-von $\upsilon$. In diesem Beispiel fällt auf, dass $\upsilon$ keine negativen Werte annimmt, 
-die Verteilung von $\upsilon$ ordnet negativen Werten daher eine Wahrscheinlichkeitsdichte 
-von $0$ zu. Untenstehender **R** Code simuliert diese Überlegungen. @fig-hist-x zeigt das
-Histogramm der gewonnenen Realisierungen der hier betrachteten Zufallsvariable 
-$\xi$ und @fig-hist-y zeigt das Histogramm der quadrierten Realisierungen von $\xi$,
-also unabhängig und identisch verteilte Realisierungen von $\upsilon$.
+Für eine erste Intuition hierzu beschränken wir uns auf den Fall einer einzelnen
+Zufallsvariable. Man kann sich dann die Transformation einer Zufallsvariable
+anhand der Transformation ihrer unabhängig und identisch verteilten
+Realisierungen verdeutlichen. Betrachtet man beispielsweise die Zufallsvariable
+$\xi \sim N(1,2)$ und ihre Transformation $\upsilon := \xi^2$ und sind
+$x_1 = 0.10, x_2 = -0.20, x_3 = 0.80$ drei Realisierungen von drei unabhängigen
+Kopien von $\xi$, so entspricht dies den Realisierungen
+$y_1 = x_1^2 = 0.01, y_2 = x_2^2 = 0.04, y_3 = x_3^2 = 0.64$ von $\upsilon$. In
+diesem Beispiel fällt auf, dass $\upsilon$ keine negativen Werte annimmt, die
+Verteilung von $\upsilon$ ordnet negativen Werten daher eine
+Wahrscheinlichkeitsdichte von $0$ zu. Untenstehender **R** Code simuliert diese
+Überlegungen. @fig-hist-x zeigt das Histogramm der gewonnenen Realisierungen der
+hier betrachteten Zufallsvariable $\xi$ und @fig-hist-y zeigt das Histogramm der
+quadrierten Realisierungen von $\xi$, also unabhängig und identisch verteilte
+Realisierungen von $\upsilon$.
 
 \tiny
 ```{r}
 # Simulationsspezifikation
-n       = 1e4                          # Anzahl von u.i.v. Realisierungen (ZVen)
-mu      = 1                            # Erwartungswertparameter von \xi
-sigsqr  = 2                            # Varianzparameter von \xi
+n       = 1e4                         # Anzahl von u.i.v. Realisierungen (ZVen)
+mu      = 1                           # Erwartungswertparameter von \xi
+sigsqr  = 2                           # Varianzparameter von \xi
 
 # Quadrieren einer Zufallsvariable
-x       = rnorm(n, mu, sqrt(sigsqr))   # Realisierungen x_i, i = 1,....,n von \xi
-y       = x^2                          # Realisierungen y_i = x_i^2 von \upsilon
+x       = rnorm(n, mu, sqrt(sigsqr))  # Realisierungen x_i, i = 1,...,n von \xi
+y       = x^2                         # Realisierungen y_i = x_i^2 von \upsilon
 
 # Ausgabe der ersten acht Werte der Realisierungen von \xi und von \upsilon
 print(x[1:8], digits = 2)
@@ -58,7 +60,9 @@ ylab = "Häufigkeit",
 xlab = "x")
 dev.off()
 ```
-![Histogramm von 10.000 Realisierungen unabhängig und identisch normalverteilter Zufallsvariablen.](./_figures/310-hist-x){#fig-hist-x fig-align="center" width=80%}
+![Histogramm von 10.000 Realisierungen unabhängig und identisch normalverteilter
+Zufallsvariablen.](./_figures/310-hist-x){#fig-hist-x fig-align="center"
+width=80%}
 
 ```{r, echo = FALSE, eval = FALSE}
 # Histogramm von \upsilon
@@ -72,54 +76,61 @@ xlab = "y")
 dev.off()
 ```
 
-![Histogramm von 10.000 quadrierten Realisierungen unabhängig und identisch normalverteilter Zufallsvariablen.](./_figures/310-hist-y){#fig-hist-y fig-align="center" width=80%}
+![Histogramm von 10.000 quadrierten Realisierungen unabhängig und identisch
+normalverteilter Zufallsvariablen.](./_figures/310-hist-y){#fig-hist-y
+fig-align="center" width=80%}
 
-Grundlegend für die nachfolgenden Betrachtungen ist folgendes Theorem, das wir nicht
-beweisen wollen.
+Grundlegend für die nachfolgenden Betrachtungen ist folgendes Theorem, das wir
+nicht beweisen wollen.
 
 :::{#thm-transformation-eines-zufallsvektors}
 ## Transformation eines Zufallsvektors
-$\xi : \Omega \to \mathcal{X}$ sei ein Zufallsvektor und $f:\mathcal{X} \to \mathbb{R}^m$ 
-sei eine multivariate vektorwertige Funktion. Dann ist
+$\xi : \Omega \to \mathcal{X}$ sei ein Zufallsvektor und $f:\mathcal{X} \to
+\mathbb{R}^m$
+sei eine messbare multivariate vektorwertige Funktion. Dann ist
 \begin{equation}
-\upsilon : \Omega \to \mathbb{R}, \omega \mapsto \upsilon(\omega) := (f \circ \xi)(\omega) := f(\xi(\omega))
+\upsilon : \Omega \to \mathbb{R}^m, \omega \mapsto \upsilon(\omega) := (f \circ \xi)(\omega) := f(\xi(\omega))
 \end{equation}
 ein Zufallsvektor.
 :::
 
-Das Theorem formalisiert die oben etablierte Intuition, dass die Anwendung einer 
-Funktion auf eine zufällige Größe im Allgemeinen wieder eine zufällige Größe ergibt. 
-In einem Beweis von @thm-transformation-eines-zufallsvektors müsste die Messbarkeit 
-von $\upsilon$ als Folge der Messbarkeit von $\xi$ nachgewiesen werden. Im Folgenden 
-ist oft $\mathcal{X} := \mathbb{R}$ und $f : \mathbb{R} \to \mathbb{R}$. Wir schreiben 
-in diesem Fall in der Regel einfach $\upsilon := f(\xi)$ und nennen $\upsilon$ 
-die *transformierte Zufallsvariable*. 
+Das Theorem formalisiert die oben etablierte Intuition, dass die Anwendung einer
+Funktion auf eine zufällige Größe im Allgemeinen wieder eine zufällige Größe
+ergibt. In einem Beweis von @thm-transformation-eines-zufallsvektors müsste die
+Messbarkeit von $\upsilon$ als Folge der Messbarkeit von $\xi$ und $f$
+nachgewiesen werden. Im Folgenden ist oft $\mathcal{X} := \mathbb{R}$ und
+$f : \mathbb{R} \to \mathbb{R}$. Wir schreiben in diesem Fall in der Regel
+einfach $\upsilon := f(\xi)$ und nennen $\upsilon$ die *transformierte
+Zufallsvariable*.
 
-In @sec-univariate-transformationstheoreme betrachten wir Theoreme zur 
-Transformation von Zufallsvariablen in Abhängigkeit von der Art der betrachteten 
-Funktion $f$. In @sec-multivariate-transformationstheoreme betrachten wir ein 
-Theorem zur Transformation von Zufallsvektoren bei bijektiver Transformationsfunktion
-und die Bestimmung von Verteilungen bei der binären Verknüpfungen von Zufallsvariablen.
+In @sec-univariate-transformationstheoreme betrachten wir Theoreme zur
+Transformation von Zufallsvariablen in Abhängigkeit von der Art der betrachteten
+Funktion $f$. In @sec-multivariate-transformationstheoreme betrachten wir ein
+Theorem zur Transformation von Zufallsvektoren bei bijektiver
+Transformationsfunktion und die Bestimmung von Verteilungen bei der binären
+Verknüpfung von Zufallsvariablen.
 
 ## Univariate Transformationstheoreme {#sec-univariate-transformationstheoreme}
 
 @thm-univariate-wdf-transformation-bei-bijektiven-abbildungen gibt eine Formel
 zur Berechnung der WDF $p_\upsilon$ von $\upsilon := f(\xi)$, wenn $\xi$ eine
-Zufallsvariable mit WDF $p_\xi$ ist und $f$ eine bijektive Funktion ist. 
+Zufallsvariable mit WDF $p_\xi$ ist und $f$ eine bijektive Funktion ist.
 
 :::{#thm-univariate-wdf-transformation-bei-bijektiven-abbildungen}
 ## Univariate WDF Transformation bei bijektiven Abbildungen
 
-$\xi$ sei eine Zufallsvariable mit WDF $p_\xi$ für die $\mathbb{P}(]a,b[) = 1$ gilt,
-wobei $a$ und/oder $b$ entweder endlich oder unendlich seien. Weiterhin sei
+$\xi$ sei eine Zufallsvariable mit WDF $p_\xi$, für die
+$\mathbb{P}(\xi \in ]a,b[) = 1$ gilt, wobei $a$ und/oder $b$ entweder endlich
+oder unendlich seien. Weiterhin sei
 \begin{equation}
 \upsilon := f(\xi),
 \end{equation}
-wobei die univariate reellwertige Funktion $f : ]a,b[ \to \mathbb{R}$ differenzierbar
-und bijektiv auf $]a,b[$ sei. $f(]a,b[)$ sei das Bild von $]a,b[$ unter $f$.
-Schließlich sei $f^{-1}(y)$ der Wert der Umkehrunktion von $f(x)$ für
-$y \in f(]a,b[)$ und $f'(x)$ sei die Ableitung von $f$ an der Stelle $x$.
-Dann ist die WDF von $\upsilon$ gegeben durch
+wobei die univariate reellwertige Funktion $f : ]a,b[ \to \mathbb{R}$ stetig
+differenzierbar und bijektiv auf ihr Bild sei. Es gelte $f'(x) \neq 0$ für alle
+$x \in ]a,b[$. $f(]a,b[)$ sei das Bild von $]a,b[$ unter $f$. Schließlich sei
+$f^{-1}(y)$ der Wert der Umkehrfunktion von $f$ für $y \in f(]a,b[)$ und $f'(x)$
+sei die Ableitung von $f$ an der Stelle $x$. Dann ist die WDF von $\upsilon$
+gegeben durch
 \begin{equation}
 p_\upsilon : \mathbb{R} \to \mathbb{R}_{\ge 0}, y \mapsto p_\upsilon(y) :=
 \begin{cases}
@@ -136,53 +147,58 @@ Wir halten zunächst fest, dass weil $f$ eine differenzierbare bijektive Funktio
 auf $]a,b[$ ist, $f$ entweder strikt wachsend oder strikt fallend ist. Nehmen
 wir zunächst an, dass $f$ auf $]a,b[$ strikt wachsend ist. Dann ist auch
 $f^{-1}$ für alle $y \in f(]a,b[)$ wachsend, und es gilt
-\begin{equation*}
+\begin{equation}
+\begin{aligned}
 P_\upsilon(y)
-= \mathbb{P}(\upsilon \le y)
+&= \mathbb{P}(\upsilon \le y)
 = \mathbb{P}\left(f(\xi) \le y\right)
-= \mathbb{P}\left(f^{-1}(f(\xi)) \le f^{-1}(y)\right)
-= \mathbb{P}\left(\xi \le f^{-1}(y)\right)
+= \mathbb{P}\left(f^{-1}(f(\xi)) \le f^{-1}(y)\right) \\
+&= \mathbb{P}\left(\xi \le f^{-1}(y)\right)
 = P_\xi\left(f^{-1}(y)\right).
-\end{equation*}
-$P_\upsilon$ ist also differenzierbar an allen Stellen $y$, an denen sowohl $f^{-1}$
-als auch $P_\xi$ differenzierbar sind. Mit der Kettenregel und dem
-Satz von der Umkehrabbildung $(f^{-1}(x))' = 1/f'(f^{-1}(x))$, folgt dann,
-dass die WDF $p_\upsilon$
-sich ergibt wie folgt:
-\begin{equation*}
+\end{aligned}
+\end{equation}
+$P_\upsilon$ ist also differenzierbar an allen Stellen $y$, an denen sowohl
+$f^{-1}$ als auch $P_\xi$ differenzierbar sind. Mit der Kettenregel und dem Satz
+von der Umkehrabbildung $(f^{-1}(x))' = 1/f'(f^{-1}(x))$, folgt dann, dass die
+WDF $p_\upsilon$ sich ergibt wie folgt:
+\begin{equation}
 p_\upsilon(y)
 = \frac{d}{dy}P_\upsilon(y)
 = \frac{d}{dy}P_\xi\left(f^{-1}(y)\right)
 = p_\xi\left(f^{-1}(y)\right)\frac{d}{dy}f^{-1}(y)
 = \frac{1}{f'\left(f^{-1}(y)\right)} p_\xi\left(f^{-1}(y)\right),
-\end{equation*}
-Weil $f^{-1}$ strikt wachsend ist, ist $d/dy (f^{-1}(y))$ positiv und das Theorem
-trifft zu. Analog gilt, dass wenn $f$ auf $]a,b[$ strikt fallend ist, dann ist
-auch  $f^{-1}$ für alle $y \in f(]a,b[)$ fallend und es gilt
-\begin{equation*}
+\end{equation}
+Weil $f$ strikt wachsend ist und $f'(x) \neq 0$ gilt, ist $f'(x) > 0$. Damit
+ist auch $d/dy (f^{-1}(y))$ positiv und das Theorem trifft zu. Ist $f$ auf
+$]a,b[$ strikt fallend, so ist auch $f^{-1}$ auf $f(]a,b[)$ strikt fallend und
+es gilt
+\begin{equation}
 P_\upsilon(y)
 = \mathbb{P}(f(\xi) \le y)
 = \mathbb{P}\left(f^{-1}(f(\xi)) \ge f^{-1}(y)\right)
 = \mathbb{P}\left(\xi \ge f^{-1}(y)\right)
 = 1 - P_\xi\left(f^{-1}(y) \right),
-\end{equation*}
-Mit der Kettenregel und dem Satz von der Umkehrabbildung  folgt dann
-\begin{equation*}
+\end{equation}
+Mit der Kettenregel und dem Satz von der Umkehrabbildung folgt dann
+\begin{equation}
 p_\upsilon(y)
-= \frac{d}{dy}(1 - P_\upsilon(y))
+= \frac{d}{dy}P_\upsilon(y)
 = -\frac{d}{dy}P_\xi\left(f^{-1}(y)\right)
 = -p_\xi\left(f^{-1}(y)\right)\frac{d}{dy}f^{-1}(y)
 = -\frac{1}{f'\left(f^{-1}(y)\right)} p_\xi\left(f^{-1}(y)\right).
-\end{equation*}
-Weil $f^{-1}$ strikt fallend ist, ist $d/dy (f^{-1}(y))$ negativ, so dass
-$-d/dy (f^{-1}(y))$ gleich $|d/dy (f^{-1}(y))|$ ist und das Theorem trifft zu.
+\end{equation}
+Weil $f$ strikt fallend ist und $f'(x) \neq 0$ gilt, ist $f'(x) < 0$. Damit ist
+$d/dy (f^{-1}(y))$ negativ, sodass $-d/dy (f^{-1}(y))$ gleich
+$|d/dy (f^{-1}(y))|$ ist und das Theorem trifft zu.
 :::
 
-Ein wichtiger Anwendungsfall von @thm-univariate-wdf-transformation-bei-bijektiven-abbildungen ist @thm-univariates-wdf-transformationstheorem-bei-linear-affinen-abbildungen. Im Vergleich
-zu @thm-univariate-wdf-transformation-bei-bijektiven-abbildungen gibt 
-@thm-univariates-wdf-transformationstheorem-bei-linear-affinen-abbildungen 
-eine vereinfachte Formel zur Berechnung der WDF $p_\upsilon$ von $\upsilon := f(\xi)$ an, 
-wenn $f$ eine linear-affine Funktion ist. 
+Ein wichtiger Anwendungsfall von
+@thm-univariate-wdf-transformation-bei-bijektiven-abbildungen ist
+@thm-univariates-wdf-transformationstheorem-bei-linear-affinen-abbildungen. Im
+Vergleich zu @thm-univariate-wdf-transformation-bei-bijektiven-abbildungen gibt
+@thm-univariates-wdf-transformationstheorem-bei-linear-affinen-abbildungen eine
+vereinfachte Formel zur Berechnung der WDF $p_\upsilon$ von $\upsilon := f(\xi)$
+an, wenn $f$ eine linear-affine Funktion ist.
 
 :::{#thm-univariates-wdf-transformationstheorem-bei-linear-affinen-abbildungen}
 ## Univariates WDF Transformationstheorem bei linear-affinen Abbildungen
@@ -202,7 +218,8 @@ Wir halten zunächst fest, dass
 \begin{equation}
 f^{-1} : \mathbb{R} \to \mathbb{R}, y  \mapsto f^{-1}(y) = \frac{y - b}{a}
 \end{equation}
-ist, weil dann $f \circ f^{-1} = \mbox{id}_{\mathbb{R}}$  gilt, wie man anhand von
+ist, weil dann $f \circ f^{-1} = \mbox{id}_{\mathbb{R}}$ gilt, wie man anhand
+von
 \begin{equation}
 f(f^{-1}(x)) = a \left(\frac{x - b}{a}\right) + b = x - b + b = x \mbox{ für alle } x \in \mathbb{R}
 \end{equation}
@@ -210,39 +227,45 @@ einsieht. Wir halten weiterhin fest, dass
 \begin{equation}
 f' : \mathbb{R} \to \mathbb{R}, x \mapsto f'(x) = \frac{d}{dx}(ax  + b) = a.
 \end{equation}
-Also folgt mit @thm-univariate-wdf-transformation-bei-bijektiven-abbildungen, dass
-\begin{align}
+Also folgt mit @thm-univariate-wdf-transformation-bei-bijektiven-abbildungen,
+dass
+\begin{equation}
 \begin{split}
 p_\upsilon : \mathbb{R} \to \mathbb{R}_{\ge 0}, y \mapsto p_\upsilon(y)
 & = \frac{1}{\vert f^{'}\left(f^{-1}(y)\right)\vert}p_\xi\left(f^{-1}(y)\right) \\
 & = \frac{1}{|a|}p_\xi\left(\frac{y - b}{a}\right).
 \end{split}
-\end{align}
+\end{equation}
 :::
 
-@thm-univariate-wdf-transformation-bei-stückweise-bijektiven-abbildungen gibt 
+@thm-univariate-wdf-transformation-bei-stückweise-bijektiven-abbildungen gibt
 eine Formel zur Berechnung der WDF $p_\upsilon$ von $\upsilon := f(\xi)$ an,
 wenn $f$ zumindest in Teilen bijektiv ist.
 
 :::{#thm-univariate-wdf-transformation-bei-stückweise-bijektiven-abbildungen}
 ## Univariate WDF Transformation bei stückweise bijektiven Abbildungen
-$\xi$ sei eine Zufallsvariable mit Ergebnisraum $\mathcal{X}$ und WDF $p_\xi$. Weiterhin sei
+$\xi$ sei eine Zufallsvariable mit Ergebnisraum $\mathcal{X}$ und WDF $p_\xi$.
+Weiterhin sei
 \begin{equation}
 \upsilon = f(\xi),
 \end{equation}
-wobei $f$ so beschaffen sei, dass der Ergebnisraum von $\xi$ in eine endliche Anzahl
-von Mengen $\mathcal{X}_1,...,\mathcal{X}_k$ mit einer entsprechenden Anzahl von
-Mengen $\mathcal{Y}_1 := f(\mathcal{X}_1), ..., \mathcal{Y}_k :=  f(\mathcal{X}_k)$
-im Ergebnisraum $\mathcal{Y}$ von $\upsilon$ partitioniert werden kann (wobei nicht
+wobei $f$ so beschaffen sei, dass der Ergebnisraum von $\xi$ in eine endliche
+Anzahl von Mengen $\mathcal{X}_1,...,\mathcal{X}_k$ mit einer entsprechenden
+Anzahl von Mengen
+$\mathcal{Y}_1 := f(\mathcal{X}_1), ..., \mathcal{Y}_k := f(\mathcal{X}_k)$ im
+Ergebnisraum $\mathcal{Y}$ von $\upsilon$ partitioniert werden kann (wobei nicht
 notwendigerweise $\mathcal{Y}_i \cap \mathcal{Y}_j = \emptyset, 1 \le i,j \le k$
-gelten muss), sodass die Abbildung $f$ für alle $\mathcal{X}_1,...,\mathcal{X}_k$
-bijektiv ist (d.h. $f$ ist eine *stückweise* bijektive Abbildung). Für
-$i = 1,...,k$ bezeichne $f_i^{-1}$ die Umkehrfunktion von $f$ auf $\mathcal{Y}_i$.
-Schließlich nehmen wir an, dass die Ableitungen $f_i^{\prime}$ für alle $i=1,...,k$
-existieren und stetig sind. Dann ist eine WDF von $\upsilon$ durch
+gelten muss), sodass die Abbildung $f$ für alle
+$\mathcal{X}_1,...,\mathcal{X}_k$ bijektiv ist (d.h. $f$ ist eine *stückweise*
+bijektive Abbildung). Für $i = 1,...,k$ bezeichne $f_i$ die Einschränkung von
+$f$ auf $\mathcal{X}_i$ und $f_i^{-1}$ deren Umkehrfunktion auf $\mathcal{Y}_i$.
+Schließlich nehmen wir an, dass die Ableitungen $f_i^{\prime}$ für alle
+$i=1,...,k$ existieren, stetig sind und für alle $x \in \mathcal{X}_i$ ungleich
+null sind. Dann ist eine WDF von $\upsilon$ durch
 \begin{equation}
 p_\upsilon : \mathcal{Y} \to \mathbb{R}_{\ge 0}, y \mapsto p_\upsilon(y) :=
-\sum_{i=1}^k 1_{\mathcal{Y}_i} (y) \frac{1}{\vert  f^{'}_i(f^{-1}_i(y)) \vert}p_\xi\left(f^{-1}_i(y)\right).
+\sum_{i \in \{j \in \{1,\ldots,k\} : y \in \mathcal{Y}_j\}}
+\frac{1}{\vert f_i'(f_i^{-1}(y)) \vert}p_\xi\left(f_i^{-1}(y)\right)
 \end{equation}
 gegeben.
 :::
@@ -251,32 +274,35 @@ Für einen Beweis verweisen wir auf @casella2002.
 
 ## Multivariate Transformationstheoreme {#sec-multivariate-transformationstheoreme}
 
-@thm-multivariate-wdf-transformation-bei-bijektiven-abbildungen liefert eine Formel 
-zur Berechnung der WDF $p_\upsilon$ von $\upsilon := f(\xi)$, wenn $\xi$ ein Zufallsvektor 
-mit WDF $p_\xi$ ist und $f$ eine bijektive multivariate vektorwertigeFunktion ist.
-Es handelt sich dabei um eine direkte Generalisierung von @thm-univariate-wdf-transformation-bei-bijektiven-abbildungen. 
+@thm-multivariate-wdf-transformation-bei-bijektiven-abbildungen liefert eine
+Formel zur Berechnung der WDF $p_\upsilon$ von $\upsilon := f(\xi)$, wenn $\xi$
+ein Zufallsvektor mit WDF $p_\xi$ ist und $f$ eine bijektive multivariate
+vektorwertige Funktion ist. Es handelt sich dabei um eine direkte
+Generalisierung von
+@thm-univariate-wdf-transformation-bei-bijektiven-abbildungen.
 
 :::{#thm-multivariate-wdf-transformation-bei-bijektiven-abbildungen}
 ## Multivariate WDF Transformation bei bijektiven Abbildungen
-$\xi$ sei ein $n$-dimensionaler Zufallsvektor mit Ergebnisraum $\mathbb{R}^n$ und
-WDF $p_\xi$. Weiterhin sei
+$\xi$ sei ein $n$-dimensionaler Zufallsvektor mit Ergebnisraum $\mathbb{R}^n$
+und WDF $p_\xi$. Weiterhin sei
 \begin{equation}
 \upsilon := f(\xi),
 \end{equation}
-wobei die multivariate vektorwertige Funktion $f : \mathbb{R}^n \to \mathbb{R}^n$
-differenzierbar und bijektiv auf $]a,b[$ sei. Schließlich seien
+wobei die multivariate vektorwertige Funktion $f : \mathbb{R}^n \to
+\mathbb{R}^n$
+stetig differenzierbar und bijektiv auf $\mathbb{R}^n$ sei. Schließlich seien
 \begin{equation}
 J^f(x)
 = \left(\frac{\partial}{\partial x_j}f_i(x)\right)_{1\le i \le n, 1 \le j \le n}
 \in \mathbb{R}^{n \times n}
 \end{equation}
-die Jacobi-Matrix von $f$ an der Stelle $x \in \mathbb{R}^n$, $|J^f(x)|$ die
-Determinante von $J^f(x)$, und es sei $|J^f(x)| \neq 0$ für alle $x \in \mathbb{R}^n$.
-Dann ist eine WDF von $\upsilon$ durch
+die Jacobi-Matrix von $f$ an der Stelle $x \in \mathbb{R}^n$, $\det J^f(x)$ die
+Determinante von $J^f(x)$, und es sei $\det J^f(x) \neq 0$ für alle
+$x \in \mathbb{R}^n$. Dann ist eine WDF von $\upsilon$ durch
 \begin{equation}\label{eq:mpdf_transform}
 p_\upsilon : \mathbb{R}^n \to \mathbb{R}_{\ge 0}, y \mapsto p_\upsilon(y) :=
 \begin{cases}
-\frac{1}{|J^f\left(f^{-1}(y)\right)|}p_\xi\left(f^{-1}(y)\right)
+\frac{1}{\left|\det J^f\left(f^{-1}(y)\right)\right|}p_\xi\left(f^{-1}(y)\right)
 & \mbox{ für } y\in f(\mathbb{R}^n) \\
 0
 & \mbox{ für } y \in \mathbb{R}^n \setminus f(\mathbb{R}^n)
@@ -287,27 +313,28 @@ gegeben.
 
 Für einen Beweis verweisen wir auf @billingsley1995.
 
-Das folgende sogenannte *Konvolutionstheorem* liefert eine Formel zur Berechnung der 
-WDF $p_\upsilon$ von $\upsilon := \xi_1 + \xi_2$, wenn $\xi_1$ und $\xi_2$ zwei 
-Zufallsvariablen mit WDFen $p_{\xi_1}$ und $p_{\xi_2}$ sind. 
+Das folgende sogenannte *Konvolutionstheorem* liefert eine Formel zur Berechnung
+der WDF $p_\upsilon$ von $\upsilon := \xi_1 + \xi_2$, wenn $\xi_1$ und $\xi_2$
+zwei Zufallsvariablen mit WDFen $p_{\xi_1}$ und $p_{\xi_2}$ sind.
 
 :::{#thm-summe-unabhängiger-zufallsvariablen-konvolution}
 ## Summe unabhängiger Zufallsvariablen (Konvolution)
-$\xi_1$ und $\xi_2$ seien zwei kontinuierliche unabhängige Zufallsvariablen mit WDF
-$p_{\xi_1}$ und $p_{\xi_2}$, respektive. $\upsilon := \xi_1 + \xi_2$ sei die Summe von $\xi_1$
-und $\xi_2$. Dann ergibt sich eine WDF der Verteilung von $\upsilon$ als
+$\xi_1$ und $\xi_2$ seien zwei kontinuierliche unabhängige Zufallsvariablen mit
+WDF $p_{\xi_1}$ und $p_{\xi_2}$, respektive. $\upsilon := \xi_1 + \xi_2$ sei
+die Summe von $\xi_1$ und $\xi_2$. Dann ergibt sich eine WDF der Verteilung von
+$\upsilon$ als
 \begin{equation}
 p_\upsilon(y)
 = \int_{-\infty}^\infty p_{\xi_1}(y - x_2)p_{\xi_2}(x_2)\,dx_2
 = \int_{-\infty}^\infty p_{\xi_1}(x_1)p_{\xi_2}(y - x_1)\,dx_1
 \end{equation}
-Die Formel für die WDF $p_\upsilon$ heißt *Konvolution* oder *Faltung* von 
+Die Formel für die WDF $p_\upsilon$ heißt *Konvolution* oder *Faltung* von
 $p_{\xi_1}$ und $p_{\xi_2}$.
 :::
 
 :::{.proof}
-Wir nutzen das multivariate WDF Transformationstheorem für bijektive Abbildungen.
-Dazu definieren wir zunächst
+Wir nutzen das multivariate WDF Transformationstheorem für bijektive
+Abbildungen. Dazu definieren wir zunächst
 \begin{equation}
 f: \mathbb{R}^2 \to \mathbb{R}^2, x \mapsto f(x) :=
 \begin{pmatrix}
@@ -319,15 +346,16 @@ x_2
 z_1 \\ z_2
 \end{pmatrix}
 \end{equation}
-Die inverse Funktion von $f$ ist dann gegeben durch
+Wir setzen $\xi := (\xi_1,\xi_2)^\top$ und $\zeta := f(\xi)$. Die inverse
+Funktion von $f$ ist dann gegeben durch
 \begin{equation}
-f: \mathbb{R}^2 \to \mathbb{R}^2, z \mapsto f(z) :=
+f^{-1}: \mathbb{R}^2 \to \mathbb{R}^2, z \mapsto f^{-1}(z) :=
 \begin{pmatrix}
-z_1 - x_2 \\
+z_1 - z_2 \\
 z_2
 \end{pmatrix}
 \end{equation}
-weil dann $f \circ f^{-1} = \mbox{id}_{\mathbb{R}^2}$ gilt, wie man anhand von
+weil dann $f^{-1} \circ f = \mbox{id}_{\mathbb{R}^2}$ gilt, wie man anhand von
 \begin{equation}
 f^{-1}\left(f(x)\right)
 =
@@ -368,43 +396,54 @@ J^{f}(x) =
 0 &  1 \\
 \end{pmatrix}
 \end{equation}
-und die Jacobideterminante damit zu $|J^f(x)| = 1$. Wir halten weiterhin fest, 
-dass die Unabhängigkeit von $\xi_1$ und $\xi_2$ impliziert, dass
+und die Jacobideterminante damit zu $\det J^f(x) = 1$. Wir halten weiterhin
+fest, dass die Unabhängigkeit von $\xi_1$ und $\xi_2$ impliziert, dass
 \begin{equation}
-p_{\xi_1,\xi_2}(x_1,x_2) = p_{\xi_1}(x_1)p_{\xi_2}(x_2)
+p_{\xi_1,\xi_2}(x_1,x_2) = p_{\xi_1}(x_1)p_{\xi_2}(x_2).
 \end{equation}
-impliziert. Einsetzen und Integration hinsichtlich $x_2$ ergibt dann  
-für $z \in f(\mathbb{R}^2)$
-\begin{align}
+Einsetzen ergibt dann für $z \in f(\mathbb{R}^2)$
+\begin{equation}
 \begin{split}
 p_\zeta(z)
-& = \frac{1}{|J^f\left(f^{-1}(z)\right)|}p_\xi\left(f^{-1}(z)\right) \\
-& = \frac{1}{1}p_{\xi_1,\xi_2}\left(z_1 - x_2, x_2\right) \\
-& = p_{\xi_1}(z_1 - x_2)p_{\xi_2}(x_2)
+& = \frac{1}{\left|\det J^f\left(f^{-1}(z)\right)\right|}p_\xi\left(f^{-1}(z)\right) \\
+& = \frac{1}{1}p_{\xi_1,\xi_2}\left(z_1 - z_2, z_2\right) \\
+& = p_{\xi_1}(z_1 - z_2)p_{\xi_2}(z_2)
 \end{split}
-\end{align}
-Integration über $x_2$ ergibt dann eine WDF für die marginale Verteilung von $\zeta_1$
-\begin{align}
+\end{equation}
+Integration über $z_2$ ergibt dann eine WDF für die marginale Verteilung von
+$\zeta_1$
+\begin{equation}
 \begin{split}
 p_{\zeta_1}(z_1)
-& = \int_{-\infty}^{\infty} p_{\xi_1}(z_1 - x_2)p_{\xi_2}(x_2)\,dx_2
+& = \int_{-\infty}^{\infty} p_{\xi_1}(z_1 - z_2)p_{\xi_2}(z_2)\,dz_2
 \end{split}
-\end{align}
-Mit $\zeta_1 = \xi_1 + \xi_2 = \upsilon$ ergibt sich dann die erste Form des 
-Konvolutionstheorems zu
-\begin{align}
+\end{equation}
+Mit $\zeta_1 = \xi_1 + \xi_2 = \upsilon$ ergibt sich dann die erste Form des
+Konvolutionstheorems nach Umbenennung der Integrationsvariablen zu
+\begin{equation}
+\begin{aligned}
 p_\upsilon(y)
 & = \int_{-\infty}^{\infty} p_{\xi_1}(y - x_2)p_{\xi_2}(x_2)\,dx_2.
-\end{align}
+\end{aligned}
+\end{equation}
 :::
 
 
 ## Selbstkontrollfragen {.unnumbered .unlisted}
 \footnotesize
-1. Erläutern Sie das Konzept der Transformation einer Zufallsvariable am Beispiel von $\upsilon := \xi^2$.
+
+1. Erläutern Sie den Begriff der Transformation einer Zufallsvariable.
+1. Erläutern Sie die zentrale Idee der Transformationstheoreme.
 
 ## Lösungen {.unnumbered .unlisted}
 
-1. Siehe Erläuterungen zu @fig-hist-x und @fig-hist-y.
+1. Mit einer Transformation ist hier die Anwendung einer Funktion auf eine
+   Zufallsvariable oder die Verknüpfung mehrerer Zufallsvariablen durch eine
+   Funktion gemeint. Beispielsweise entsteht $\upsilon := \xi^2$ durch
+   Quadrieren von $\xi$. Siehe auch @fig-hist-x und @fig-hist-y.
+1. Transformationstheoreme ermöglichen es, aus der WDF einer Zufallsvariable
+   oder eines Zufallsvektors und der Transformationsfunktion die WDF der
+   transformierten Zufallsvariable zu berechnen, sofern die Voraussetzungen des
+   jeweiligen Theorems erfüllt sind.
 
 \normalsize

@@ -6,9 +6,11 @@ Daten zu repräsentieren und mit ihnen zu arbeiten. In klassischen 3GL-Programmi
 unterscheidet man *fundamentale*, *zusammengesetzte* und *selbstdefinierte* Datenstrukturen.
 
 *Fundamentale Datenstrukturen* sind in der Programmiersprache vordefiniert. Typische Beispiele sind
-Behälter für logische Werte (`TRUE`, `FALSE`), ganze Zahlen (`int8`), die z.B. die 256 Werte
+Behälter für logische Werte (`TRUE`, `FALSE`), ganze Zahlen (`int8`), die z. B.
+die 256 Werte
 von -128 bis 127 repräsentieren, Gleitkommazahlen (`single`, `double`) mit
-unterschiedlicher Genauigkeit, oder Schriftzeichen (`a`, `b`), die oft in Anführungszeichen
+unterschiedlicher Genauigkeit oder Schriftzeichen (`a`, `b`), die oft in
+Anführungszeichen
 gesetzt werden. Mit diesen grundlegenden Datentypen sind typischerweise passende
 Operationen verknüpft, wie `AND`/`OR` für logische Werte, `+`, `-` für
 Ganzzahlen, `+`, `-`, `*` und `/` für Gleitkommazahlen oder die Konkatenation für Zeichen.
@@ -35,12 +37,13 @@ Programmiersprache vertraut zu machen, bieten sich folgende Leitfragen an:
 
 * Welche fundamentalen Datenstrukturen bietet die Sprache an?
 * Welche Operationen darauf sind bereits definiert?
-* Wie lautet die Syntax zur Definition einer Variable eines fundamentalen Datentyps?
+* Wie lautet die Syntax zur Definition einer Variablen eines fundamentalen
+Datentyps?
 * Wie lautet die Syntax, um vordefinierte Operationen aufzurufen?
 
 *Zusammengesetzte Datenstrukturen*
 
-* Welche Container und zugehörige Operationen bietet die Programmiersprache?
+* Welche Container und zugehörigen Operationen bietet die Programmiersprache?
 * Wie lautet die Syntax zum Umgang mit einem Container?
 
 *Selbstdefinierte Datenstrukturen*
@@ -65,7 +68,8 @@ sind numerische Vektoren, logische Vektoren oder Zeichenketten. *Rekursive Objek
 hingegen können Komponenten unterschiedlichen Typs enthalten. Dazu gehören insbesondere
 Listen und Dataframes, die es erlauben, heterogene Daten zusammenzufassen.
 
-Jedes **R** Objekt lässt sich eindeutig beschreiben durch drei zentrale Eigenschaften:
+Jedes **R**-Objekt lässt sich eindeutig beschreiben durch drei zentrale
+Eigenschaften:
 seinen *Modus*, seine *Länge* und optional durch weitere *Attribute*. Der *Modus*
 eines Objekts gibt den grundlegenden Datentyp eines Objekts an und ist eng mit dem
 *Typ* und der *Klasse* eines Objekts verwandt, wie im Folgenden erläutert. Neben
@@ -88,30 +92,32 @@ identisch.
 Grob gesagt entspricht der *Modus* der grundlegenden Natur eines Objekts und ist
 insbesondere so gewählt, dass eine hohe Kompatibilität zum Datenstrukturklassifikationssystem
 von **S** (@becker1988) besteht. Beispiele für Modi sind `numeric`, `character`,
-`logical`, oder `list`. Der Modus eines Objektes kann mit der Funktion `mode()`
+`logical` oder `list`. Der Modus eines Objektes kann mit der Funktion `mode()`
 abgerufen werden, wie folgendes Beispiel zeigt.
 
 \footnotesize
 ```{r}
-mode(42)                            # numeric
-mode(1L)                            # numeric
-mode("hallo")                       # character
-mode(TRUE)                          # logical
-mode(list(1, 2, 3))                 # list
-mode(factor(c("a", "b")))           # R Faktor => numeric
-mode(Sys.Date())                    # R Datum  => numeric
-mode(lm(mpg ~ wt, data=mtcars))     # R Lineares Model => list
+mode(42)                                    # numeric
+mode(1L)                                    # numeric
+mode("hallo")                               # character
+mode(TRUE)                                  # logical
+mode(list(1, 2, 3))                         # list
+mode(factor(c("a", "b")))                   # R-Faktor => numeric
+mode(Sys.Date())                            # R-Datum => numeric
+mode(lm(mpg ~ wt, data=mtcars))             # lineares R-Modell => list
 ```
 \normalsize
 
 Etwas näher an der internen Repräsentation eines Objekts im Speicher und damit
-etwas technischerer Natur ist der *Typ* eines **R** Objekts. Dies wird insbesondere
+etwas technischerer Natur ist der *Typ* eines **R**-Objekts. Dies wird
+insbesondere
 hinsichtlich Objekten von Modus `numeric` deutlich. Hier gibt es die klassischen
-3GL Typenunterscheidungen `integer` oder `double`. Ein anderes Beispiel ist der Modus *Faktor*.
+3GL-Typenunterscheidungen `integer` oder `double`. Ein anderes Beispiel ist der
+Modus *Faktor*.
 Wie wir an späterer Stelle sehen werden, sehen Faktoren in **R**
 für den Nutzer aus wie kategorische Daten, oft von Schriftzeichenart. Ihr Modus
 ist allerdings `numeric` und ihr Typ `integer`. Dies hängt damit zusammen, dass
-Faktoren in **R** oft dazu genutzt werden, auf der Benutzterebene experimentelle
+Faktoren in **R** oft dazu genutzt werden, auf der Benutzerebene experimentelle
 Bedingungen zu spezifizieren, die meist aussagekräftige Namen wie "Treatment" oder
 "Kontrolle" haben, in der Datenanalyse aber durch mathematische Matrizen mit
 ganzzahligen Einträgen repräsentiert werden. Der Typ eines Objektes kann mit der
@@ -120,20 +126,21 @@ die Gemeinsamkeiten und Unterschiede zu den oben aufgerufenen Modi der gleichen 
 
 \footnotesize
 ```{r}
-typeof(42)                          # double
-typeof(1L)                          # integer
-typeof("hallo")                     # character
-typeof(TRUE)                        # logical
-typeof(list(1,2,3))                 # list
-typeof(factor(c("a", "b")))         # R Faktor => integer
-typeof(Sys.Date())                  # R Datum  => double
-typeof(lm(mpg ~ wt, data=mtcars))   # R Lineares Model = list
+typeof(42)                                  # double
+typeof(1L)                                  # integer
+typeof("hallo")                             # character
+typeof(TRUE)                                # logical
+typeof(list(1,2,3))                         # list
+typeof(factor(c("a", "b")))                 # R-Faktor => integer
+typeof(Sys.Date())                          # R-Datum => double
+typeof(lm(mpg ~ wt, data=mtcars))           # lineares R-Modell = list
 ```
 \normalsize
 
 Die Klasse eines Objektes schließlich spezifiziert die Art eines Objektes aus
 der Perspektive der objekt-orientierten Programmierung in **R**. Dabei ist es
-für ein Objekt insbesondere relevant, wie generische Funktionen wie z.B. `print()`
+für ein Objekt insbesondere relevant, wie generische Funktionen wie z. B.
+`print()`
 oder `summary()` mit dem Objekt umgehen. Im Gegensatz zu Modi und Typen können
 Programmierende die Klasse von Objekten selbst festlegen und so generische
 Funktionen entwickeln, die auf viele Objektarten anwendbar sind und trotz ihres
@@ -144,14 +151,14 @@ zu den oben aufgerufenen Modi und Typen der gleichen Objekte.
 
 \footnotesize
 ```{r}
-class(42)                          # numeric
-class(1L)                          # integer
-class("hallo")                     # character
-class(TRUE)                        # logical
-class(list(1,2,3))                 # list
-class(factor(c("a", "b")))         # R Faktor => "factor"
-class(Sys.Date())                  # R Datum  => "Date"
-class(lm(mpg ~ wt, data=mtcars))   # R Lineares Model => "lm"
+class(42)                                   # numeric
+class(1L)                                   # integer
+class("hallo")                              # character
+class(TRUE)                                 # logical
+class(list(1,2,3))                          # list
+class(factor(c("a", "b")))                  # R-Faktor => "factor"
+class(Sys.Date())                           # R-Datum => "Date"
+class(lm(mpg ~ wt, data=mtcars))            # lineares R-Modell => "lm"
 ```
 \normalsize
 

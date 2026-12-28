@@ -1,18 +1,20 @@
 # Deskriptivstatistiken {#sec-deskriptivstatistiken}
 
-Ziel der Auswertung von Deskriptivstatistiken ist es, Datensätze möglichst effizient
-der menschlichen Betrachtung zugänglich zu machen. Sobald die Anzahl der Datenpunkte
-eines Datensatzes eine gewisse Anzahl überschreitet, sind reine Zahlendarstellungen
-für die menschliche Kognition meist eher schwer zu erfassen. Hier setzt die Deskriptivstatistik
-an und bietet neben grafischen Darstellungen größerer Datensätze auch Maßzahlen an,
-die im Sinne der Datenreduktion bestimmte charakteristische Aspekte eines Datensatzes,
-wie seinen "durchschnittlichen" Wert oder seine Variabilität beschreiben. In diesem
-Abschnitt wollen wir mit den univariaten Deskriptivstatistiken erste Verfahren
-und Maße kennenlernen, die es erlauben, Datensätze, in denen pro Studieneinheit
-eine Zahl vorliegt, zusammenzufassen. Wir betrachten dabei insbesondere *Häufigkeitsverteilungen*
-und *Histogramme*, *Verteilungsfunktionen* und *Quantile*, sowie *Maße der zentralen
-Tendenz*, die Aussagen über "durchschnittliche" Datenwerte erlauben und
-*Maße der Datenvariabilität*, die Aussagen über die Streuung der Datenwerte erlauben.
+Ziel der Auswertung von Deskriptivstatistiken ist es, Datensätze möglichst
+effizient der menschlichen Betrachtung zugänglich zu machen. Sobald die Anzahl
+der Datenpunkte eines Datensatzes eine gewisse Anzahl überschreitet, sind reine
+Zahlendarstellungen für die menschliche Kognition meist eher schwer zu erfassen.
+Hier setzt die Deskriptivstatistik an und bietet neben grafischen Darstellungen
+größerer Datensätze auch Maßzahlen an, die im Sinne der Datenreduktion bestimmte
+charakteristische Aspekte eines Datensatzes wie seinen "durchschnittlichen" Wert
+oder seine Variabilität beschreiben. In diesem Abschnitt wollen wir mit den
+univariaten Deskriptivstatistiken erste Verfahren und Maße kennenlernen, die es
+erlauben, Datensätze, in denen pro Studieneinheit eine Zahl vorliegt,
+zusammenzufassen. Wir betrachten dabei insbesondere *Häufigkeitsverteilungen*
+und *Histogramme*, *Verteilungsfunktionen* und *Quantile* sowie *Maße der
+zentralen Tendenz*, die Aussagen über "durchschnittliche" Datenwerte erlauben
+und *Maße der Datenvariabilität*, die Aussagen über die Streuung der Datenwerte
+erlauben.
 
 In Abgrenzung zur probabilistischen Modellierung im Rahmen der Frequentistischen
 und Bayesianischen Inferenz basiert die deskriptive Statistik nicht auf der
@@ -37,22 +39,22 @@ Deskriptivstatistiken, geben also viele Beispiele für ihre Berechnung mit **R**
 
 ### Anwendungsbeispiel {-}
 
-Als Anwendungsbeispiel betrachten wir durchgängig einen Datensatz zur evidenzbasierten
-Evaluation von Psychotherapie bei Depression. Dazu nehmen wir an, dass $n = 100$
-Patient:innen zufällig auf eine Treatment- und eine Kontrollstudienbedingung aufgeteilt
-wurden und zu Beginn der jeweiligen Intervention mithilfe des BDI-II Fragebogens
-zu ihrer Depressionsschwere befragt wurden. Die nach den Interventionen erhobenen
-BDI-II-Werte wollen wir in diesem Kapitel nicht betrachten. Wir nehmen also an,
-dass wir einen Datensatz wie durch folgenden **R** Code in @tbl-datensatz dargestellt
-vorliegen haben.
+Als Anwendungsbeispiel betrachten wir durchgängig einen Datensatz zur
+evidenzbasierten Evaluation von Psychotherapie bei Depression. Dazu nehmen wir
+an, dass $n = 100$ Patient:innen zufällig auf eine Treatment- und eine
+Kontrollstudienbedingung aufgeteilt wurden und zu Beginn der jeweiligen
+Intervention mithilfe des BDI-II-Fragebogens zu ihrer Depressionsschwere befragt
+wurden. Die nach den Interventionen erhobenen BDI-II-Werte wollen wir in diesem
+Kapitel nicht betrachten. Wir nehmen also an, dass wir einen Datensatz wie durch
+folgenden **R**-Code in @tbl-datensatz dargestellt vorliegen haben.
 
 ```{r, echo = F, eval = F}
 # Simulation
 set.seed(5)
-n           = 50                 # Proband:innen pro Gruppe
-mu          = c(18, 12, 19, 14)  # \mu PRE F2F, PRE ONL, POS F2F, POS ONL
-sigsqr      = 3                  # Varianzparameter
-D           = data.frame(        # Dataframe
+n           = 50                            # Proband:innen pro Gruppe
+mu          = c(18, 12, 19, 14)             # Mittelwerte: PRE T, POS T, PRE C, POS C
+sigsqr      = 3                             # Varianzparameter
+D           = data.frame(                   # Dataframe
                 c(rep("T",n), rep("C", n)),
                 c(round(rnorm(n, mu[1], sqrt(sigsqr))), round(rnorm(n, mu[3], sqrt(sigsqr)))),
                 c(round(rnorm(n, mu[2], sqrt(sigsqr))), round(rnorm(n, mu[4], sqrt(sigsqr)))))
@@ -60,15 +62,19 @@ colnames(D) = c("GROUP", "PRE", "POS")
 write.csv(D, "./_data/110-deskriptive-statistik.csv", row.names = FALSE)
 ```
 
-\tiny
+\begingroup
+\footnotesize
 ```{r}
 #| label: tbl-datensatz
-#| tbl-cap: "BDI-II-Werte (PRE) von n = 100 Patient:innen in einer Treatment (T) und einer Kontrollstudiengruppe (C) vor Beginn einer psychologischen Intervention"
-D = read.csv("./_data/110-deskriptive-statistik.csv")  # Laden des Datensatzes
-knitr::kable(D[,1:2], digits = 2, align = "c")         # R-Markdown-Tabellenoutput
+#| tbl-cap: >-
+#|   BDI-II-Werte (PRE) von n = 100 Patient:innen in einer Treatmentgruppe (T)
+#|   und einer Kontrollstudiengruppe (C) vor Beginn einer psychologischen
+#|   Intervention
+D = read.csv("./_data/110-deskriptive-statistik.csv")   # Datensatz laden
+knitr::kable(D[,1:2], digits = 2, align = "c")          # Tabellenausgabe
 ```
 
-\normalsize
+\endgroup
 
 ## Häufigkeitsverteilungen {#sec-haeufigkeitsverteilungen}
 Wir beginnen mit den Begriffen der *absoluten* und der *relativen Häufigkeitsverteilung*.
@@ -78,8 +84,9 @@ liefern.
 
 :::{#def-absolute-und-relative-haeufigkeitsverteilungen}
 ## Absolute und relative Häufigkeitsverteilungen
-$y := (y_1,...,y_n)$ sei ein Datensatz und $W := \{w_1,...,w_k\}$ mit $k \le n$
-seien die im Datensatz vorkommenden Werte. Dann heißt die Funktion
+$y := (y_1,...,y_n)$ sei ein Datensatz und $W := \{w_1,...,w_k\}$
+mit $k \le n$ sei die Menge der im Datensatz vorkommenden Werte. Dann heißt die
+Funktion
 \begin{equation}
 h : W \to \mathbb{N}, w \mapsto h(w) := \mbox{Anzahl der } y_i \mbox{ aus } y \mbox{ mit } y_i = w
 \end{equation}
@@ -90,20 +97,20 @@ r : W \to [0,1], w \mapsto r(w) := \frac{h(w)}{n}
 heißt die *relative Häufigkeitsverteilung* der Werte von $y$.
 :::
 
-Häufigkeitsverteilungen können in **R** durch Kombination der `table()` und
-`barplot()` Funktion ausgewertet und dargestellt werden. Folgender **R** Code
-erzeugt zunächst die absolute und relative Häufigkeitsverteilungen der Pre-Interventions-BDI-II
-Daten des Beispieldatensatzes.
+Häufigkeitsverteilungen können in **R** durch Kombination der `table()`- und
+`barplot()`-Funktion ausgewertet und dargestellt werden. Folgender **R**-Code
+erzeugt zunächst die absolute und die relative Häufigkeitsverteilung der
+Pre-Interventions-BDI-II-Daten des Beispieldatensatzes.
 
-\tiny
+\footnotesize
 ```{r}
-D        = read.csv("./_data/110-deskriptive-statistik.csv")  # Laden des Datensatzes
-y        = D$PRE                                              # Double vector der PRE Werte
-n        = length(y)                                          # Anzahl der Datenwerte (100)
-H        = as.data.frame(table(y))                            # absolute Häufigkeitsverteilung (dataframe)
-names(H) = c("w", "ah")                                       # Spaltenbenennung
-H$rh     = H$ah/n                                             # relative Häufigkeitsverteilung
-print(H, digits = 1)                                          # Ausgabe
+D        = read.csv("./_data/110-deskriptive-statistik.csv")    # Datensatz laden
+y        = D$PRE                                                # PRE-Werte als double
+n        = length(y)                                            # Anzahl der Werte (100)
+H        = as.data.frame(table(y))                              # Absolute Häufigkeiten
+names(H) = c("w", "ah")                                         # Spaltenbenennung
+H$rh     = H$ah/n                                               # Relative Häufigkeiten
+print(H, digits = 1)                                            # Ausgabe
 ```
 \normalsize
 
@@ -111,49 +118,50 @@ An der Ausgabe des Dataframes `H` können wir ablesen, dass im betrachteten Date
 10 verschiedene Werte `w` zwischen 14 und 23 vorkommen, wobei zum Beispiel
 die Werte 18 und 22 jeweils 21-mal bzw. zweimal auftreten. Sowohl die absolute als auch
 die relative Häufigkeitsverteilung zeigen, dass Werte um 18 im vorliegenden
-Datensatz gehäuft auftreten, Extremwerte wie 13 oder 23 dagegen eher selten.
+Datensatz gehäuft auftreten, Extremwerte wie 14 oder 23 dagegen eher selten.
 Man beachte, dass es sich bei der relativen Häufigkeitsverteilung lediglich um
 eine skalierte Form der absoluten Häufigkeitsverteilung handelt. Qualitativ, also
 hinsichtlich des gehäuften oder selteneren Vorkommens bestimmter Werte, unterscheiden
 sich beide Häufigkeitsverteilungen nicht. Dies wird insbesondere auch
 deutlich, wenn man wie in @fig-haeufigkeitsverteilungen beide Häufigkeitsverteilungen
-visualisiert. Folgender **R** Code nutzt zu diesem Zweck die Funktion `barplot()`.
+visualisiert. Folgender **R**-Code nutzt zu diesem Zweck die Funktion
+`barplot()`.
 Die Höhe des über einem Wert $w$ aufgetragenen Balkens entspricht dabei den
 Funktionswerten $h(w)$ bzw. $r(w)$. Die visuelle Einsicht entspricht
 natürlich der Inspektion des Dataframes `H`. Beide Häufigkeitsverteilungen
 zeigen, dass Werte um 18 im vorliegenden Datensatz gehäuft auftreten, wohingegen
-niedrigere oder höhere Werte wie 13 bzw. 23 dagegen eher selten sind.
+niedrigere oder höhere Werte wie 14 bzw. 23 dagegen eher selten sind.
 
-\tiny
+\footnotesize
 ```{r eval = F, message = F, warning = F}
-pdf(                                                       # PDF Kopiefunktion
-file     = "./_figures/110-haeufigkeitsverteilungen.pdf",  # Dateiname
-width    = 7,                                              # Breite (inch)
-height   = 4)                                              # Höhe (inch)
-par(                                                       # Abbildungsparameter
-mfcol    = c(1,2),                                         # Zeilen und Spaltenlayout
-las      = 1,                                              # x-Tick Orientierung
-cex      = 0.7,                                            # Annotationsvergrößerung
-cex.main = 1.3)                                            # Titelvergrößerung
-h        = H$ah                                            # h(w) Werte
-r        = H$rh                                            # r(w) Werte
-names(h) = H$w                                             # barplot braucht w Werte als names
-names(r) = H$w                                             # barplot braucht w Werte als names
-barplot(                                                   # Balkendiagramm
-h,                                                         # absolute Haeufigkeiten
-col      = "gray90",                                       # Balkenfarbe
-xlab     = "w",                                            # x Achsenbeschriftung
-ylab     = "h(w)",                                         # y Achsenbeschriftung
-ylim     = c(0,25),                                        # y Achsengrenzen
-main     = "Absolute Häufigkeitsverteilung")               # Titel
-barplot(                                                   # Balkendiagramm
-r,                                                         # absolute Haeufigkeiten
-col      = "gray90",                                       # Balkenfarbe
-xlab     = "w",                                            # x Achsenbeschriftung
-ylab     = "r(w)",                                         # y Achsenbeschriftung
-ylim     = c(0,.25),                                       # y Achsengrenzen
-main     = "Relative Häufigkeitsverteilung")               # Titel
-dev.off()                                                  # Beenden der Abbildungsbearbeitung
+pdf(                                                         # PDF-Datei öffnen
+  file     = "./_figures/110-haeufigkeitsverteilungen.pdf",  # Dateiname
+  width    = 7,                                              # Breite in Zoll
+  height   = 4)                                              # Höhe in Zoll
+par(                                                         # Grafikparameter
+  mfcol    = c(1,2),                                         # Grafikanordnung
+  las      = 1,                                              # Achsentextlage
+  cex      = 0.7,                                            # Textvergrößerung
+  cex.main = 1.3)                                            # Titelvergrößerung
+h        = H$ah                                              # h(w)-Werte
+r        = H$rh                                              # r(w)-Werte
+names(h) = H$w                                               # w-Werte als Balkennamen
+names(r) = H$w                                               # w-Werte als Balkennamen
+barplot(                                                     # Balkendiagramm
+  h,                                                         # absolute Häufigkeiten
+  col      = "gray90",                                       # Balkenfarbe
+  xlab     = "w",                                            # x-Achsentext
+  ylab     = "h(w)",                                         # y-Achsentext
+  ylim     = c(0,25),                                        # y-Achsengrenzen
+  main     = "Absolute Häufigkeitsverteilung")               # Titel
+barplot(                                                     # Balkendiagramm
+  r,                                                         # relative Häufigkeiten
+  col      = "gray90",                                       # Balkenfarbe
+  xlab     = "w",                                            # x-Achsentext
+  ylab     = "r(w)",                                         # y-Achsentext
+  ylim     = c(0,.25),                                       # y-Achsengrenzen
+  main     = "Relative Häufigkeitsverteilung")               # Titel
+dev.off()                                                    # Grafik schließen
 ```
 \normalsize
 ![Absolute und relative Häufigkeitsverteilungen der Pre-Interventions-BDI-II-Werte.](./_figures/110-haeufigkeitsverteilungen){#fig-haeufigkeitsverteilungen fig-align="center" width=80%}
@@ -177,18 +185,42 @@ Häufigkeitsverteilungen bei Datensätzen mit mehrfach auftretenden Werten.
 
 Wir geben zunächst eine Definition des Histogrammbegriffs. Man beachte,
 dass in dieser Definition der Vorgang der Klassenbildung, die Bestimmung ihrer
-absoluten und relativen Häufigkeiten, sowie die Visualisierung dieser Häufigkeiten
+absoluten und relativen Häufigkeiten sowie die Visualisierung dieser
+Häufigkeiten
 eng verzahnt sind. Dies ist der Konvention geschuldet, dass der Begriff des Histogramms
 sowohl eine bestimmte Form der Datenanalyse als auch ihre Visualisierung beschreibt.
 
 :::{#def-histogramm}
 ## Histogramm
-Ein *Histogramm* ist ein Diagramm, in dem zu einem Datensatz $y = (y_1,...,y_n)$
-mit Werten $W := \{w_1,...,w_m\}$ mit $m \le n$ für $j = 1,...,k$ über
-benachbarten Intervallen $[b_{j-1},b_j[$ mit $b_0 := \min W$ und $b_k := \max W$
-Rechtecke mit der *Breite* $d_j := b_j - b_{j-1}$ und der *Höhe* $h(w)$ oder $r(w)$
-für $w \in [b_{j-1}, b_{j}[$ abgebildet sind. Dabei werden die Intervalle $[b_{j-1},b_j[$
-*Klassen* (engl. *bins*) genannt.
+$y := (y_1,\ldots,y_n)$ sei ein Datensatz mit mindestens zwei verschiedenen
+Werten. Die Klassengrenzen seien $b_0 < b_1 < \cdots < b_k$ mit
+\begin{equation}
+b_0 := \min_{1 \le i \le n} y_i \mbox{ und } b_k := \max_{1 \le i \le n} y_i.
+\end{equation}
+Die Klassen sind definiert als
+\begin{equation}
+C_1 := \{t \in \mathbb{R} | b_0 \le t \le b_1\}
+\end{equation}
+und für $2 \le j \le k$ als
+\begin{equation}
+C_j := \{t \in \mathbb{R} | b_{j-1} < t \le b_j\}.
+\end{equation}
+Wir betrachten zunächst Klassen gleicher Breite $d := b_j - b_{j-1} > 0$.
+Jeder Datenwert gehöre genau einer Klasse an. Die *absolute Klassenhäufigkeit*
+und die *relative Klassenhäufigkeit* sind definiert als
+\begin{equation}
+h_j := \left|\{i \in \{1,\ldots,n\} | y_i \in C_j\}\right|
+\mbox{ und } r_j := \frac{h_j}{n}.
+\end{equation}
+Ein *Häufigkeitshistogramm* stellt über jeder Klasse $C_j$ ein Rechteck der
+Breite $d$ und der Höhe $h_j$ beziehungsweise $r_j$ dar. Davon zu unterscheiden
+ist ein *Dichtehistogramm*. Bei Klassenbreiten $d_j > 0$ hat das Rechteck über
+$C_j$ die Höhe
+\begin{equation}
+\frac{r_j}{d_j}.
+\end{equation}
+Seine Fläche entspricht damit der relativen Klassenhäufigkeit $r_j$.
+Die Gesamtfläche aller Rechtecke beträgt eins.
 :::
 
 Natürlich ist das visuelle Erscheinungsbild eines Histogramms stark davon abhängig, wie
@@ -197,32 +229,45 @@ Parameter dafür ist nach @def-histogramm die Anzahl der Klassen $k$, die zwisch
 dem Minimalwert $b_0$ und dem Maximalwert $b_k$ des Datensatzes gewählt werden.
 Im Folgenden stellen wir einige konventionelle Werte für die Anzahl der Klassen
 $k$ vor und berechnen und visualisieren sie am Beispiel des Beispieldatensatzes.
-Dabei gehen wir durchgängig davon aus, dass die benachbarten Intervalle $[b_{j-1},b_j[$
+Dabei gehen wir durchgängig davon aus, dass die benachbarten Klassen $C_j$
 mit $j = 1,...,k$ für die Anzahl von Klassen $k$ mit konstanter Breite $d = b_j - b_{j-1}$
 gewählt werden.
 
-Zur Berechnung und Visualisierung von Histogrammen nutzen wir die **R** Funktion
-`hist()`. Bei dieser werden die Klassen $[b_{j-1}, b_{j}[$ für $j = 1,...,k$ als
-das Argument `breaks` festgelegt. Speziell ist `breaks` der **R** Vektor
-`c(b_0,b_1,...,b_k)` mit Länge $k + 1$. Um den Effekt verschiedener Wahlen der
+Zur Berechnung und Visualisierung von Histogrammen nutzen wir die **R**-Funktion
+`hist()`. Bei dieser werden die Klassengrenzen als das Argument `breaks`
+festgelegt.
+Mit `right = TRUE` und `include.lowest = TRUE` werden die rechtsgeschlossenen
+Klassen aus @def-histogramm verwendet. Die erste Klasse schließt zusätzlich
+den Minimalwert ein. Speziell ist `breaks` der **R**-Vektor
+`c(b_0,b_1,...,b_k)` mit Länge $k + 1$.
+
+Mit `prob = TRUE` erzeugt `hist()` ein Dichtehistogramm. Die Fläche jedes
+Rechtecks entspricht dann der relativen Klassenhäufigkeit; die Gesamtfläche
+beträgt eins.
+
+Um den Effekt verschiedener Wahlen der
 Anzahl der Klassen zu veranschaulichen, lesen wir zunächst den Datensatz ein
 und bestimmen seine minimalen und maximalen Werte $b_0$ und $b_k$.
 
-\tiny
+\footnotesize
 ```{r}
 # Datensatz
-D   = read.csv("./_data/110-deskriptive-statistik.csv")  # Laden des Datensatzes
-y   = D$PRE                                              # Pre-Interventions-BDI-II-Daten
-b_0 = min(y)                                             # b_0
-b_k = max(y)                                             # b_k
+D   = read.csv("./_data/110-deskriptive-statistik.csv")     # Datensatz laden
+y   = D$PRE                                                 # PRE-BDI-II-Daten
+n   = length(y)                                             # Anzahl der Datenwerte
+b_0 = min(y)                                                # Minimum
+b_k = max(y)                                                # Maximum
 ```
 
 ```{r, echo = F}
-ds = rep(NaN,5)  # Vektorinitialisierung für Klassenbreiten
-ks = rep(NaN,5)  # Vektorinitialisierung für Anzahl der Klassen
-bs = list()      # Listeninitialisierung für breaks Argumente
-cat("\nMinimum b_0                : " , b_0,
-    "\nMaximum b_k                : " , b_k)
+ds = rep(NaN,5)                             # Vektorinitialisierung für Klassenbreiten
+ks = rep(NaN,5)                             # Speicher für Klassenanzahlen
+bs = list()                                 # Listeninitialisierung für breaks-Argumente
+cat(                                        # Ausgabe
+  "\nMinimum b_0                : ",        # Beschriftung
+  b_0,                                      # Wert
+  "\nMaximum b_k                : ",        # Beschriftung
+  b_k)                                      # Wert
 ```
 
 \normalsize
@@ -232,30 +277,35 @@ eine gewünschte konstante Breite $d$ zu erzielen. Hierzu setzt man
 \begin{equation}
 k := \left\lceil \frac{b_k - b_0}{d} \right\rceil.
 \end{equation}
-Man beachte, dass die Anwendung der Aufrundungsfunktion impliziert, dass die so
-resultierende Klassenbreite höchstens dem gewünschten Wert entspricht, aber
-auch kleiner sein kann. Folgender **R** Code verdeutlicht diesen Effekt.
+Wie in @def-histogramm betrachten wir Datensätze mit mindestens zwei
+verschiedenen Werten. Die Anwendung der Aufrundungsfunktion impliziert,
+dass die resultierende Klassenbreite höchstens dem gewünschten Wert
+entspricht, aber auch kleiner sein kann. Folgender **R**-Code verdeutlicht
+diesen Effekt.
 
-\tiny
+\footnotesize
 ```{r}
 # Histogramm mit gewünschter Klassenbreite d = 2
-d   = 2                                  # gewünschte Klassenbreite
-b_0 = min(y)                             # b_0
-b_k = max(y)                             # b_k
-k   = ceiling((b_k - b_0)/d)             # Anzahl der Klassen
-b   = seq(b_0, b_k, length.out = k + 1)  # Klassen [b_{j-1}, b_j[ (breaks)
+d = 2                                       # Gewünschte Klassenbreite
+k = ceiling((b_k - b_0)/d)                  # Anzahl der Klassen
+b = seq(b_0, b_k, length.out = k + 1)       # Klassengrenzen
 ```
 
 ```{r, echo = F}
-ks[1]   = k          # Speicherung in Klassenanzahlvektor
-ds[1]   = b[2]-b[1]  # Speicherung in Klassenbreitenvektor
-bs[[1]] = b          # Speicherung in breaks Liste
+ks[1]   = k                                 # Speicherung in Klassenanzahlvektor
+ds[1]   = b[2]-b[1]                         # Speicherung in Klassenbreitenvektor
+bs[[1]] = b                                 # Speicherung in breaks-Liste
 ```
 ```{r, echo = F}
-cat("\nGewünschte Klassenbreite d : " , d,
-    "\nKlassenanzahl k            : " , k,
-    "\nIntervalle [b_j-1, b_j]    : " , b,
-    "\nErzielte Klassenbreite  d  : " , b[2]-b[1])
+cat(                                        # Ausgabe
+  "\nGewünschte Klassenbreite d : ",        # Beschriftung
+  d,                                        # Wert
+  "\nKlassenanzahl k            : ",        # Beschriftung
+  k,                                        # Wert
+  "\nKlassengrenzen b_j         : ",        # Beschriftung
+  b,                                        # Wert
+  "\nErzielte Klassenbreite  d  : ",        # Beschriftung
+  b[2]-b[1])                                # Wert
 ```
 \normalsize
 
@@ -263,80 +313,93 @@ Die Wahl einer gewünschten Klassenbreite von $d = 1.5$ dagegen führt für den
 vorliegenden Datensatz auf eine resultierende Klassenbreite, die dem Wunsch
 entspricht.
 
-\tiny
+\footnotesize
 ```{r}
 # Histogramm mit gewünschter Klassenbreite d = 1.5
-d = 1.5                                # gewünschte Klassenbreite
-k = ceiling((b_k - b_0)/d)             # Anzahl der Klassen
-b = seq(b_0, b_k, length.out = k + 1)  # Klassen [b_{j-1}, b_j[ (breaks)
+d = 1.5                                     # Gewünschte Klassenbreite
+k = ceiling((b_k - b_0)/d)                  # Anzahl der Klassen
+b = seq(b_0, b_k, length.out = k + 1)       # Klassengrenzen
 ```
 
 ```{r, echo = F}
-ks[2]   = k          # Speicherung in Klassenanzahlvektor
-ds[2]   = b[2]-b[1]  # Speicherung in Klassenbreitenvektor
-bs[[2]] = b          # Speicherung in breaks Liste
+ks[2]   = k                                 # Speicherung in Klassenanzahlvektor
+ds[2]   = b[2]-b[1]                         # Speicherung in Klassenbreitenvektor
+bs[[2]] = b                                 # Speicherung in breaks-Liste
 ```
 ```{r, echo = F}
-cat("\nGewünschte Klassenbreite d : " , d,
-     "\nKlassenanzahl k            : " , k,
-    "\nIntervalle [b_j-1, b_j]    : " , b,
-    "\nErzielte Klassenbreite  d  : " , b[2]-b[1])
+cat(                                        # Ausgabe
+  "\nGewünschte Klassenbreite d : ",        # Beschriftung
+  d,                                        # Wert
+  "\nKlassenanzahl k            : ",        # Beschriftung
+  k,                                        # Wert
+  "\nKlassengrenzen b_j         : ",        # Beschriftung
+  b,                                        # Wert
+  "\nErzielte Klassenbreite  d  : ",        # Beschriftung
+  b[2]-b[1])                                # Wert
 ```
 \normalsize
 
 Eine weitere Möglichkeit ist es, die Anzahl der Klassen abhängig von der Anzahl
-der Datenpunkte im Datensatz zu machen. Die Excelstandardwahl ist dabei
+der Datenpunkte im Datensatz zu machen. Die *Wurzelregel* setzt
 \begin{equation}
 k := \lceil \sqrt{n} \rceil.
 \end{equation}
-Folgender **R** Code implementiert diese Wahl für den vorliegenden Datensatz.
-\tiny
+Folgender **R**-Code implementiert diese Wahl für den vorliegenden Datensatz.
+\footnotesize
 ```{r}
-# Histogramm mit Excelstandard
-n = length(y)                          # Anzahl Datenpunkte
-k = ceiling(sqrt(n))                   # Anzahl der Klassen
-b = seq(b_0, b_k, length.out = k + 1)  # Klassen [b_{j-1}, b_j[ (breaks)
+# Histogramm mit Wurzelregel
+k = ceiling(sqrt(n))                        # Anzahl der Klassen
+b = seq(b_0, b_k, length.out = k + 1)       # Klassengrenzen
 ```
 
 ```{r, echo = F}
-ks[3]   = k          # Speicherung in Klassenanzahlvektor
-ds[3]   = b[2]-b[1]  # Speicherung in Klassenbreitenvektor
-bs[[3]] = b          # Speicherung in breaks Liste
+ks[3]   = k                                 # Speicherung in Klassenanzahlvektor
+ds[3]   = b[2]-b[1]                         # Speicherung in Klassenbreitenvektor
+bs[[3]] = b                                 # Speicherung in breaks-Liste
 ```
 ```{r, echo = F}
-cat("\nAnzahl Datenpunkte n       : " , n,
-    "\nKlassenanzahl k            : " , k,
-    "\nIntervalle [b_j-1, b_j]    : " , b,
-    "\nErzielte Klassenbreite  d  : " , b[2]-b[1])
+cat(                                        # Ausgabe
+  "\nAnzahl Datenpunkte n       : ",        # Beschriftung
+  n,                                        # Wert
+  "\nKlassenanzahl k            : ",        # Beschriftung
+  k,                                        # Wert
+  "\nKlassengrenzen b_j         : ",        # Beschriftung
+  b,                                        # Wert
+  "\nErzielte Klassenbreite  d  : ",        # Beschriftung
+  b[2]-b[1])                                # Wert
 ```
 \normalsize
 
-Ähnlich gelagert wie der Excelstandard ist die von @sturges1926 vorgeschlagene
+Ähnlich gelagert wie die Wurzelregel ist die von @sturges1926 vorgeschlagene
 Klassenanzahl, welche die Darstellung unter einer impliziten Normalverteilungsannahme
 optimiert und durch
 \begin{equation}
 k := \lceil \log_2 n + 1\rceil
 \end{equation}
-gegeben ist. Im vorliegenden Fall resultiert hier:
+gegeben ist. Im vorliegenden Fall erhalten wir:
 
-\tiny
+\footnotesize
 ```{r}
 # Klassenanzahl nach Sturges (1926)
-n = length(y)                          # Anzahl Datenpunkte
-k = ceiling(log2(n)+1)                 # Anzahl der Klassen
-b = seq(b_0, b_k, length.out = k + 1)  # Klassen [b_{j-1}, b_j[ (breaks)
+k = ceiling(log2(n) + 1)                    # Anzahl der Klassen
+b = seq(b_0, b_k, length.out = k + 1)       # Klassengrenzen
 ```
 
 ```{r, echo = F}
-ks[4]   = k          # Speicherung in Klassenanzahlvektor
-ds[4]   = b[2]-b[1]  # Speicherung in Klassenbreitenvektor
-bs[[4]] = b          # Speicherung in breaks Liste
+ks[4]   = k                                 # Speicherung in Klassenanzahlvektor
+ds[4]   = b[2]-b[1]                         # Speicherung in Klassenbreitenvektor
+bs[[4]] = b                                 # Speicherung in breaks-Liste
 ```
 ```{r, echo = F}
-cat("\nAnzahl Datenpunkte n       : " , n,
-    "\nKlassenanzahl k            : " , k,
-    "\nIntervalle [b_j-1, b_j]    : " , b,
-    "\nErzielte Klassenbreite  d  : " , b[2]-b[1])
+cat(                                        # Ausgabe
+  "\nAnzahl Datenpunkte n       : ",        # Beschriftung
+  n,                                        # Wert
+  "\nKlassenanzahl k            : ",        # Beschriftung
+  k,                                        # Wert
+  "\nKlassengrenzen b_j         : ",        # Beschriftung
+  b,                                        # Wert
+  "\nErzielte Klassenbreite  d  : ",        # Beschriftung
+  b[2]-b[1])                                # Wert
 ```
 \normalsize
 
@@ -349,86 +412,99 @@ nichtparametrischen Hintergrund dieses Vorgehens hier nicht vertiefen,
 sondern halten lediglich fest, dass die Wahl der Klassenanzahl nach @scott1979
 durch Festlegung der Klassenbreite zu
 \begin{equation}
-d := 3.49 S/\sqrt[3]{n}
+d := 3.49 S/n^{1/3}
 \end{equation}
 und die anschließende Wahl der Klassenanzahl durch
 \begin{equation}
 k := \left\lceil \frac{b_k - b_0}{d} \right\rceil
 \end{equation}
 gegeben ist, wobei $S$ die Standardabweichung des Datensatzes bezeichnet. Im
-vorliegenden Fall resultieren hier:
+vorliegenden Fall erhalten wir:
 
-\tiny
+\footnotesize
 ```{r}
 # Klassenanzahl nach Scott (1979)
-n = length(y)                          # Anzahl Datenwerte
-S = sd(y)                              # empirische Standardabweichung
-d = ceiling(3.49*S/(n^(1/3)))          # Klassenbreite
-k = ceiling((b_k - b_0)/d)             # Anzahl der Klassen
-b = seq(b_0, b_k, length.out = k + 1)  # Klassen [b_{j-1}, b_j[ (breaks)
+S = sd(y)                                   # Empirische Standardabweichung
+d = 3.49*S/(n^(1/3))                        # Klassenbreite nach Scott
+k = ceiling((b_k - b_0)/d)                  # Anzahl der Klassen
+b = seq(b_0, b_k, length.out = k + 1)       # Klassengrenzen
 ```
 
 ```{r, echo = F}
-ks[5]   = k          # Speicherung in Klassenanzahlvektor
-ds[5]   = b[2]-b[1]  # Speicherung in Klassenbreitenvektor
-bs[[5]] = b          # Speicherung in breaks Liste
+ks[5]   = k                                 # Speicherung in Klassenanzahlvektor
+ds[5]   = b[2]-b[1]                         # Speicherung in Klassenbreitenvektor
+bs[[5]] = b                                 # Speicherung in breaks-Liste
 ```
 ```{r, echo = F}
-cat("\nAnzahl Datenpunkte n       : " , n,
-    "\nStandardabweichung         : " , S,
-    "\nKlassenbreite nach Scott d : " , d,
-    "\nKlassenanzahl k            : " , k,
-    "\nIntervalle [b_j-1, b_j]    : " , b,
-    "\nErzielte Klassenbreite  d  : " , b[2]-b[1])
+cat(                                        # Ausgabe
+  "\nAnzahl Datenpunkte n       : ",        # Beschriftung
+  n,                                        # Wert
+  "\nStandardabweichung         : ",        # Beschriftung
+  S,                                        # Wert
+  "\nKlassenbreite nach Scott d : ",        # Beschriftung
+  d,                                        # Wert
+  "\nKlassenanzahl k            : ",        # Beschriftung
+  k,                                        # Wert
+  "\nKlassengrenzen b_j         : ",        # Beschriftung
+  b,                                        # Wert
+  "\nErzielte Klassenbreite  d  : ",        # Beschriftung
+  b[2]-b[1])                                # Wert
 ```
 \normalsize
 
-Per Default nutzt die in **R** implementierte `hist()` Funktion eine Modifikation
+Per Default nutzt die in **R** implementierte `hist()`-Funktion eine
+Modifikation
 der von @sturges1926 vorgeschlagenen Klassenanzahl und bietet eine Reihe von
 weiteren Möglichkeiten zur Wahl der Klassen. Einen Überblick dazu
-liefert `?hist`. Folgender **R** Code visualisiert die absoluten Häufigkeiten
+liefert `?hist`. Folgender **R**-Code visualisiert die absoluten Häufigkeiten
 der Werte des Beispieldatensatzes anhand der oben spezifizierten Klassen.
 
-\tiny
+\footnotesize
 ```{r, eval = F}
-# Abbildungsparameter
-pdf(                                                                         # PDF Kopiefunktion
-file     = "./_figures/110-histogramme.pdf",                                 # Dateiname
-width    = 6,                                                                # Breite (inch)
-height   = 9)                                                                # Höhe (inch)
-par(                                                                         # Abbildungsparameter
-mfcol    = c(3,2),                                                           # Zeilen und Spaltenlayout
-las      = 1,                                                                # x-Tick Orientierung
-cex      = .7,                                                               # Annotationsvergrößerung
-cex.main = .9)                                                               # Titelvergrößerung
-x_min    = 12                                                                # x-Achsenlimit
-x_max    = 25                                                                # x-Achsenlimit
-y_min    = 0                                                                 # y-Achsenlimit
-y_max    = 45                                                                # y-Achsenlimit
-label    = c("", "", "Excel", "Sturges", "Scott")                            # Titel
+# Grafikparameter
+pdf(                                                     # PDF-Datei öffnen
+  file     = "./_figures/110-histogramme.pdf",           # Dateiname
+  width    = 6,                                          # Breite in Zoll
+  height   = 9)                                          # Höhe in Zoll
+par(                                                     # Grafikparameter
+  mfcol    = c(3,2),                                     # Grafikanordnung
+  las      = 1,                                          # Achsentextlage
+  cex      = .7,                                         # Textvergrößerung
+  cex.main = .9)                                         # Titelvergrößerung
+x_min    = 12                                            # x-Achsengrenze
+x_max    = 25                                            # x-Achsengrenze
+y_min    = 0                                             # y-Achsengrenze
+y_max    = 45                                            # y-Achsengrenze
+label    = c("", "", "Wurzelregel", "Sturges", "Scott")  # Titel
 
 # Histogramme mit vordefinierter Klassenanzahl und Klassenbreite
 for(i in 1:5){
-    hist(                                                                    # Histogramm
-    y,                                                                       # Datensatz
-    breaks   = bs[[i]],                                                      # breaks Argument
-    xlim     = c(x_min, x_max),                                              # x-Achsenlimits
-    ylim     = c(y_min, y_max),                                              # y-Achsenlimits
-    ylab     = "Häufigkeit",                                                 # y-Achsenbezeichnung
-    xlab     = "BDI",                                                        # x-Achsenbezeichnung
-    main     = sprintf(paste(label[i], "k = %.0f, d = %.2f"), ks[i],ds[i]))  # Titel
+  hist(                                                  # Histogramm
+    y,                                                   # Datensatz
+    right          = TRUE,                               # rechtsgeschlossene Klassen
+    include.lowest = TRUE,                               # Einschluss des Minimalwerts
+    breaks   = bs[[i]],                                  # breaks-Argument
+    xlim     = c(x_min, x_max),                          # x-Achsengrenzen
+    ylim     = c(y_min, y_max),                          # y-Achsengrenzen
+    ylab     = "Häufigkeit",                             # y-Achsentext
+    xlab     = "BDI",                                    # x-Achsentext
+    main = sprintf(                                      # Titel
+      paste(label[i], "k = %.0f, d = %.2f"),             # Textmuster
+      ks[i],                                             # Klassenanzahl
+      ds[i]))                                            # Klassenbreite
 }
 
-# R Default Histogramm
-hist(                                                                        # Histogramm
-y,                                                                           # Datensatz
-xlim     = c(x_min, x_max),                                                  # x-Achsenlimits
-ylim     = c(y_min, y_max),                                                  # y-Achsenlimits
-ylab     = "Häufigkeit",                                                     # y-Achsenbezeichnung
-xlab     = "",                                                               # x-Achsenbezeichnung
-main     = "R Default")                                                      # Titel
-mtext(LETTERS[6], adj=0, line=2, cex = 1.2, at = 8)                          # Subplot Buchs
-dev.off()                                                                    # Beenden der Abbildungsbearbeitung
+# R-Standardhistogramm
+hist(                                                    # Histogramm
+  y,                                                     # Datensatz
+  right          = TRUE,                                 # rechtsgeschlossene Klassen
+  include.lowest = TRUE,                                 # Einschluss des Minimalwerts
+  xlim     = c(x_min, x_max),                            # x-Achsengrenzen
+  ylim     = c(y_min, y_max),                            # y-Achsengrenzen
+  ylab     = "Häufigkeit",                               # y-Achsentext
+  xlab     = "",                                         # x-Achsentext
+  main     = "R Default")                                # Titel
+dev.off()                                                # Grafik schließen
 ```
 \normalsize
 
@@ -453,9 +529,10 @@ der *kumulativen absoluten* und *kumulativen relativen Häufigkeitsverteilungen*
 
 :::{#def-kumulative-absolute-und-relative-haeufigkeitsverteilungen}
 ## Kumulative absolute und relative Häufigkeitsverteilungen
-$y = (y_1,...,y_n)$ sei ein Datensatz, $W := \{w_1,...,w_k\}$ mit $k \le n$ die
-im Datensatz vorkommenden Zahlenwerte und $h$ und $r$ die absoluten und
-relativen Häufigkeitsverteilungen der Werte von $y$, respektive.
+$y = (y_1,...,y_n)$ sei ein Datensatz und $W := \{w_1,...,w_k\}$
+mit $k \le n$ sei die Menge der im Datensatz vorkommenden Zahlenwerte.
+Weiterhin seien $h$ die absolute und $r$ die relative Häufigkeitsverteilung
+der Werte von $y$.
 Dann heißt die Funktion
 \begin{equation}
 H : W \to \mathbb{N}, w \mapsto H(w) := \sum_{w' \le w} h(w')
@@ -479,61 +556,63 @@ R(w) = \mbox{Anzahl der } y_i \mbox{ aus } y \mbox{ mit } y_i \le w \mbox{ getei
 
 In **R** erlaubt die Funktion `cumsum()` die Berechnung kumulativer Summen und
 ermöglicht damit die Auswertung kumulativer Häufigkeitsverteilungen, wie folgender
-**R** Code anhand des Beispieldatensatzes demonstriert.
+**R**-Code anhand des Beispieldatensatzes demonstriert.
 
-\tiny
+\footnotesize
 ```{r}
-D        = read.csv("./_data/110-deskriptive-statistik.csv")  # Laden des Datensatzes
-y        = D$PRE                                              # Pre-Interventions-BDI-II-Daten
-n        = length(y)                                          # Anzahl der Datenwerte
-H        = as.data.frame(table(y))                            # absolute Häufigkeitsverteilung als Dataframe
-names(H) = c("w", "h")                                        # Spaltenbenennung
-H$H      = cumsum(H$h)                                        # kumulative absolute Häufigkeitsverteilung
-H$r      = H$h/n                                              # relative Häufigkeitsverteilung
-H$R      = cumsum(H$r)                                        # kumulative relative Häufigkeitsverteilung
+D        = read.csv("./_data/110-deskriptive-statistik.csv")    # Datensatz laden
+y        = D$PRE                                                # PRE-BDI-II-Daten
+n        = length(y)                                            # Anzahl der Datenwerte
+H        = as.data.frame(table(y))                              # Absolute Häufigkeiten
+names(H) = c("w", "h")                                          # Spaltenbenennung
+H$H      = cumsum(H$h)                                          # Kumulierte Anzahlen
+H$r      = H$h/n                                                # Relative Häufigkeiten
+H$R      = cumsum(H$r)                                          # Kumulierte Anteile
 print(H, digits = 1)
 ```
 \normalsize
 
 Man beachte dabei insbesondere die Gegenüberstellung von `h` und `H` sowie
 von `r` und `R`, die die kumulativen Summen in @def-kumulative-absolute-und-relative-haeufigkeitsverteilungen
-verdeutlichen. Folgender **R** Code ermöglicht die Darstellung der so bestimmten
+verdeutlichen. Folgender **R**-Code ermöglicht die Darstellung der so bestimmten
 kumulativen Häufigkeitsverteilungen wie in @fig-kumulative-haeufigkeitsverteilungen
-gezeigt. Offensichtlich ist die absolute und die relative Häufigkeit von Werten
-kleiner als der kleinste Wert im Datensatz Null. Die absolute und relative Häufigkeit
-von Werten kleiner als der größte Wert im Datensatz ist dagegen $n$ bzw. $n/n = 1$.
+gezeigt. Offensichtlich sind die absolute und die relative Häufigkeit von Werten
+kleiner als der kleinste Wert im Datensatz null. Die absolute und relative
+Häufigkeit
+von Werten kleiner oder gleich dem größten Wert im Datensatz ist dagegen $n$
+bzw. $n/n = 1$.
 
-\tiny
+\footnotesize
 ```{r, eval = F}
-pdf(                                                                   # PDF Kopiefunktion
-file      = "./_figures/110-kumulative-haeufigkeitsverteilungen.pdf",  # Dateiname
-width     = 10,                                                        # Breite (inch)
-height    = 5)                                                         # Höhe (inch)
-Hw        = H$H                                                        # H(w) Werte
-Rw        = H$R                                                        # R(w) Werte
-names(Hw) = H$w                                                        # barplot braucht w Werte als names
-names(Rw) = H$w                                                        # barplot braucht w Werte als names
-par(                                                                   # Abbildungsparameter
-mfcol     = c(1,2),                                                    # Zeilen und Spaltenlayout
-las       = 1,                                                         # x-Tick Orientierung
-cex       = 1)                                                         # Annotationsvergrößerung
-barplot(                                                               # Balkendiagramm
-Hw,                                                                    # H(w) Werte
-col       = "gray90",                                                  # Balkenfarbe
-xlab      = "w",                                                       # x-Achsenbeschriftung
-ylab      = "H(w)",                                                    # y-Achsenbeschriftung
-ylim      = c(0,110),                                                  # y-Achsenlimits
-las       = 1,                                                         # Achsenticklabelorientierung
-main      = "Absolute kumulative Häufigkeit PRE")                      # Titel
-barplot(                                                               # Balkendiagramm
-Rw,                                                                    # R(w) Werte
-col       = "gray90",                                                  # Balkenfarbe
-xlab      = "w",                                                       # x-Achsenbeschriftung
-ylab      = "R(w)",                                                    # y-Achsenbeschriftung
-ylim      = c(0,1),                                                    # y-Achsenlimits
-las       = 1,                                                         # Achsenticklabelorientierung
-main      = "Relative kumulative Häufigkeit PRE")                      # Titel
-dev.off()                                                              # Beenden der Abbildungsbearbeitung
+pdf(                                                                  # PDF-Datei öffnen
+  file   = "./_figures/110-kumulative-haeufigkeitsverteilungen.pdf",  # Dateiname
+  width  = 10,                                                        # Breite in Zoll
+  height = 5)                                                         # Höhe in Zoll
+Hw        = H$H                                                       # H(w)-Werte
+Rw        = H$R                                                       # R(w)-Werte
+names(Hw) = H$w                                                       # Balkennamen
+names(Rw) = H$w                                                       # Balkennamen
+par(                                                                  # Grafikparameter
+  mfcol     = c(1,2),                                                 # Grafikanordnung
+  las       = 1,                                                      # Achsentextlage
+  cex       = 1)                                                      # Textvergrößerung
+barplot(                                                              # Balkendiagramm
+  Hw,                                                                 # H(w)-Werte
+  col       = "gray90",                                               # Balkenfarbe
+  xlab      = "w",                                                    # x-Achsentext
+  ylab      = "H(w)",                                                 # y-Achsentext
+  ylim      = c(0,110),                                               # y-Achsengrenzen
+  las       = 1,                                                      # Achsentextlage
+  main      = "Absolute kumulative Häufigkeit PRE")                   # Titel
+barplot(                                                              # Balkendiagramm
+  Rw,                                                                 # R(w)-Werte
+  col       = "gray90",                                               # Balkenfarbe
+  xlab      = "w",                                                    # x-Achsentext
+  ylab      = "R(w)",                                                 # y-Achsentext
+  ylim      = c(0,1),                                                 # y-Achsengrenzen
+  las       = 1,                                                      # Achsentextlage
+  main      = "Relative kumulative Häufigkeit PRE")                   # Titel
+dev.off()                                                             # Grafik schließen
 ```
 \normalsize
 
@@ -543,7 +622,7 @@ Das kumulative Analogon zu einem Histogramm ist die *empirische Verteilungsfunkt
 Im Unterschied zu einem Histogramm ist für die Bestimmung einer empirischen
 Verteilungsfunktion allerdings keine Definition von Klassen erforderlich. An die
 Stelle der Intervalleinteilung der reellen Zahlen zwischen dem Minimum und dem
-Maximum eines Datensatz treten bei der empirischen Verteilungsfunktion einfach
+Maximum eines Datensatzes treten bei der empirischen Verteilungsfunktion einfach
 die reellen Zahlen, wie folgende Definition verdeutlicht.
 
 :::{#def-empirische-verteilungsfunktion}
@@ -565,30 +644,45 @@ wird, die zwischen zwei benachbarten Werten des Datensatzes liegen, derjenigen
 des kleineren der beiden Werte entspricht. Typischerweise sind empirische Verteilungsfunktionen
 also Treppenfunktionen. In **R** kann die Funktion `ecdf()` zur Evaluation und
 Visualisierung der empirischen Verteilungsfunktion eingesetzt werden, wie folgender
-**R** Code anhand des Beispieldatensatzes demonstriert und in @fig-ecdf visualisiert
+**R**-Code anhand des Beispieldatensatzes demonstriert und in @fig-ecdf
+visualisiert
 ist. Man liest aus @fig-ecdf zum Beispiel ab, dass die relative Häufigkeit von
 Werten kleiner als 17.9 etwa 0.3 ist. Die gleiche relative Häufigkeit haben
 Werte kleiner als 17.8.
 
-\tiny
+\footnotesize
 ```{r, eval = F}
-D      = read.csv("./_data/110-deskriptive-statistik.csv")  # Laden des Datensatzes
-y      = D$PRE                                              # Pre-Interventions-BDI-II-Daten
+D      = read.csv("./_data/110-deskriptive-statistik.csv")  # Datensatz laden
+y      = D$PRE                                              # PRE-BDI-II-Daten
 evf    = ecdf(y)                                            # Evaluation der EVF
-pdf(                                                        # PDF Kopiefunktion
-file   = "./_figures/110-ecdf.pdf",                         # Dateiname
-width  = 8,                                                 # Breite (inch)
-height = 5)                                                 # Höhe (inch)
-plot(                                                       # plot() weiß mit ecdf object umzugehen
-evf,                                                        # ecdf Objekt
-xlab   = "BDI",                                             # x-Achsenbeschriftung
-ylab   = "Relative Häufigkeit",                             # y-Achsenbeschriftung
-main   = "Empirische Verteilungsfunktion")                  # Titel
-dev.off()                                                   # Beenden der Abbildungsbearbeitung
+pdf(                                                        # PDF-Datei öffnen
+  file   = "./_figures/110-ecdf.pdf",                       # Dateiname
+  width  = 8,                                               # Breite in Zoll
+  height = 5)                                               # Höhe in Zoll
+plot(                                                       # EVF darstellen
+  evf,                                                      # ecdf-Objekt
+  xlab   = "BDI",                                           # x-Achsentext
+  ylab   = "Relative Häufigkeit",                           # y-Achsentext
+  main   = "Empirische Verteilungsfunktion")                # Titel
+dev.off()                                                   # Grafik schließen
 ```
 \normalsize
 
-![Empirische Verteilungsfunktion der PRE Werte.](./_figures/110-ecdf){#fig-ecdf fig-align="center" width=80%}
+![Empirische Verteilungsfunktion der
+PRE-Werte.](./_figures/110-ecdf){#fig-ecdf fig-align="center" width=80%}
+
+Die mit `ecdf()` erzeugte Funktion lässt sich auch an einzelnen Stellen auswerten.
+
+\footnotesize
+```{r}
+evf = ecdf(D$PRE)                           # Empirische Verteilungsfunktion: PRE-Werte
+evf(17)                                     # Anteil der Werte kleiner oder gleich 17
+evf(19)                                     # Anteil der Werte kleiner oder gleich 19
+```
+\normalsize
+
+Im Beispieldatensatz sind 27 % der BDI-PRE-Werte kleiner oder gleich 17 und
+68 % kleiner oder gleich 19.
 
 ## Quantile und Boxplots {#sec-quantile-und-boxplots}
 
@@ -596,40 +690,42 @@ Die empirische Verteilungsfunktion gibt eine zumindest grafisch dargestellte
 Antwort auf die Frage, wie groß der relative Anteil der Werte eines Datensatzes ist,
 die kleiner als ein gegebener Wert sind. Die in diesem Abschnitt eingeführten
 Quantile können als Inversion dieser Datensatzinterrogation verstanden werden.
-Speziell gibt man bei Quantilen einen relativen Anteil $0 \le p \le 1$ der Werte
-eines Datensatzes vor und fragt, welcher Wert des Datensatzes so beschaffen ist,
-dass eben $p \cdot 100 \%$ der Werte des Datensatzes kleiner als oder gleich diesem
-Wert sind. Wir nutzen folgende Definition des Begriffs des *$p$-Quantils*.
+Bei Quantilen gibt man einen relativen Anteil $0 \le p \le 1$ vor und bestimmt
+einen Wert, sodass mindestens $p \cdot 100\%$ der Datenwerte kleiner oder
+gleich diesem Wert und mindestens $(1-p) \cdot 100\%$ der Datenwerte größer
+oder gleich diesem Wert sind. Wir nutzen folgende Definition des Begriffs
+des *$p$-Quantils*.
 
 :::{#def-p-quantil}
 ## $p$-Quantil
-$y = (y_1,...,y_n)$ sei ein Datensatz und
-\begin{equation}
-y_s = \left(y_{(1)}, y_{(2)}, ...,y_{(n)}\right) \mbox{ mit }
-\min_{1 \le i \le n} y_i = y_{(1)} \le y_{(2)} \le \cdots \le y_{(n)} = \max_{1 \le i \le n} y_i
-\end{equation}
-sei der zugehörige aufsteigend sortierte Datensatz. Weiterhin bezeichne $\lfloor \cdot \rfloor$
-die Abrundungsfunktion. Dann heißt für ein $p \in [0,1]$ die Zahl
+$y := (y_1,\ldots,y_n)$ sei ein Datensatz mit $n \ge 1$ und
+$y_{(1)} \le \cdots \le y_{(n)}$ seien seine aufsteigend sortierten Werte.
+Weiterhin bezeichne $\lfloor\cdot\rfloor$ die Abrundungsfunktion.
+Dann heißt für $0 \le p \le 1$ die Zahl
 \begin{equation}
 y_p :=
 \begin{cases}
-y_{(\lfloor np + 1 \rfloor)} & \mbox{ falls } np \notin \mathbb{N} \\
-\frac{1}{2}\left(y_{(np)} +  y_{(np + 1)}\right) & \mbox{ falls } np \in \mathbb{N} \\
+y_{(1)}                           & p = 0, \\
+y_{(\lfloor np + 1\rfloor)}       & 0 < p < 1,\ np \notin \mathbb{N}, \\
+\frac{y_{(np)} + y_{(np + 1)}}{2} & 0 < p < 1,\ np \in \mathbb{N}, \\
+y_{(n)}                           & p = 1
 \end{cases}
 \end{equation}
 das *$p$-Quantil* des Datensatzes $y$.
 :::
 Man beachte, dass das $p$-Quantil $y_p$ nach @def-p-quantil entweder ein Wert
-des Datensatzes oder ein Wert zwischen zwei Werten des Datensatzes ist. Nach Konstruktion
-von $y_p$ gilt dabei insbesondere, dass mindestens $p \cdot 100\%$ aller Werte
-des Datensatzes kleiner oder gleich $y_p$ und mindestens $(1-p) \cdot 100\%$ aller
-Werte des Datensatzes größer oder gleich $y_p$ sind. Das $p$-Quantil teilt den geordneten
-Datensatz $y_s$ also im Verhältnis $p$ zu $(1-p)$ auf. Je nach Wahl von $p$
-erhalten die $p$-Quantile spezielle Bezeichnungen:
+des Datensatzes oder ein Wert zwischen zwei Werten des Datensatzes ist.
+Nach Konstruktion von $y_p$ gilt, dass mindestens $p \cdot 100\%$ aller Werte
+des Datensatzes kleiner oder gleich $y_p$ und mindestens
+$(1-p) \cdot 100\%$ aller Werte größer oder gleich $y_p$ sind. Diese Anteile
+müssen nicht exakt erreicht werden. Insbesondere können wiederholt
+auftretende Datenwerte dazu führen, dass die jeweiligen Anteile größer sind.
+Je nach Wahl von $p$ erhalten die $p$-Quantile spezielle Bezeichnungen:
 
-* $y_{0.25}, y_{0.50}, y_{0.75}$ heißen *unteres Quartil*, *Median* und *oberes Quartil*, respektive,
+* $y_{0.25}, y_{0.50}, y_{0.75}$ heißen in dieser Reihenfolge
+*unteres Quartil*, *Median* und *oberes Quartil*,
 * $y_{j\cdot 0.10}$ für $j = 1,...,9$ heißen *Dezile* und
-* $y_{j\cdot 0.01}$ für $j = 1,...,99$ heißen *Percentile*.
+* $y_{j\cdot 0.01}$ für $j = 1,...,99$ heißen *Perzentile*.
 
 Um den Begriff des $p$-Quantils zu verdeutlichen, betrachten wir ein an
 @henze2018, Kapitel 5 orientiertes Beispiel. Dazu seien zunächst der in
@@ -685,10 +781,13 @@ Also gilt nach @def-p-quantil, dass
 \begin{equation}
 y_{0.25} = y_{(\lfloor 2.5 + 1\rfloor)} = y_{(3)} = 3.0.
 \end{equation}
-Das untere Quartil des betrachteten Datensatzes ist also der Wert $3.0$
-des Datensatzes.
+Das untere Quartil des betrachteten Datensatzes ist also der Wert $3.0$.
+Die vier Datenwerte $1.5$, $2.5$, $3.0$ und $3.0$ sind kleiner oder gleich
+diesem Wert. Damit sind $40\%$ der Datenwerte kleiner oder gleich dem unteren
+Quartil. Dieser Anteil übersteigt die geforderten $25\%$, was mit der
+Quantildefinition vereinbar ist.
 
-Als nächstes wollen wir das $0.80$-Quantil des Datensatzes bestimmen. Es ist
+Als Nächstes wollen wir das $0.80$-Quantil des Datensatzes bestimmen. Es ist
 offenbar weiterhin $n = 10$ und wir haben nun $p := 0.80$ gewählt. Wir finden
 in diesem Fall, dass
 \begin{equation}
@@ -702,80 +801,129 @@ y_{0.80}
 = \frac{8.5 + 9.0}{2}
 = 8.75.
 \end{equation}
-Das $y_{0.80}$-Quantil des betrachteten Datensatzes ist mit $8.75$ also der Wert
+Das $0.80$-Quantil des betrachteten Datensatzes ist mit $8.75$ also der Wert
 zwischen den Werten $8.5$ und $9$ des Datensatzes. In **R** wertet man die so
 bestimmten Quantile wie folgt aus.
 
-\tiny
+\footnotesize
 ```{r}
-y   = c(8.5,1.5,75,4.5,6.0,3.0,3.0,2.5,6.0,9.0)  # Beispieldaten
-n   = length(y)                                  # Anzahl Datenwerte
-y_s = sort(y)                                    # sortierter Datensatz
-p   = 0.25                                       # np \notin \mathbb{N}
-y_p = y_s[floor(n*p + 1)]                        # 0.25 Quantil
-cat("0.25 Quantil: ", round(y_p,2))              # Ausgabe
-p   = 0.80                                       # np \in \mathbb{N}
-y_p = (1/2)*(y_s[n*p] + y_s[n*p + 1])            # 0.80 Quantil
-cat("0.80 Quantil: ", round(y_p,2))              # Ausgabe
+y   = c(8.5,1.5,75,4.5,6.0,3.0,3.0,2.5,6.0,9.0)     # Beispieldaten
+n   = length(y)                                     # Anzahl Datenwerte
+y_s = sort(y)                                       # sortierter Datensatz
+p   = 0.25                                          # np ist nicht ganzzahlig
+y_p = y_s[floor(n*p + 1)]                           # 0.25-Quantil
+cat("0.25-Quantil: ", round(y_p,2))                 # Ausgabe
+p   = 0.80                                          # np ist ganzzahlig
+y_p = (1/2)*(y_s[n*p] + y_s[n*p + 1])               # 0.80-Quantil
+cat("0.80-Quantil: ", round(y_p,2))                 # Ausgabe
 ```
 \normalsize
 
-Mit `quantile()` stellt **R** auch eine Funktion bereit, die die Quantilbestimmung
-eines Datensatzes automatisiert. Dabei ist allerdings zu beachten, dass die in @def-p-quantil
-gegebene Definition des Quantilsbegriffs nur eine von mindestens neun verschiedenen
-Quantildefinitionen ist und die genauen Werte sich von Definition zu Definition
-unterscheiden können. Die spezielle Quantildefinition, die von `quantile()`
-genutzt wird, wird über das Funktionsargument `type` ausgewählt. Auf theoretischer
-Ebene geben @hyndman1996 dazu einen Überblick, auf Implementationsebene `?quantile`.
-Wir betrachten exemplarisch die Bestimmung des $0.25$-Quantils des Pre-Interventions-
-BDI-II-Beispieldatensatzes anhand von `type = 8`.
+Mit `quantile()` stellt **R** eine Funktion bereit, die die Quantilbestimmung
+eines Datensatzes automatisiert. Die in @def-p-quantil angegebene
+Quantildefinition entspricht in **R** der Einstellung `type = 2`. Mit
+`quantile(y, p, type = 2)` lassen sich daher die nach dieser Definition
+bestimmten Quantile berechnen. Die Einstellung `type` erlaubt auch die
+Auswahl anderer Quantildefinitionen. Einen Überblick geben @hyndman1996
+auf theoretischer Ebene und `?quantile` auf Implementationsebene.
+Wir bestimmen das $0.25$-Quantil des
+Pre-Interventions-BDI-II-Beispieldatensatzes mit `type = 2`.
 
-\tiny
+\footnotesize
 ```{r}
-D   = read.csv("./_data/110-deskriptive-statistik.csv")  # Laden des Datensatzes
-y   = D$PRE                                              # Pre-Interventions-BDI-II-Daten
-y_p = quantile(y, 0.25, type = 8)                        # 0.25 Quantil, Definition 1
+D   = read.csv("./_data/110-deskriptive-statistik.csv")     # Datensatz laden
+y   = D$PRE                                                 # PRE-BDI-II-Daten
+y_p = quantile(y, 0.25, type = 2)                           # 0.25-Quantil nach Typ 2
 ```
 ```{r, echo = F}
-cat("0.25 Quantil (Type = 8): ", y_p)  # Ausgabe
+cat("0.25-Quantil (Type = 2): ", y_p)       # Ausgabe
 ```
 \normalsize
 
-Ein *Boxplot* schließlich visualisiert eine Quantil-basierte Zusammenfassung
-eines Datensatzes, wobei typischerweise das Minimum und das Maximum eines Datensatzes
-sowie das untere Quartil, der Median und das obere Quartil visualisiert werden.
-In **R** erstellt man einen Boxplot mithilfe der `boxplot()` Funktion, wie folgender
-**R** Code anhand des Pre-Interventions-BDI-II-Datensatzes demonstriert.
+Ein *Boxplot* visualisiert eine Zusammenfassung eines Datensatzes durch fünf
+Kennzahlen. Im folgenden Beispiel reichen die Whisker aufgrund der
+Einstellung `range = 0` bis zum Minimum und Maximum. Die Grenzen der
+zentralen Box bilden die *untere Tukey-Hinge* und die *obere Tukey-Hinge*.
+Der Median wird als Strich innerhalb der Box dargestellt.
+
+Zur Bestimmung der Tukey-Hinges wird der Datensatz zunächst aufsteigend
+sortiert. Bei gerader Anzahl der Datenwerte wird er in zwei gleich große
+Hälften geteilt. Bei ungerader Anzahl wird der mittlere Datenwert beiden
+Hälften zugeordnet. Die untere Tukey-Hinge ist der Median der unteren Hälfte,
+die obere Tukey-Hinge der Median der oberen Hälfte. Diese Konstruktion gehört
+zur *Fünfzahlenzusammenfassung* nach @tukey1977a, Abschnitt 2C, und wird in
+**R** durch `fivenum()` berechnet.
+
+Die Tukey-Hinges stimmen nicht für jeden Datensatz mit den Quartilen der
+oben angegebenen Quantildefinition überein. Für den Datensatz
+\begin{equation}
+y := (1,2,3,4,5,6,7)
+\end{equation}
+sind die beiden Hälften $(1,2,3,4)$ und $(4,5,6,7)$. Ihre Mediane und damit
+die Tukey-Hinges betragen
+\begin{equation}
+h_{\mathrm{u}} := \frac{2+3}{2} = 2.5
+\mbox{ und } h_{\mathrm{o}} := \frac{5+6}{2} = 5.5.
+\end{equation}
+Die Quartile nach @def-p-quantil betragen dagegen $y_{0.25} = 2$ und
+$y_{0.75} = 6$. Der folgende **R**-Code vergleicht die Tukey-Hinges und
+Quartile für dieses separate Beispiel.
+
+\footnotesize
+```{r}
+y_beispiel = 1:7                                # Separates Beispiel
+fivenum(y_beispiel)                             # Fünfzahlenzusammenfassung
+quantile(y_beispiel, c(0.25, 0.75), type = 2)   # Quartile nach der Definition
+```
+\normalsize
+
+Der Interquartilsabstand $d_Q := y_{0.75}-y_{0.25}$ ist ein Maß für die
+Streuung der Daten. Er ist nicht allgemein mit der Differenz der Tukey-Hinges
+identisch. Im separaten Beispiel $y=(1,\ldots,7)$ beträgt der
+Interquartilsabstand $6-2=4$, während die Differenz der Tukey-Hinges
+$5.5-2.5=3$ beträgt.
+
+Folgender **R**-Code erstellt einen Boxplot des
+Pre-Interventions-BDI-II-Datensatzes.
 
 
-\tiny
+\footnotesize
 ```{r, eval = F}
-D          = read.csv("./_data/110-deskriptive-statistik.csv")  # Laden des Datensatzes
-pdf(                                                            # PDF Kopiefunktion
-file       = "./_figures/110-boxplot.pdf",                      # Dateiname
-width      = 8,                                                 # Breite (inch)
-height     = 5)                                                 # Höhe (inch)
+D          = read.csv("./_data/110-deskriptive-statistik.csv")  # Datensatz laden
+pdf(                                                            # PDF-Datei öffnen
+  file       = "./_figures/110-boxplot.pdf",                    # Dateiname
+  width      = 8,                                               # Breite in Zoll
+  height     = 5)                                               # Höhe in Zoll
 boxplot(                                                        # Boxplot
-D$PRE,                                                          # Datensatz
-horizontal = T,                                                 # horizontale Darstellung
-range      = 0,                                                 # Whiskers bis zu min y und max y
-xlab       = "BDI",                                             # x Achsenbeschriftung
-main       = "Boxplot")                                         # Titel
-dev.off()                                                       # Beenden der Abbildungsbearbeitung
+  D$PRE,                                                        # Datensatz
+  horizontal = T,                                               # Horizontal darstellen
+  range      = 0,                                               # Antennen: Min./Max.
+  xlab       = "BDI",                                           # x-Achsentext
+  main       = "Boxplot")                                       # Titel
+dev.off()                                                       # Grafik schließen
 ```
 \normalsize
 ![Boxplot der Pre-Interventions-BDI-Werte des Beispieldatensatzes.](./_figures/110-boxplot){#fig-boxplot fig-align="center" width=80%}
 
-In @fig-boxplot werden $\min y$ und $\max y$ als sogenannte "Whiskerendpunkte" dargestellt,
-$y_{0.25}$ und $y_{0.75}$ bilden die unteren und oberen Grenze der zentralen grauen Box und
-der Median $y_{0.50}$ wird als Strich in der zentralen grauen Box abgebildet. Auch hier
-gilt, dass es sehr viele Boxplotvariationen gibt, vgl. @mcgill1978. Eine genaue
-Erläuterung der grafisch dargestellten Datensatzeigenschaften ist also immer nötig.
+Die fünf im Boxplot dargestellten Kennzahlen erhält man mit `fivenum()`.
+Für die BDI-PRE-Werte ergeben sich 14, 17, 19, 20 und 23.
+
+\footnotesize
+```{r}
+fivenum(D$PRE)                          # Min., untere Hinge, Median, obere Hinge, Max.
+```
+\normalsize
+
+In @fig-boxplot werden $\min y$ und $\max y$ als Whiskerendpunkte dargestellt.
+Die untere und die obere Tukey-Hinge bilden die Grenzen der zentralen grauen
+Box. Der Median $y_{0.50}$ wird als Strich innerhalb der Box abgebildet.
+Es gibt viele Boxplotvariationen, vgl. @mcgill1978. Eine genaue Erläuterung
+der grafisch dargestellten Datensatzeigenschaften ist daher immer nötig.
 Schließlich sei angemerkt, dass die Darstellung von Datensätzen
 mithilfe von Boxplots in den letzten zwanzig Jahren etwas aus der Mode gekommen
 ist und man sie nur noch sehr selten in aktuellen wissenschaftlichen Publikationen findet.
 
-## Maße der Zentralen Tendenz {#sec-masse-der-zentralen-tendenz}
+## Maße der zentralen Tendenz {#sec-masse-der-zentralen-tendenz}
 
 In diesem Abschnitt betrachten wir einige grundlegende Kennzahlen von Datensätzen,
 die für die deskriptive Statistik zentral sind und Aussagen zu dem "durchschnittlichen"
@@ -800,24 +948,24 @@ Inferenz auch, die funktionale Form des Mittelwertes tiefer zu begründen, wie w
 an gegebener Stelle sehen werden. Mithilfe der Summenfunktion berechnet man den
 Mittelwert eines Datensatzes in **R** wie folgt.
 
-\tiny
+\footnotesize
 ```{r}
-D     = read.csv("./_data/110-deskriptive-statistik.csv")  # Laden des Datensatzes
-y     = D$PRE                                              # Pre-Interventions-BDI-II-Daten
-n     = length(y)                                          # Anzahl der Werte
-y_bar = (1/n)*sum(y)                                       # Mittelwertsberechnung
+D     = read.csv("./_data/110-deskriptive-statistik.csv")   # Datensatz laden
+y     = D$PRE                                               # PRE-BDI-II-Daten
+n     = length(y)                                           # Anzahl der Werte
+y_bar = (1/n)*sum(y)                                        # Mittelwertsberechnung
 ```
 ```{r, echo  = F}
 cat("Mittelwert der PRE-BDI-II-Daten ", y_bar)  # Ausgabe
 ```
 \normalsize
 
-Mit der `mean()` Funktion stellt **R** natürlich auch eine Funktion zur
+Mit der `mean()`-Funktion stellt **R** natürlich auch eine Funktion zur
 automatisierten Berechnung des Mittelwerts bereit.
 
-\tiny
+\footnotesize
 ```{r}
-cat("Mittelwert der PRE-BDI-II-Daten ", mean(y))  # Ausgabe
+cat("Mittelwert der PRE-BDI-II-Daten ", mean(y))    # Ausgabe
 ```
 \normalsize
 
@@ -830,16 +978,23 @@ plausibel machen.
 $y = (y_1,...,y_n)$ sei ein Datensatz und $\bar{y}$ sei der Mittelwert von $y$.
 Dann gelten
 
-(1) Die Summe der Abweichungen vom Mittelwert ist Null,
+(1) Die Summe der Abweichungen vom Mittelwert ist null,
 \begin{equation}
 \sum_{i=1}^n (y_i - \bar{y}) = 0.
 \end{equation}
-(2) Die absoluten Summen negativer und positiver Abweichungen vom Mittelwert
-sind gleich, d.h. wenn $j = 1,...,n_j$ die Datenpunktindizes mit $(y_j - \bar{y}) < 0$
-und $k = 1,...,n_k$ die Datenpunktindizes mit $(y_k - \bar{y}) \ge 0$ bezeichnen,
-dann gilt mit $n = n_j + n_k$, dass
+(2) Die absoluten Summen negativer und nichtnegativer Abweichungen vom
+Mittelwert sind gleich. Die Indexmengen
 \begin{equation}
-\vert\sum_{j = 1}^{n_j} (y_j - \bar{y})\vert = \vert\sum_{k = 1}^{n_k} (y_k - \bar{y})\vert.
+J := \{i \in \{1,\ldots,n\} | y_i - \bar{y} < 0\}
+\end{equation}
+und
+\begin{equation}
+K := \{i \in \{1,\ldots,n\} | y_i - \bar{y} \ge 0\}
+\end{equation}
+erfassen die negativen beziehungsweise nichtnegativen Abweichungen.
+Dann gilt
+\begin{equation}
+\left|\sum_{i \in J} (y_i - \bar{y})\right| = \left|\sum_{i \in K} (y_i - \bar{y})\right|.
 \end{equation}
 :::
 
@@ -856,20 +1011,21 @@ dann gilt mit $n = n_j + n_k$, dass
 \end{split}
 \end{align}
 
-\noindent (2) Seien $j = 1,...,n_j$ die Indizes mit $(y_j - \bar{y}) < 0$ und
-$k = 1,...,n_k$ die Indizes mit $(y_k - \bar{y}) \ge 0$, so dass $n = n_j + n_k$.
-Dann gilt
-\begin{align}
-\begin{split}
-\sum_{i=1}^n (y_i - \bar{y}) & = 0 \\
-\Leftrightarrow
-\sum_{j=1}^{n_j} (y_j - \bar{y})  + \sum_{k=1}^{n_k} (y_k - \bar{y}) & = 0 \\
-\Leftrightarrow
-\sum_{k=1}^{n_k} (y_k - \bar{y})  & =  - \sum_{j=1}^{n_j} (y_j - \bar{y}) \\
-\Leftrightarrow
-\vert\sum_{j = 1}^{n_j} (y_j - \bar{y})\vert & = \vert\sum_{k = 1}^{n_k} (y_k - \bar{y})\vert.
-\end{split}
-\end{align}
+\noindent (2) Weil $J$ und $K$ die Datenpunktindizes vollständig und ohne
+Überschneidung aufteilen, gilt mit Aussage (1)
+\begin{equation}
+0 = \sum_{i=1}^{n} (y_i - \bar{y})
+= \sum_{i \in J} (y_i - \bar{y}) + \sum_{i \in K} (y_i - \bar{y}).
+\end{equation}
+Also gilt
+\begin{equation}
+\sum_{i \in K} (y_i - \bar{y}) = -\sum_{i \in J} (y_i - \bar{y})
+\end{equation}
+und damit
+\begin{equation}
+\left|\sum_{i \in J} (y_i - \bar{y})\right|
+= \left|\sum_{i \in K} (y_i - \bar{y})\right|.
+\end{equation}
 :::
 
 Nach @thm-zentralitaetseigenschaften-des-mittelwerts liegt der Mittelwert eines
@@ -878,32 +1034,37 @@ diesem Wert zu null ausgleichen und dass sich positive und negative Abweichungen
 vom Mittelwert die Waage halten. In **R** kann man @thm-zentralitaetseigenschaften-des-mittelwerts
 am Beispieldatensatz wie folgt verifizieren.
 
-\tiny
+\footnotesize
 ```{r}
 # Datensatz
-D   = read.csv("./_data/110-deskriptive-statistik.csv")  # Laden des Datensatzes
-y   = D$PRE                                              # Pre-Interventions-BDI-II-Daten
-s   = sum(y - mean(y))                                   # Summe der Abweichungen vom Mittelwert
-s_1     = sum(y[y <= mean(y)] - mean(y))                 # Summe aller negativen Abweichungen
-s_2 = sum(y[y > mean(y)]  - mean(y))                     # Summe aller positiven Abweichungen
+D   = read.csv("./_data/110-deskriptive-statistik.csv")     # Datensatz laden
+y   = D$PRE                                                 # PRE-BDI-II-Daten
+s   = sum(y - mean(y))                                      # Summe der Abweichungen
+s_1 = sum(y[y < mean(y)] - mean(y))                         # Negative Abweichungen
+s_2 = sum(y[y >= mean(y)]  - mean(y))                       # Nichtneg. Abweichungen
 ```
 ```{r, echo  = F}
 # Ausgabe
-cat("Summe der Abweichungen vom Mittelwert           : ", round(s,2),
-    "\nSummen der positiven und negativen Abweichungen : ", round(s_1,2), round(s_2,2))
+cat(                                                            # Ausgabe
+  "Summe der Abweichungen vom Mittelwert           : ",         # Beschriftung
+  round(s,2),                                                   # Gerundeter Wert
+  "\nSummen der negativen und nichtnegativen Abweichungen : ",  # Beschriftung
+  round(s_1,2),                                                 # Gerundeter Wert
+  round(s_2,2))                                                 # Gerundeter Wert
 ```
 \normalsize
 
 
 :::{#thm-summationseigenschaften-des-mittelwerts}
-## Summationsseigenschaften des Mittelwerts
+## Summationseigenschaften des Mittelwerts
 Gegeben seien zwei Datensätze $y = (y_1,...,y_n)$ und $z = (z_1,...,z_n)$ gleichen
 Umfangs und es sei durch
 \begin{equation}
 y + z := (y_1 + z_1,...,y_n + z_n)
 \end{equation}
 die Summe dieser Datensätze definiert. Weiterhin seien $\bar{y}$ und $\bar{z}$
-die Mittelwerte der Datensätze $y$ und $z$, respektive. Dann gilt \begin{equation}
+die Mittelwerte der Datensätze $y$ und $z$ in dieser Reihenfolge. Dann gilt
+\begin{equation}
 \overline{y + z} = \bar{y} + \bar{z}
 \end{equation}
 :::
@@ -924,22 +1085,26 @@ Betrachtet man die Summe zweier Datensätze, so ist es für die Bestimmung ihres
 Mittelwerts also unerheblich, ob man zunächst die Datensätze aufaddiert und dann
 den Mittelwert des summierten Datensatzes bestimmt oder ob man für jeden der
 beiden Datensätze den Mittelwert bestimmt und diese aufaddiert. Wir verifizieren
-dieses Ergebnis exemplarisch mithilfe der Pre- und Post-Interventions BDI-II-Daten
+dieses Ergebnis exemplarisch mithilfe der Pre- und
+Post-Interventions-BDI-II-Daten
 des Beispieldatensatzes in **R** wie folgt.
 
-\tiny
+\footnotesize
 ```{r}
-D        = read.csv("./_data/110-deskriptive-statistik.csv")  # Laden des Datensatzes
-y        = D$PRE                                              # Pre-Interventions-BDI-II-Daten
-y_bar    = mean(y)                                            # Mittelwert der Pre-Interventions-BDI-II-Daten
-z        = D$POS                                              # Post-Interventions BDI-II-Daten
-z_bar    = mean(z)                                            # Mittelwert der Post-Interventions BDI-II-Daten
-yz_bar_1 = mean(y + z)                                        # Mittelwert der summierten Pre- und Post-Daten
-yz_bar_2 = y_bar + z_bar                                      # Summe der Mittelwerte der Pre- und Post-Daten
+D        = read.csv("./_data/110-deskriptive-statistik.csv")    # Datensatz laden
+y        = D$PRE                                                # PRE-BDI-II-Daten
+y_bar    = mean(y)                                              # Mittelwert PRE
+z        = D$POS                                                # POS-BDI-II-Daten
+z_bar    = mean(z)                                              # Mittelwert POS
+yz_bar_1 = mean(y + z)                                          # Mittelwert von PRE+POS
+yz_bar_2 = y_bar + z_bar                                        # Summe der Mittelwerte
 ```
 ```{r, echo  = F}
-cat("Mittelwert von z                  : " , yz_bar_1,
-    "\nSumme der Mittelwerte von y und z : " , yz_bar_2)
+cat(                                            # Ausgabe
+  "Mittelwert von y + z              : ",       # Beschriftung
+  yz_bar_1,                                     # Wert
+  "\nSumme der Mittelwerte von y und z : ",     # Beschriftung
+  yz_bar_2)                                     # Wert
 ```
 \normalsize
 
@@ -975,26 +1140,29 @@ Es gilt
 Eine linear-affine Transformation eines Datensatzes transformiert den Mittelwert
 des Datensatzes also linear-affin. Dies kann man sich zunutze machen, wenn
 man sich überlegt, wie der Mittelwert lauten sollte, wenn man einen Datensatz
-neu skaliert, also z.B. von Gramm in Kilogramm umrechnet. Natürlich kann man
+neu skaliert, also z. B. von Gramm in Kilogramm umrechnet. Natürlich kann man
 zur Sicherheit aber auch einfach den Mittelwert des neu skalierten Datensatzes
 bestimmen. Wir demonstrieren diese Eigenschaft exemplarisch durch Reskalierung
 des Pre-Interventions-BDI-II-Datensatzes mit dem Wert $a = 2$ unter gleichzeitiger
 Addition der Konstante $b := 5$.
 
-\tiny
+\footnotesize
 ```{r}
-D        = read.csv("./_data/110-deskriptive-statistik.csv")  # Laden des Datensatzes
-y        = D$PRE                                              # Pre-Interventions-BDI-II-Daten
-y_bar    = mean(y)                                            # Mittelwert der Pre-Interventions-BDI-II-Daten
-a        = 2                                                  # Multiplikationskonstante
-b        = 5                                                  # Additionskonstante
-z        = a*y + b                                            # linear-affine Transformation der PRE-Daten
-z_bar    = mean(z)                                            # Mittelwert der transformierten PRE-Daten
-ay_bar_b = a*y_bar + b                                        # Transformation des PRE-Daten-Mittelwerts
+D        = read.csv("./_data/110-deskriptive-statistik.csv")    # Datensatz laden
+y        = D$PRE                                                # PRE-BDI-II-Daten
+y_bar    = mean(y)                                              # Mittelwert PRE
+a        = 2                                                    # Skalierungsfaktor
+b        = 5                                                    # Addierter Wert
+z        = a*y + b                                              # PRE-Werte: a*y + b
+z_bar    = mean(z)                                              # Mittelwert nach a*y+b
+ay_bar_b = a*y_bar + b                                          # a*Mittelwert + b
 ```
 ```{r, echo  = F}
-cat("Mittelwert des transformierten Datensatzes : ", z_bar,
-    "\nTransformation des Mittelwertes            :", ay_bar_b)
+cat(                                                    # Ausgabe
+  "Mittelwert des transformierten Datensatzes : ",      # Beschriftung
+  z_bar,                                                # Wert
+  "\nTransformation des Mittelwertes            :",     # Beschriftung
+  ay_bar_b)                                             # Wert
 ```
 \normalsize
 
@@ -1045,49 +1213,56 @@ kleiner als der Median und $3/6$, also $50\%$ der Datenwerte
 
 ![Bestimmung und Eigenschaften des Medians.](./_figures/110-median){#fig-median fig-align="center" width=80%}
 
-Folgender **R** Code bestimmt den Median des Beispieldatensatzes anhand von @def-median.
+Folgender **R**-Code bestimmt den Median des Beispieldatensatzes anhand von
+@def-median.
 
-\tiny
+\footnotesize
 ```{r}
-D       = read.csv("./_data/110-deskriptive-statistik.csv")  # Laden des Datensatzes
-y       = D$PRE                                              # Pre-Interventions-BDI-II-Daten
+D       = read.csv("./_data/110-deskriptive-statistik.csv")  # Datensatz laden
+y       = D$PRE                                              # PRE-BDI-II-Daten
 n       = length(y)                                          # Anzahl der Werte
-y_s     = sort(y)                                            # aufsteigend sortierter Vektor
+y_s     = sort(y)                                            # Aufsteigend sortieren
 if(n %% 2 == 1){                                             # n ungerade, n mod 2 == 1
-   y_tilde = y_s[(n+1)/2]                                    # Medianformel, Fall n ungerade
+   y_tilde = y_s[(n+1)/2]                                    # Median für ungerades n
 } else {                                                     # n gerade, n mod 2 == 0
-   y_tilde = (y_s[n/2] + y_s[n/2 + 1])/2}                    # Medianformel, Fall n gerade
+   y_tilde = (y_s[n/2] + y_s[n/2 + 1])/2}                    # Median für gerades n
 ```
 ```{r, echo = F}
-cat("Median der PRE-BDI-II-Daten: ", y_tilde)  # Ausgabe
+cat("Median der PRE-BDI-II-Daten: ", y_tilde)   # Ausgabe
 ```
 \normalsize
 Natürlich stellt **R** mit `median()` auch eine Funktion zur direkten Bestimmung
-des Medians bereit, wie folgender **R** Code demonstriert.
+des Medians bereit, wie folgender **R**-Code demonstriert.
 
-\tiny
+\footnotesize
 ```{r}
-cat("Median der PRE-BDI-II-Daten: ", median(y))  # Ausgabe
+cat("Median der PRE-BDI-II-Daten: ", median(y))     # Ausgabe
 ```
 \normalsize
 
 Folgende Simulation zeigt beispielhaft, dass der Median als Maß der Mitte eines
 Datensatzes weniger anfällig für Ausreißer ist als der Mittelwert.
 
-\tiny
+\footnotesize
 ```{r}
-D = read.csv("./_data/110-deskriptive-statistik.csv")  # Laden des Datensatzes
-y = D$PRE                                              # Pre-Interventions-BDI-II-Daten
+D = read.csv("./_data/110-deskriptive-statistik.csv")   # Datensatz laden
+y = D$PRE                                               # PRE-BDI-II-Daten
 ```
 ```{r, echo = F}
-cat("Mittelwert und Median für Datensatz ohne Ausreißer: ", mean(y), median(y))  # Ausgabe
+cat(                                                        # Ausgabe
+  "Mittelwert und Median für Datensatz ohne Ausreißer: ",   # Beschriftung
+  mean(y),                                                  # Wert
+  median(y))                                                # Wert
 ```
 ```{r}
-z    = y      # neuer simulierter Datensatz
-z[1] = 10000  # ... mit einem Extremwert
+z    = y                                    # neuer simulierter Datensatz
+z[1] = 10000                                # ... mit einem Extremwert
 ```
 ```{r, echo = F}
-cat("Mittelwert und Median für Datensatz mit Ausreißer: ", mean(z), median(z))  # Ausgabe
+cat(                                                        # Ausgabe
+  "Mittelwert und Median für Datensatz mit Ausreißer: ",    # Beschriftung
+  mean(z),                                                  # Wert
+  median(z))                                                # Wert
 ```
 \normalsize
 
@@ -1097,11 +1272,12 @@ als der Mittelwert erscheint, ist die Bestimmung von Mittelwerten sicherlich das
 aufgrund seiner mathematisch weniger komplexen Definition einfacher im analytischen
 Kontext zur Gestaltung von probabilistischen Modellen eignet. Andererseits ist
 das Auftreten von Extremwerten üblicherweise ein Anzeichen von Datenerhebungsfehlern
-(z.B. sollte ein BDI-II-Wert von 10.000 schlicht nicht vorkommen) oder großen
+(z. B. sollte ein BDI-II-Wert von 10.000 schlicht nicht vorkommen) oder großen
 Unterschieden zwischen den betrachteten experimentellen Einheiten, die durch visuelle
 Inspektion des Datensatzes meist vor der Bestimmung von Maßen der zentralen Tendenz
-auffallen. Es gibt allerdings ein ganzes Unterfeld der Statistik, das sich mit -
-im weitesten Sinne - ausreißerunabhängigen Maßen beschäftigt, vgl. z.B. @huber1981.
+auffallen. Es gibt allerdings ein ganzes Unterfeld der Statistik, das sich mit –
+im weitesten Sinne – ausreißerunabhängigen Maßen beschäftigt, vgl. z. B.
+@huber1981.
 
 ### Modalwert {#sec-modalwert}
 
@@ -1111,29 +1287,32 @@ Tendenz gegeben. Wir nutzen folgende Definition.
 
 :::{#def-modalwert}
 ## Modalwert
-$y := (y_1,...,y_n)$ mit $y_i \in \mathbb{R}$ sei ein Datensatz, $W := \{w_1,...,w_k\}$
-mit $k \le n$ seien die im Datensatz vorkommenden verschiedenen Zahlenwerte und
-$h : W \to \mathbb{N}$ sei die absolute Häufigkeitsverteilung der Zahlenwerte von $y$.
-Dann ist der *Modalwert (oder Modus)* von $y$ definiert als
+$y := (y_1,\ldots,y_n)$ sei ein Datensatz, $W$ die Menge seiner verschiedenen
+Zahlenwerte und $h$ seine absolute Häufigkeitsverteilung. Dann heißt jeder
+Wert $w \in W$, für den
 \begin{equation}
-\mbox{argmax}_{w \in W} h(w),
+h(w) = \max_{v \in W} h(v),
 \end{equation}
-also als der im Datensatz am häufigsten vorkommende Wert.
+gilt, ein *Modalwert* von $y$. Die Menge aller Modalwerte ist
+\begin{equation}
+M := \{w \in W | h(w) = \max_{v \in W} h(v)\}.
+\end{equation}
+Enthält $M$ genau einen Wert, ist der Modalwert eindeutig.
 :::
 
-In **R** kann man den Modalwert eines entsprechenden Datensatzes wie folgt bestimmen.
+In **R** kann man alle Modalwerte eines Datensatzes wie folgt bestimmen.
 
-\tiny
+\footnotesize
 ```{r}
-D        = read.csv("./_data/110-deskriptive-statistik.csv")  # Laden des Datensatzes
-y        = D$PRE                                              # Pre-Interventions-BDI-II-Daten
-n        = length(y)                                          # Anzahl der Datenwerte (100)
-H        = as.data.frame(table(y))                            # absolute Haeufigkeitsverteilung (dataframe)
-names(H) = c("a", "w")                                        # konsistente Benennung
-mode     = H$w[which.max(H$w)]                                # Modalwert
+D        = read.csv("./_data/110-deskriptive-statistik.csv")    # Datensatz laden
+y        = D$PRE                                                # PRE-BDI-II-Daten
+n        = length(y)                                            # Anzahl der Werte (100)
+H        = as.data.frame(table(y))                              # Absolute Häufigkeiten
+names(H) = c("a", "w")                                          # konsistente Benennung
+mod      = as.numeric(as.character(H$a[H$w == max(H$w)]))       # alle Modalwerte
 ```
 ```{r}
-cat("Modalwert der PRE-BDI-II-Daten: ", as.numeric(as.vector(mode)))  # Ausgabe als numeric vector, nicht factor
+cat("Modalwerte der PRE-BDI-II-Daten: ", mod)   # Ausgabe der Modalwerte
 ```
 \normalsize
 
@@ -1153,31 +1332,34 @@ der Datenwertverteilung verhalten können. Diese vier Szenarien sind natürlich
 nicht erschöpfend und jeder Datensatz ist in Hinblick auf ein sinnvolles Maß
 der zentralen Tendenz kritisch zu betrachten.
 
-@fig-visuelle-intuition A visualisiert die Lage von Mittelwert, Median und Modalwert
+@fig-visuelle-intuition A visualisiert die Lage von Mittelwert, Median und Modalwerten
 in einem Datensatz, der sich symmetrisch um einen Wert von etwa $y = 50$ verteilt
 und für den Werte nah bei diesem zentralen Wert häufig
 vorkommen und Werte fern von diesem zentralen Wert eher selten. Wie wir später
 sehen, entspricht dies den typischen Charakteristika normalverteilter Datenwerte.
-In diesem Fall liegen Mittelwert, Median und Modalwert recht nahe beieinander
-und jedes dieser Maße beschreibt in der Tat die zentrale Tendenz des Datensatzes.
+Die Werte 53 und 55 kommen mit jeweils 45 Beobachtungen gleich häufig und am
+häufigsten vor; beide sind daher Modalwerte dieses Datensatzes. In diesem Fall
+liegen Mittelwert, Median und die beiden Modalwerte recht nahe beieinander
+und beschreiben die zentrale Tendenz des Datensatzes.
 
-@fig-visuelle-intuition B visualisiert die Lage von Mittelwert, Median und Modalwert
+@fig-visuelle-intuition B visualisiert die Lage von Mittelwert, Median und Modalwerten
 in einem Datensatz, in dem die Datenwerte um zwei Werte von etwa $y = 25$ und $y = 75$
 gehäuft auftreten und jeweils in positive und negative Richtung von diesen Werten
 entfernt eher selten auftreten. So liegen zum Beispiel um $y = 50$ recht wenige
 Datenpunkte dieses Datensatzes. Mittelwert und Median nehmen nun aber gerade Werte
 um $y = 50$ an. Als solche geben sie bei diesem Datensatz also keine Auskunft darüber,
 welche Werte besonders häufig vorkommen, sondern lediglich darüber, wo sich der
-mittlere "physikalische Schwerpunkt" des Datensatzes befindet. Der Modalwert
-hingegen liegt, aufgrund des etwas häufigeren Auftretens von Werten um $y = 75$,
-bei dem größeren der beiden Datenhäufungspunkte. Insgesamt betrachtet beschreibt
+mittlere "physikalische Schwerpunkt" des Datensatzes befindet. Die beiden
+Modalwerte 72 und 74 kommen mit jeweils 27 Beobachtungen am häufigsten vor
+und liegen beide beim größeren der beiden Datenhäufungspunkte. Insgesamt betrachtet beschreibt
 keines der drei Maße bei einem solchen Datensatz, den man auch *bimodal* nennt,
 die zentrale Tendenz der Datenwerte wirklich zufriedenstellend.
 
 @fig-visuelle-intuition C visualisiert die Lage von Mittelwert, Median und Modalwert
 in einem Datensatz, in dem die Datenwerte in der betrachteten Breite
-etwa durchgängig gleichhäufig auftreten. Hier liegt der Modalwert relativ arbiträr
-bei etwa $y = 15$, da sich dort eine minimale Häufung von Datenwerten zeigt.
+etwa durchgängig gleich häufig auftreten. Hier liegt der Modalwert relativ
+arbiträr
+bei etwa $y = 28$, da sich dort eine minimale Häufung von Datenwerten zeigt.
 Mittelwert und Median liegen wiederum im Sinne des "physikalischen Schwerpunkts"
 des Datensatzes bei etwa $y = 50$, auch wenn die Werte dieses Datensatzes dort
 keinerlei Tendenz haben, häufiger als andernorts aufzutreten. Wirklich zufriedenstellend
@@ -1187,12 +1369,12 @@ von @fig-visuelle-intuition B und @fig-visuelle-intuition C vielleicht festhalte
 dass, wenn ein Datensatz keine klare zentrale Tendenz hat, die Maße der zentralen
 Tendenz diese auch nicht abbilden können.
 
-@fig-visuelle-intuition D schließlich zeigt die Lage von Mittelwert, Median und
-Modalwert für einen Datensatz, der schiefsymmetrisch um Werte von etwa $y = 0.5$
-verteilt ist. Die Daten dieses Datensatzes nehmen nur positive Werte an, viele
-Datenwerte liegen in der Tat um $y = 0.5$, aber es kommen auch höhere Datenwerte
-vor. Wir werden an späterer Stelle sehen, dass dieses Erscheinungsbild für quadrierte
-normalverteilte Datenwerte typisch ist. Im psychologischen Kontext haben
+@fig-visuelle-intuition D zeigt die Lage von Mittelwert, Median und Modalwert
+für einen Datensatz mit *rechtsschiefer Verteilung*. Die Daten werden aus
+einer Gammaverteilung mit Formparameter $2$ und Rate $2$ simuliert.
+Die zugehörige Dichte hat ihren Modalwert bei $0.5$. Höhere Werte treten mit
+abnehmender Dichte auf, wobei die Verteilung nach rechts einen langen
+Ausläufer besitzt. Im psychologischen Kontext haben
 insbesondere Reaktionszeiten oft eine ähnliche Verteilung, da sie nicht negativ
 sein können, in den meisten Fällen etwa im Bereich von 0.3 bis 0.6 Sekunden liegen,
 aber in manchen Fällen durch Unaufmerksamkeit oder Stimulusvariabilität auch
@@ -1224,14 +1406,19 @@ font.main = 1,
 cex.main  = 1.2)
 n         = 1e3
 
+set.seed(5)                                 # Startwert des Zufallszahlengenerators
+
 # Normalverteilung
 y         = round(rnorm(n, 50, 10))
 H         = as.data.frame(table(y))
 y_mean    = mean(y)
 y_median  = median(y)
-y_mode    = as.numeric(as.vector(H$y[which.max(H$Freq)]))
+y_mode    = as.numeric(as.character(H$y[H$Freq == max(H$Freq)]))
+mode_label = if(length(y_mode) == 1) "Modalwert" else "Modalwerte"
 hist(
 y,
+right          = TRUE,                      # rechtsgeschlossene Klassen
+include.lowest = TRUE,                      # Einschluss des Minimalwerts
 breaks    = 40,
 col       = "gray90",
 lwd       = 0.5,
@@ -1240,18 +1427,20 @@ ylim      = c(0,.06),
 xlim      = c(0, 100),
 xlab      = "y",
 ylab      = "",
-main      = sprintf("Mittelwert = %.1f, Median = %.1f, Modalwert = %.1f", y_mean, y_median, y_mode))
+main      = sprintf("Mittelwert = %.1f, Median = %.1f\n%s = %s",
+                    y_mean, y_median, mode_label,
+                    paste(format(y_mode, trim = TRUE), collapse = ", ")))
 points(
 c(y_mean, y_median, y_mode),
-rep(0,3),
+rep(0, 2 + length(y_mode)),
 pch       = 21,
 col       = "White",
-bg        = c("Blue", "Red", "Green"),
+bg        = c("Blue", "Red", rep("Green", length(y_mode))),
 cex       = 2,
 xpd       = TRUE)
 legend(
 "topleft",
-c("Histogramm", "Mittelwert", "Median", "Modalwert"),
+c("Histogramm", "Mittelwert", "Median", mode_label),
 pch       = 16,
 col       = c("gray90", "Blue", "Red", "Green"),
 bty       = "n")
@@ -1262,9 +1451,12 @@ y         = round(c(rnorm(n/2, 25, 10), rnorm(n/2,75, 10)))
 H         = as.data.frame(table(y))
 y_mean    = mean(y)
 y_median  = median(y)
-y_mode    = as.numeric(as.vector(H$y[which.max(H$Freq)]))
+y_mode    = as.numeric(as.character(H$y[H$Freq == max(H$Freq)]))
+mode_label = if(length(y_mode) == 1) "Modalwert" else "Modalwerte"
 hist(
 y,
+right          = TRUE,                      # rechtsgeschlossene Klassen
+include.lowest = TRUE,                      # Einschluss des Minimalwerts
 breaks    = 40,
 col       = "gray90",
 lwd       = 0.5,
@@ -1273,18 +1465,20 @@ ylim      = c(0,.06),
 xlim      = c(0, 100),
 xlab      = "y",
 ylab      = "",
-main      = sprintf("Mittelwert = %.1f, Median = %.1f, Modalwert = %.1f", y_mean, y_median, y_mode))
+main      = sprintf("Mittelwert = %.1f, Median = %.1f\n%s = %s",
+                    y_mean, y_median, mode_label,
+                    paste(format(y_mode, trim = TRUE), collapse = ", ")))
 points(
 c(y_mean, y_median, y_mode),
-rep(0,3),
+rep(0, 2 + length(y_mode)),
 pch       = 21,
 col       = "White",
-bg        = c("Blue", "Red", "Green"),
+bg        = c("Blue", "Red", rep("Green", length(y_mode))),
 cex       = 2,
 xpd       = TRUE)
 legend(
 "topleft",
-c("Histogramm", "Mittelwert", "Median", "Modalwert"),
+c("Histogramm", "Mittelwert", "Median", mode_label),
 pch       = 16,
 col       = c("gray90", "Blue", "Red", "Green"),
 bty       = "n")
@@ -1295,9 +1489,12 @@ y         = round(runif(n, 0, 100))
 H         = as.data.frame(table(y))
 y_mean    = mean(y)
 y_median  = median(y)
-y_mode    = as.numeric(as.vector(H$y[which.max(H$Freq)]))
+y_mode    = as.numeric(as.character(H$y[H$Freq == max(H$Freq)]))
+mode_label = if(length(y_mode) == 1) "Modalwert" else "Modalwerte"
 hist(
 y,
+right          = TRUE,                      # rechtsgeschlossene Klassen
+include.lowest = TRUE,                      # Einschluss des Minimalwerts
 breaks    = 40,
 col       = "gray90",
 lwd       = 0.5,
@@ -1306,18 +1503,20 @@ ylim      = c(0,.06),
 xlim      = c(0, 100),
 xlab      = "y",
 ylab      = "",
-main      = sprintf("Mittelwert = %.1f, Median = %.1f, Modalwert = %.1f", y_mean, y_median, y_mode))
+main      = sprintf("Mittelwert = %.1f, Median = %.1f\n%s = %s",
+                    y_mean, y_median, mode_label,
+                    paste(format(y_mode, trim = TRUE), collapse = ", ")))
 points(
 c(y_mean, y_median, y_mode),
-rep(0,3),
+rep(0, 2 + length(y_mode)),
 pch       = 21,
 col       = "White",
-bg        = c("Blue", "Red", "Green"),
+bg        = c("Blue", "Red", rep("Green", length(y_mode))),
 cex       = 2,
 xpd       = TRUE)
 legend(
 "topleft",
-c("Histogramm", "Mittelwert", "Median", "Modalwert"),
+c("Histogramm", "Mittelwert", "Median", mode_label),
 pch       = 16,
 col       = c("gray90", "Blue", "Red", "Green"),
 bty       = "n")
@@ -1328,9 +1527,12 @@ y         = round(rgamma(n,2,2), digits = 2)
 H         = as.data.frame(table(y))
 y_mean    = mean(y)
 y_median  = median(y)
-y_mode    = as.numeric(as.vector(H$y[which.max(H$Freq)]))
+y_mode    = as.numeric(as.character(H$y[H$Freq == max(H$Freq)]))
+mode_label = if(length(y_mode) == 1) "Modalwert" else "Modalwerte"
 hist(
 y,
+right          = TRUE,                      # rechtsgeschlossene Klassen
+include.lowest = TRUE,                      # Einschluss des Minimalwerts
 breaks    = 50,
 col       = "gray90",
 lwd       = 0.5,
@@ -1339,18 +1541,20 @@ ylim      = c(0,0.9),
 xlim      = c(0, 5),
 xlab      = "y",
 ylab      = "",
-main      = sprintf("Mittelwert = %.1f, Median = %.1f, Modalwert = %.1f", y_mean, y_median, y_mode))
+main      = sprintf("Mittelwert = %.1f, Median = %.1f\n%s = %s",
+                    y_mean, y_median, mode_label,
+                    paste(format(y_mode, trim = TRUE), collapse = ", ")))
 points(
 c(y_mean, y_median, y_mode),
-rep(0,3),
+rep(0, 2 + length(y_mode)),
 pch       = 21,
 col       = "White",
-bg        = c("Blue", "Red", "Green"),
+bg        = c("Blue", "Red", rep("Green", length(y_mode))),
 cex       = 2,
 xpd       = TRUE)
 legend(
 "topright",
-c("Histogramm", "Mittelwert", "Median", "Modalwert"),
+c("Histogramm", "Mittelwert", "Median", mode_label),
 pch       = 16,
 col       = c("gray90", "Blue", "Red", "Green"),
 bty       = "n")
@@ -1383,34 +1587,34 @@ r := \max(y_1,...,y_n) - \min(y_1,...,y_n).
 :::
 
 In **R** bestimmt man die Spannbreite entweder durch Evaluation des Maximums und
-des Minimums des Datensatzes mithilfe der `max()` und `min()` Funktionen oder
-direkt mithilfe der `range()` Funktion. Folgender **R** Code demonstriert die
-Anwendung der `max()` und `min()` Funktionen.
+des Minimums des Datensatzes mithilfe der `max()`- und `min()`-Funktionen oder
+direkt mithilfe der `range()`-Funktion. Folgender **R**-Code demonstriert die
+Anwendung der `max()`- und `min()`-Funktionen.
 
-\tiny
+\footnotesize
 ```{r}
-D     = read.csv("./_data/110-deskriptive-statistik.csv")  # Laden des Datensatzes
-y     = D$PRE                                              # Pre-Interventions-BDI-II-Daten
-y_max = max(y)                                             # Maximum der PRE Werte
-y_min = min(y)                                             # Minimum der PRE-Werte
-r     = y_max - y_min                                      # Spannbreite
+D     = read.csv("./_data/110-deskriptive-statistik.csv")   # Datensatz laden
+y     = D$PRE                                               # PRE-BDI-II-Daten
+y_max = max(y)                                              # Maximum der PRE-Werte
+y_min = min(y)                                              # Minimum der PRE-Werte
+r     = y_max - y_min                                       # Spannbreite
 ```
 
 ```{r, echo = F}
-cat("Spannbreite der PRE-BDI-II-Daten: ", r)  # Ausgabe
+cat("Spannbreite der PRE-BDI-II-Daten: ", r)    # Ausgabe
 ```
 \normalsize
 
-Folgender **R** Code demonstriert die Anwendung der `range()` Funktion.
+Folgender **R**-Code demonstriert die Anwendung der `range()`-Funktion.
 
-\tiny
+\footnotesize
 ```{r}
-MinMax = range(y)               # "automatische" Berechnung von min(x), max(x)
-r      = MinMax[2] - MinMax[1]  # Spannbreite
+MinMax = range(y)                           # Minimum und Maximum
+r      = MinMax[2] - MinMax[1]              # Spannbreite
 ```
 
 ```{r, echo = F}
-cat("Spannbreite der PRE-BDI-II-Daten: ", r)  # Ausgabe
+cat("Spannbreite der PRE-BDI-II-Daten: ", r)    # Ausgabe
 ```
 \normalsize
 
@@ -1426,12 +1630,13 @@ und eine *empirische Varianz*, wie folgende Definition festsetzt.
 
 :::{#def-empirische-varianz-und-korrigierte-empirische-varianz}
 ## Unkorrigierte empirische Varianz und empirische Varianz
-$y = (y_1,...,y_n)$ sei ein Datensatz mit $n>1$ und $\bar{y}$ sei sein Mittelwert.
+$y := (y_1,\ldots,y_n)$ sei ein Datensatz mit $n \ge 1$ und
+$\bar{y}$ sei sein Mittelwert.
 Dann ist die *unkorrigierte empirische Varianz* von $y$ definiert als
 \begin{equation}
 \tilde{s}^2 := \frac{1}{n}\sum_{i=1}^n (y_i - \bar{y})^2
 \end{equation}
-und die *empirische Varianz* von $y$ ist definiert als
+Für $n > 1$ ist die *empirische Varianz* von $y$ definiert als
 \begin{equation}
 s^2 := \frac{1}{n-1}\sum_{i=1}^n (y_i - \bar{y})^2.
 \end{equation}
@@ -1450,17 +1655,27 @@ ausgleichen und, je nach Höhe der positiven und negativen Differenzen, mit
 \sum_{i=1}^n (y_i - \bar{y})^2
 \end{equation}
 ein höheres oder geringeres Maß für die Gesamtabweichung der Datenwerte von ihrem Mittelwert
-bestimmt werden kann. Dabei ist die Summe der Abweichungsquadrate gerade dann Null,
+bestimmt werden kann. Dabei ist die Summe der Abweichungsquadrate gerade dann
+null,
 wenn alle Datenwerte identisch und damit auch identisch mit ihrem Mittelwert sind.
 Alternativ wäre zum Beispiel auch die Bestimmung der Absolutbeträge $|y_i - \bar{y}|$
 denkbar, allerdings erfüllt das so entstehende Maß der Variabilität andere Eigenschaften
 als das Maß der quadrierten Abweichungen in @def-empirische-varianz-und-korrigierte-empirische-varianz,
-weshalb dieses, auch in Hinblick auf seine Nähe zu probabilistischen Normalverteilungsmodellen in der
+weshalb dieses, auch in Hinblick auf seine Nähe zu probabilistischen
+Normalverteilungsmodellen, in der
 Regel bevorzugt wird. Die unkorrigierte empirische Varianz $\tilde{s}^2$  und die (korrigierte)
 empirische Varianz $s^2$ unterscheiden sich dann hinsichtlich der Form der Durchschnittsbildung
-der quadrierten Abweichungsquadrate. Für $\tilde{s}^2$ wird die Summe der Abweichungsquadrate
-durch $n$, für $s^2$ durch $n-1$ geteilt. $\tilde{s}^2$ ist also immer etwas kleiner
-als $s^2$. Allerdings wird dieser Unterschied für großes $n$ eher gering ausfallen,
+der Abweichungsquadrate. Für $\tilde{s}^2$ wird die Summe der
+Abweichungsquadrate
+durch $n$, für $s^2$ durch $n-1$ geteilt. Die unkorrigierte empirische Varianz
+$\tilde{s}^2$ ist höchstens so groß wie
+die empirische Varianz $s^2$. Für $n > 1$ gilt
+\begin{equation}
+\tilde{s}^2 = \frac{n-1}{n}s^2 \le s^2.
+\end{equation}
+Bei positiver Varianz ist $\tilde{s}^2 < s^2$. Sind alle Datenwerte identisch,
+sind beide Varianzen null. Allerdings wird dieser Unterschied für großes $n$
+eher gering ausfallen,
 man denke beispielsweise an den numerischen Unterschied zwischen $\frac{1}{3}$ und
 $\frac{1}{2}$ bei kleinem $n$ sowie zwischen $\frac{1}{1001}$ und $\frac{1}{1000}$
 bei großem $n$. Man beachte, dass die empirische Varianz für $n = 1$ nicht definiert ist,
@@ -1473,8 +1688,9 @@ Wir fassen die obige Diskussion im folgenden Theorem zusammen.
 
 :::{#thm-verhältnis-von-unkorrigierter-empirischer-varianz-und-empirischer-varianz}
 ## Verhältnis von unkorrigierter empirischer Varianz und empirischer Varianz
-$y = (y_1,...,y_n)$ sei ein Datensatz mit $n > 1$ und $\tilde{s}^2$ und $s^2$ seien seine
-unkorrigierte empirische Varianz und empirische Varianz, respektive. Dann gelten
+$y = (y_1,...,y_n)$ sei ein Datensatz mit $n > 1$ und $\tilde{s}^2$ und $s^2$
+seien in dieser Reihenfolge seine unkorrigierte empirische Varianz
+und seine empirische Varianz. Dann gelten
 
 (1) (Umrechnung)
 \begin{equation}
@@ -1528,36 +1744,42 @@ gilt also
 \end{equation}
 :::
 
-Folgender **R** Code demonstriert die Bestimmung der unkorrigierten empirischen
+Folgender **R**-Code demonstriert die Bestimmung der unkorrigierten empirischen
 Varianz und der empirischen Varianz anhand der in @def-empirische-varianz-und-korrigierte-empirische-varianz
 festgelegten Formeln.
 
-\tiny
+\footnotesize
 ```{r}
-D        = read.csv("./_data/110-deskriptive-statistik.csv")  # Laden des Datensatzes
-y        = D$PRE                                              # Pre-Interventions-BDI-II-Daten
-n        = length(y)                                          # Anzahl der Werte
-s2_tilde = (1/n)*sum((y - mean(y))^2)                         # unkorrigierte empirische Varianz
-s2       = (1/(n-1))*sum((y - mean(y))^2)                     # empirische Varianz
+D        = read.csv("./_data/110-deskriptive-statistik.csv")    # Datensatz laden
+y        = D$PRE                                                # PRE-BDI-II-Daten
+n        = length(y)                                            # Anzahl der Werte
+s2_tilde = (1/n)*sum((y - mean(y))^2)                           # Unkorrigierte Varianz
+s2       = (1/(n-1))*sum((y - mean(y))^2)                       # empirische Varianz
 ```
 ```{r, echo = F}
-cat("Unkorrigierte empirische Varianz der PRE-BDI-II-Daten : ", round(s2_tilde,3),  # Ausgabe
-    "\nEmpirische Varianz der PRE-BDI-II-Daten               : ", round(s2,3))  # Ausgabe
+cat(                                                                # Ausgabe
+  "Unkorrigierte empirische Varianz der PRE-BDI-II-Daten : ",       # Beschriftung
+  round(s2_tilde,3),                                                # Gerundeter Wert
+  "\nEmpirische Varianz der PRE-BDI-II-Daten               : ",     # Beschriftung
+  round(s2,3))                                                      # Gerundeter Wert
 ```
 \normalsize
 
-Die **R** Funktion `var()` bestimmt per Default die empirische Varianz. Mithilfe
+Die **R**-Funktion `var()` bestimmt per Default die empirische Varianz. Mithilfe
 von Aussage (1) in @thm-verhältnis-von-unkorrigierter-empirischer-varianz-und-empirischer-varianz
 kann basierend auf dieser Funktion auch die unkorrigierte empirische Varianz bestimmt werden.
 
-\tiny
+\footnotesize
 ```{r}
-s2       = var(y)            # empirische Varianz
-s2_tilde = ((n-1)/n)*var(y)  # unkorrigierte empirische Varianz
+s2       = var(y)                           # empirische Varianz
+s2_tilde = ((n-1)/n)*var(y)                 # Unkorrigierte Varianz
 ```
 ```{r, echo = F}
-cat("Unkorrigierte empirische Varianz der PRE-BDI-II-Daten: ", round(s2_tilde,3),  # Ausgabe
-    "\nEmpirische Varianz der PRE-BDI-II-Daten              : ", round(s2,3))  # Ausgabe
+cat(                                                            # Ausgabe
+  "Unkorrigierte empirische Varianz der PRE-BDI-II-Daten: ",    # Beschriftung
+  round(s2_tilde,3),                                            # Gerundeter Wert
+  "\nEmpirische Varianz der PRE-BDI-II-Daten              : ",  # Beschriftung
+  round(s2,3))                                                  # Gerundeter Wert
 ```
 
 \normalsize
@@ -1566,9 +1788,10 @@ Transformation eines Datensatzes verhält.
 
 :::{#thm-varianz-bei-linear-affinen-transformationen}
 ## Varianz bei linear-affinen Transformationen
-$y = (y_1,...,y_n)$ sei ein Datensatz mit empirischer Varianz $S_y^2$
+$y := (y_1,\ldots,y_n)$ sei ein Datensatz mit $n > 1$ und empirischer Varianz
+$s_y^2$
 und $z = (ay_1+b, ..., ay_n+b)$ sei der mit $a,b \in \mathbb{R}$ linear-affin
-transformierte Datensatz mit empirischer Varianz $S_z^2$. Dann gilt
+transformierte Datensatz mit empirischer Varianz $s_z^2$. Dann gilt
 \begin{equation}
 s^2_z = a^2 s^2_y.
 \end{equation}
@@ -1584,26 +1807,31 @@ s^2_z
 &  = \frac{1}{n-1}\sum_{i=1}^n (a(y_i - \bar{y}))^2             \\
 &  = \frac{1}{n-1}\sum_{i=1}^n a^2(y_i - \bar{y})^2             \\
 &  = a^2\frac{1}{n-1}\sum_{i=1}^n (y_i - \bar{y})^2             \\
-&  = a^2S_y^2.                                                   \\
+&  = a^2s_y^2.                                                   \\
 \end{split}
 \end{align}
 :::
 
 Beispielsweise ändert also das Umrechnen eines Datensatzes von Meter in Zentimeter
 die Varianz des Ausgangsdatensatzes um den Faktor $100^2$. Wir reproduzieren
-@thm-varianz-bei-linear-affinen-transformationen beispielhaft mithilfe folgenden **R** Codes.
+@thm-varianz-bei-linear-affinen-transformationen beispielhaft mithilfe folgenden
+**R**-Codes.
 
-\tiny
+\footnotesize
 ```{r}
-y   = D$PRE    # Pre-Interventions-BDI-II-Daten
-s2y = var(y)   # Empirische Varianz von y_1,...,y_n
-a   = 2        # Multiplikationskonstante
-b   = 5        # Additionskonstante
-z   = a*y + b  # z_i = ay_i + b
-s2z = var(z)   # Empirische Varianz von z_1,...,z_n
-cat("Empirische Varianz von z_1,...,z_n durch direkte Berechnung : ", round(s2z,3))  # Ausgabe
-s2z = a^2*s2y  # Empirische Varianz von z_1,...,z_n
-cat("Empirische Varianz von z_1,...,z_n nach Theorem            : ", round(s2z,3))  # Ausgabe
+y   = D$PRE                                                          # PRE-BDI-II-Daten
+s2y = var(y)                                                         # Varianz von y
+a   = 2                                                              # Skalierungsfaktor
+b   = 5                                                              # Addierter Wert
+z   = a*y + b                                                        # z_i = ay_i + b
+s2z = var(z)                                                         # Varianz von z
+cat(                                                                 # Ausgabe
+  "Empirische Varianz von z_1,...,z_n durch direkte Berechnung : ",  # Beschriftung
+  round(s2z,3))                                                      # Gerundeter Wert
+s2z = a^2*s2y                                                        # Varianz von z
+cat(                                                                 # Ausgabe
+  "Empirische Varianz von z_1,...,z_n nach Theorem            : ",   # Beschriftung
+  round(s2z,3))                                                      # Gerundeter Wert
 ```
 
 \normalsize
@@ -1638,13 +1866,27 @@ Mittelwerte. Dann gilt
 :::
 
 Wir reproduzieren @thm-verschiebungssatz-der-unkorrigierten-empirischen-varianz
-beispielhaft mithilfe folgenden **R** Codes.
+beispielhaft mithilfe folgenden **R**-Codes.
 
-\tiny
+\footnotesize
 ```{r}
-y        = D$PRE                    # Pre-Interventions-BDI-II-Daten
-s2_tilde = mean(y^2) - (mean(y))^2  # \bar{y^2} - \bar{y}^2
-cat("Unkorrigierte empirische Varianz nach dem Verschiebungssatz : ", round(s2_tilde,3))  # Ausgabe
+y        = D$PRE                                    # PRE-BDI-II-Daten
+s2_def   = sum((y - mean(y))^2)/length(y)           # Varianz nach Definition
+s2_tilde = mean(y^2) - mean(y)^2                    # Per Verschiebungssatz
+s2       = var(y)                                   # Empirische Varianz
+
+cat(                                                # Ausgabe
+  "Unkorrigierte Varianz nach Definition       :",  # Beschriftung
+  round(s2_def,6),                                  # Gerundeter Wert
+  "\n")                                             # Zeilenumbruch
+cat(                                                # Ausgabe
+  "Unkorrigierte Varianz nach Verschiebungssatz:",  # Beschriftung
+  round(s2_tilde,6),                                # Gerundeter Wert
+  "\n")                                             # Zeilenumbruch
+cat(                                                # Ausgabe
+  "Empirische Varianz                         :",   # Beschriftung
+  round(s2,6),                                      # Gerundeter Wert
+  "\n")                                             # Zeilenumbruch
 ```
 \normalsize
 
@@ -1668,48 +1910,50 @@ der *empirischen Standardabweichung*.
 
 :::{#def-empirische-standardabweichung}
 ## Empirische Standardabweichung
-$y = (y_1,...,y_n)$ sei ein Datensatz. Die *empirische Standardabweichung* von
-$y$ ist definiert als
+$y := (y_1,\ldots,y_n)$ sei ein Datensatz mit $n \ge 1$.
+Die *unkorrigierte empirische Standardabweichung* von $y$ ist definiert als
 \begin{equation}
-s := \sqrt{s^2}
-\end{equation}
-und die *unkorrigierte empirische Standardabweichung* von $y$ ist
-definiert als \begin{equation}
 \tilde{s} := \sqrt{\tilde{s}^2}.
+\end{equation}
+Für $n > 1$ ist die *empirische Standardabweichung* von $y$ definiert als
+\begin{equation}
+s := \sqrt{s^2}.
 \end{equation}
 :::
 In Analogie zu den Eigenschaften der empirischen Varianz und ihrer unkorrigierten
 Version kann auch die unkorrigierte empirische Standardabweichung leicht in die
-empirische Standardabweichung umgerechnet werden und umgekehrt, es gelten hier offenbar
+empirische Standardabweichung umgerechnet werden und umgekehrt.
+Für $n > 1$ gelten
 \begin{equation}
 \tilde{s} = \sqrt{\frac{n-1}{n}}s \mbox{ und } s = \sqrt{\frac{n}{n-1}}\tilde{s}.
 \end{equation}
 
-Folgender **R** Code demonstriert die Bestimmung der unkorrigierten empirischen
-Standardabweichung und der empirischen Standardabweichung anhand der in
-@def-empirische-standardabweichung festgelegten Formeln.
+Folgender **R**-Code demonstriert die Bestimmung der empirischen
+Standardabweichung anhand der in @def-empirische-standardabweichung
+festgelegten Formel.
 
-\tiny
+\footnotesize
 ```{r}
-y = D$PRE                                 # Pre-Interventions-BDI-II-Daten
-n = length(y)                             # Anzahl der Werte
-s = sqrt((1/(n-1))*sum((y - mean(y))^2))  # Standardabweichung
+y = D$PRE                                   # PRE-BDI-II-Daten
+n = length(y)                               # Anzahl der Werte
+s = sqrt((1/(n-1))*sum((y - mean(y))^2))    # Standardabweichung
 ```
 
 ```{r, echo = F}
-cat("Empirische Standardabweichung : ", round(s,3))  # Ausgabe
+cat("Empirische Standardabweichung : ", round(s,3))     # Ausgabe
 ```
 \normalsize
 
-Die **R** Funktion `sd()` bestimmt per Default die empirische Standardabweichung.
+Die **R**-Funktion `sd()` bestimmt per Default die empirische
+Standardabweichung.
 
-\tiny
+\footnotesize
 ```{r}
 s = sd(y)
 ```
 
 ```{r, echo = F}
-cat("Empirische Standardabweichung : ", round(s,3))  # Ausgabe
+cat("Empirische Standardabweichung : ", round(s,3))     # Ausgabe
 ```
 \normalsize
 
@@ -1720,7 +1964,8 @@ der empirischen Standardabweichung ein. Dies ist die Aussage des folgenden Theor
 
 :::{#thm-empirische-standardabweichung-bei-linear-affinen-transformationen}
 ## Empirische Standardabweichung bei linear-affinen Transformationen
-$y = (y_1,...,y_n)$ sei ein Datensatz mit empirischer Standardabweichung $s_y$ und
+$y := (y_1,\ldots,y_n)$ sei ein Datensatz mit $n > 1$ und empirischer
+Standardabweichung $s_y$ und
 $z = (ay_1+b, ..., ay_n+b)$ sei der mit $a,b \in \mathbb{R}$ linear-affin
 transformierte Datensatz mit empirischer Standardabweichung $s_z$. Dann gilt
 \begin{equation}
@@ -1743,45 +1988,45 @@ Also gilt $s_z = as_y$, wenn $a \ge 0$ und $s_z = -as_y$, wenn $a < 0$. Dies abe
 :::
 
 Wir reproduzieren @thm-empirische-standardabweichung-bei-linear-affinen-transformationen
-beispielhaft mithilfe folgenden **R** Codes einmal für den Fall $a \ge 0$ und einmal
-für den Fall $a < 0$
+beispielhaft mithilfe folgenden **R**-Codes einmal für den Fall $a \ge 0$ und
+einmal
+für den Fall $a < 0$.
 
-\tiny
+\footnotesize
 ```{r}
 # a >= 0
-D  = read.csv("./_data/110-deskriptive-statistik.csv")  # Laden des Datensatzes
-y  = D$PRE                                              # Pre-Interventions-BDI-II-Daten
-a  = 2                                                  # Multiplikationskonstante
-b  = 5                                                  # Additionskonstante
+D  = read.csv("./_data/110-deskriptive-statistik.csv")  # Datensatz laden
+y  = D$PRE                                              # PRE-BDI-II-Daten
+a  = 2                                                  # Skalierungsfaktor
+b  = 5                                                  # Addierter Wert
 z  = a*y + b                                            # z_i = ay_i + b
-sz = sd(z)                                              # Empirische Standardabweichung von z
+sz = sd(z)                                              # Standardabweichung z
 ```
 ```{r, echo = F}
-cat("Empirische Standardabweichung nach Transformation : ", round(sz,3))  # Ausgabe
+cat("Empirische Standardabweichung nach Transformation : ", round(sz,3))    # Ausgabe
 ```
 ```{r}
-sz = a*sd(y)  # Empirische Standardabweichung nach Theorem
+sz = a*sd(y)                                # Empirische Standardabweichung nach Theorem
 ```
 ```{r, echo = F}
-cat("Empirische Standardabweichung nach Transformation : ", round(sz,3))  # Ausgabe
+cat("Empirische Standardabweichung nach Transformation : ", round(sz,3))    # Ausgabe
 ```
 ```{r}
 # a < 0
-D  = read.csv("./_data/110-deskriptive-statistik.csv")  # Laden des Datensatzes
-y  = D$PRE                                              # Pre-Interventions-BDI-II-Daten
-a  = -3                                                 # Multiplikationskonstante
-b  = 10                                                 # Additionskonstante
+D  = read.csv("./_data/110-deskriptive-statistik.csv")  # Datensatz laden
+y  = D$PRE                                              # PRE-BDI-II-Daten
+a  = -3                                                 # Skalierungsfaktor
+b  = 10                                                 # Addierter Wert
 z  = a*y + b                                            # z_i = ay_i + b
-sz = sd(z)                                              # Empirische Standardabweichung von z
+sz = sd(z)                                              # Standardabweichung z
 ```
 ```{r, echo = F}
-cat("Empirische Standardabweichung nach Transformation : ", round(sz,3))  # Ausgabe
+cat("Empirische Standardabweichung nach Transformation : ", round(sz,3))    # Ausgabe
 ```
 ```{r}
-sz = -a*sd(y)  # Empirische Standardabweichung nach Theorem
+sz = -a*sd(y)                               # Empirische Standardabweichung nach Theorem
 ```
 ```{r echo = F}
-cat("Empirische Standardabweichung nach Transformation : ", round(sz,3))  # Ausgabe
+cat("Empirische Standardabweichung nach Transformation : ", round(sz,3))    # Ausgabe
 ```
-
-
+\normalsize

@@ -1,8 +1,9 @@
 
 # Matrizen und Arrays {#sec-matrizen-und-arrays}
 
-**R** Matrizen und Arrays können als höherdimensionale Generalisierungen von **R**
-Vektoren verstanden werden. Wie bei den Vektoren ist es wichtig, Matrizen in der
+**R**-Matrizen und Arrays können als höherdimensionale Generalisierungen von
+**R**-Vektoren verstanden werden. Wie bei den Vektoren ist es wichtig, Matrizen
+in der
 Programmierung von ihren gleichnamigen mathematischen Objekten abzugrenzen. So können
 Matrizen in der Programmierung einfach der tabellarischen Speicherung numerischer
 Daten dienen, ohne dass dabei das primäre Ziel die Anwendung der mathematischen
@@ -15,7 +16,8 @@ Datenstrukturen gibt @sec-matrizen.
 
 ## Matrizen {#sec-r-matrizen}
 
-Abstrakt gesprochen sind **R** Matrizen zweidimensionale, rechteckige Datenstrukturen der Form
+Abstrakt gesprochen sind **R**-Matrizen zweidimensionale, rechteckige
+Datenstrukturen der Form
 \begin{equation}
 M = \begin{pmatrix}
 m_{11}     & m_{12}   & \cdots   & m_{1n_c} \\
@@ -28,12 +30,13 @@ Die Elemente $m_{ij}, i = 1,...,n_r, j = 1,...,n_c$ der Matrix sind dabei
 notwendigerweise vom gleichen Datentyp. In obigem Schema bezeichnet $n_r$
 die Anzahl der Zeilen (rows) und $n_c$ die Anzahl der Spalten (columns) der Matrix $M$.
 Jedes Element einer Matrix hat damit einen Zeilenindex $i$ und einen Spaltenindex $j$.
-Intuitiv sind **R** Matrizen also numerisch indizierte Tabellen. Formal sind Matrizen
+Intuitiv sind **R**-Matrizen also numerisch indizierte Tabellen. Formal sind
+Matrizen
 in **R** zweidimensional interpretierte atomare Vektoren.
 
 ### Erzeugung {#sec-matrizen-erzeugung}
 
-Zur Erzeugung einer Matrix wird die **R** Funktion `matrix()` genutzt, die
+Zur Erzeugung einer Matrix wird die **R**-Funktion `matrix()` genutzt, die
 Matrizen mit den Elementen eines Vektors befüllt. Die allgemeine Syntax dieser
 Funktion ist `M = matrix(v, nrow, ncol, byrow)`, wobei
 
@@ -48,9 +51,9 @@ entweder `nrow` oder `ncol` zu spezifizieren, wie folgende Beispiele zeigen.
 
 \footnotesize
 ```{r}
-matrix(c(1:12), nrow = 3)                # 3 x 4 Matrix der Zahlen 1,...,12, byrow = FALSE
-matrix(c(1:12), ncol = 4)                # 3 x 4 Matrix der Zahlen 1,...,12, byrow = FALSE
-matrix(c(1:12), nrow = 3, byrow = TRUE)  # 3 x 4 Matrix der Zahlen 1,...,12, byrow = TRUE
+matrix(c(1:12), nrow = 3)                   # 3 x 4-Matrix 1,...,12; spaltenweise
+matrix(c(1:12), ncol = 4)                   # 3 x 4-Matrix 1,...,12; spaltenweise
+matrix(c(1:12), nrow = 3, byrow = TRUE)     # 3 x 4-Matrix 1,...,12; zeilenweise
 ```
 \normalsize
 
@@ -59,11 +62,11 @@ spaltenweise konkateniert werden.
 
 \footnotesize
 ```{r}
-A = matrix(c(1:4) , nrow = 2)  # 2 x 2 Matrix der Zahlen 1,...,4
+A = matrix(c(1:4) , nrow = 2)               # 2 x 2-Matrix der Zahlen 1,...,4
 A
-B = matrix(c(5:10), nrow = 2)  # 2 x 3 Matrix der Zahlen 5,...,10
+B = matrix(c(5:10), nrow = 2)               # 2 x 3-Matrix der Zahlen 5,...,10
 B
-C = cbind(A,B)                 # spaltenweise Konkatenierung von A und B
+C = cbind(A,B)                              # spaltenweise Konkatenierung von A und B
 C
 ```
 \normalsize
@@ -73,11 +76,11 @@ C
 
 \footnotesize
 ```{r}
-A = matrix(c(1:6) , nrow = 2, byrow = TRUE)  # 2 x 3 Matrix der Zahlen 1,...,6
+A = matrix(c(1:6) , nrow = 2, byrow = TRUE)     # 2 x 3-Matrix der Zahlen 1,...,6
 print(A)
-B = matrix(c(7:9), nrow = 1)                 # 1 x 3 Matrix der Zahlen 7,...,9
+B = matrix(c(7:9), nrow = 1)                    # 1 x 3-Matrix der Zahlen 7,...,9
 print(B)
-C = rbind(A,B)                               # zeilenweise Konkatenierung von A und B
+C = rbind(A,B)                                  # zeilenweise Konkatenierung von A und B
 print(C)
 ```
 \normalsize
@@ -89,21 +92,21 @@ ausgegeben werden:
 
 \footnotesize
 ```{r}
-typeof(matrix(c(1,0,0,1)    , nrow = 2))  # 2 x 2 double    Matrix
-typeof(matrix(c(1L,0L,0L,1L), nrow = 2))  # 2 x 2 integer   Matrix
-typeof(matrix(c(T,T,F,F)    , nrow = 2))  # 2 x 2 logical   Matrix
-typeof(matrix(c("a","b","c"), nrow = 1))  # 1 x 3 character Matrix
+typeof(matrix(c(1,0,0,1)    , nrow = 2))    # 2 x 2-Matrix vom Typ double
+typeof(matrix(c(1L,0L,0L,1L), nrow = 2))    # 2 x 2-Matrix vom Typ integer
+typeof(matrix(c(T,T,F,F)    , nrow = 2))    # 2 x 2-Matrix vom Typ logical
+typeof(matrix(c("a","b","c"), nrow = 1))    # 1 x 3-Matrix vom Typ character
 ```
 \normalsize
 
-Die Zeilen- bzw. Spaltenanzahl einer Matrix können mit den Funktionen `nrow()`
+Die Zeilen- bzw. Spaltenanzahl einer Matrix kann mit den Funktionen `nrow()`
 (number of rows) und `ncol()` (number of columns) ausgegeben werden.
 
 \footnotesize
 ```{r}
-C = matrix(1:12, nrow = 3)  # 3 x 4 Matrix
-nrow(C)                     # Anzahl Zeilen
-ncol(C)                     # Anzahl Spalten
+C = matrix(1:12, nrow = 3)                  # 3 x 4-Matrix
+nrow(C)                                     # Anzahl Zeilen
+ncol(C)                                     # Anzahl Spalten
 ```
 \normalsize
 
@@ -118,33 +121,33 @@ entsprechenden Dimension indiziert.
 
 \footnotesize
 ```{r}
-A = matrix(c(2:7)^2, nrow = 2)  # 2 x 3 Matrix der Zahlen 2^2,...,7^2
+A = matrix(c(2:7)^2, nrow = 2)              # 2 x 3-Matrix der Zahlen 2^2,...,7^2
 A
-A[1,3]                          # Element in 1. Zeile, 3. Spalte von A [36]
-A[2,2]                          # Element in 2. Zeile, 2. Spalte von A [25]
-A[2,]                           # Alle Elemente der 2. Zeile [9,25,49]
-A[,3]                           # Alle Elemente der 3. Spalte [36,49]
-A[1:2,1:2]                      # Submatrix der ersten zwei Zeilen und Spalten
-A[A>10]                         # Elemente von A groesser 10 [16,25,36,49]
-A[1,c(F,F,T)]                   # Element in 1. Zeile, 3. Spalte von A [36]
+A[1,3]                                      # Element in 1. Zeile, 3. Spalte von A [36]
+A[2,2]                                      # Element in 2. Zeile, 2. Spalte von A [25]
+A[2,]                                       # Alle Elemente der 2. Zeile [9,25,49]
+A[,3]                                       # Alle Elemente der 3. Spalte [36,49]
+A[1:2,1:2]                                  # Erste zwei Zeilen und Spalten
+A[A>10]                                     # Elemente von A größer 10 [16,25,36,49]
+A[1,c(F,F,T)]                               # Element in 1. Zeile, 3. Spalte von A [36]
 ```
 \normalsize
 
 
 ### Arithmetik {#sec-matrizen-arithmetik}
 
-Wendet man unitäre arithmetische Operatoren und Funktionen auf Matrizen an, so
+Wendet man unäre arithmetische Operatoren und Funktionen auf Matrizen an, so
 werden diese wie bei den Vektoren elementweise ausgewertet.
 
 \footnotesize
 ```{r}
-A = matrix(c(1:4), nrow = 2)  # 2 x 2 Matrix der Zahlen 1,2,3,4
+A = matrix(c(1:4), nrow = 2)                # 2 x 2-Matrix der Zahlen 1,2,3,4
 A
-B = A^2                       # B[i,j]  = A[i,j]^2,  1 <= i,j <= 2
+B = A^2                                     # B[i,j] = A[i,j]^2, 1 <= i,j <= 2
 B
-C = sqrt(B)                   # C[i,j]  = sqrt(A[i,j]^2),  1 <= i,j <= 2
+C = sqrt(B)                                 # C[i,j] = sqrt(A[i,j]^2), 1 <= i,j <= 2
 C
-D = exp(A)                    # D[i,j] = exp(A[i,j]),  1 <= i,j <= 2
+D = exp(A)                                  # D[i,j] = exp(A[i,j]), 1 <= i,j <= 2
 D
 ```
 \normalsize
@@ -155,31 +158,32 @@ verknüpft werden. Folgende Beispiele verdeutlichen dies:
 
 \footnotesize
 ```{r}
-A = matrix(c(1:4), nrow = 2)  # 2 x 2 Matrix der Zahlen 1,2,3,4
+A = matrix(c(1:4), nrow = 2)                # 2 x 2-Matrix der Zahlen 1,2,3,4
 A
-B = matrix(c(5:8), nrow = 2)  # 2 x 2 Matrix der Zahlen 5,6,7,8
+B = matrix(c(5:8), nrow = 2)                # 2 x 2-Matrix der Zahlen 5,6,7,8
 B
-C = A + B                     # C[i,j] = A[i,j] + B[i,j], 1 <= i,j <= 2
+C = A + B                                   # C[i,j] = A[i,j] + B[i,j], 1 <= i,j <= 2
 C
-D = A * B                     # D[i,j] = A[i,j] * B[i,j], 1 <= i,j <= 2
+D = A * B                                   # D[i,j] = A[i,j] * B[i,j], 1 <= i,j <= 2
 D
 ```
 \normalsize
 
-Darüber hinaus kann mit **R** Matrizen im Sinne der Matrizenrechnung der linearen Algebra
+Darüber hinaus kann mit **R**-Matrizen im Sinne der Matrizenrechnung der
+linearen Algebra
 gerechnet werden. Wir zeigen hier nur einige wenige Beispiele, eine ausführliche
 Darstellung der mathematischen Prinzipien und ihrer **R**-Implementierung findet sich
 in @sec-matrizen.
 
 \footnotesize
 ```{r}
-C = A %*% B       # 2 x 2 Matrixprodukt
+C = A %*% B                                 # 2 x 2-Matrixprodukt
 C
-A_T = t(A)        # Transposition von A
+A_T = t(A)                                  # Transposition von A
 A_T
-A_inv = solve(A)  # Inverse von A
+A_inv = solve(A)                            # Inverse von A
 A_inv
-A_det = det(A)    # Determinante von A
+A_det = det(A)                              # Determinante von A
 A_det
 ```
 \normalsize
@@ -187,10 +191,12 @@ A_det
 ### Attribute {#sec-matrizen-attribute}
 
 Formal sind Matrizen atomare Vektoren mit einem `dim`-Attribut.
+\footnotesize
 ```{r}
-A = matrix(1:12, nrow = 4 )  #  4 x 3 Matrix
-attributes(A)                # Aufrufen der Attribute von A
+A = matrix(1:12, nrow = 4 )                 # 4 x 3-Matrix
+attributes(A)                               # Aufrufen der Attribute von A
 ```
+\normalsize
 
 Wie bei den Vektoren kann man auch den Matrizenelementen Namen geben, allerdings
 ist dies auch bei Matrizen eher ungewöhnlich. Speziell definieren die Funktionen
@@ -198,17 +204,17 @@ ist dies auch bei Matrizen eher ungewöhnlich. Speziell definieren die Funktione
 
 \footnotesize
 ```{r}
-rownames(A) = c("P1","P2","P3","P4")  # Benennung der Zeilen von A
-colnames(A) = c("Age", "Hgt", "Wgt")  # Benennung der Spalten von A
-A                                     # A mit Attribut dimnames
-attr(A, "dimnames")                   # Aufrufen des Attributs dimnames
+rownames(A) = c("P1","P2","P3","P4")        # Benennung der Zeilen von A
+colnames(A) = c("Age", "Hgt", "Wgt")        # Benennung der Spalten von A
+A                                           # A mit Attribut dimnames
+attr(A, "dimnames")                         # Aufrufen des Attributs dimnames
 ```
 \normalsize
 
 
 ## Arrays {#sec-arrays}
 
-**R** Arrays sind $d$-dimensionale, hyperrechteckige Datenstrukturen. Intuitiv
+**R**-Arrays sind $d$-dimensionale, hyperrechteckige Datenstrukturen. Intuitiv
 können Arrays als die Generalisierung von Matrizen auf mehr als zwei Dimensionen
 verstanden werden. Für $d = 1$ entspricht ein Array einem Vektor, für $d = 2$ entspricht
 ein Array einer Matrix. Wie bei Vektoren und Matrizen müssen die Elemente eines
@@ -223,11 +229,11 @@ Array mit Vektorelementen zu befüllen. Die allgemeine Syntax dieser Funktion is
 `A = array(v, dim)`, wobei `v` ein Vektor von Arraydaten und `dim` ein Vektor
 ganzzahliger Werte ist, der die maximalen Indizes in jeder der `length(dim)`
 Dimensionen des Arrays repräsentiert. So erzeugt beispielsweise folgender Befehl
-ein $2 \times 2 \times 3$ Array.
+ein $2 \times 2 \times 3$-Array.
 
 \footnotesize
 ```{r}
-A = array(1:12, dim = c(2,2,3))  # 2 x 2 x 3 Array der Zahlen 1,...,12
+A = array(1:12, dim = c(2,2,3))             # 2 x 2 x 3-Array der Zahlen 1,...,12
 A
 ```
 \normalsize
@@ -241,12 +247,12 @@ durch ihre Indizes adressiert werden können.
 
 ### Charakterisierung {#sec-arrays-charakterisierung}
 
-Die `length()` Funktion gibt die Anzahl der Elemente eines Arrays aus.
+Die `length()`-Funktion gibt die Anzahl der Elemente eines Arrays aus.
 
 \footnotesize
 ```{r}
-A = array(1:12, dim = c(2,2,3))  # 2 x 2 x 3 Array der Zahlen 1,...,12
-length(A)                        # Die Anzahl der Elemente des Arrays
+A = array(1:12, dim = c(2,2,3))             # 2 x 2 x 3-Array der Zahlen 1,...,12
+length(A)                                   # Die Anzahl der Elemente des Arrays
 ```
 \normalsize
 
@@ -254,7 +260,7 @@ Die Funktion `typeof()` gibt den elementaren Datentyp eines Arrays aus:
 
 \footnotesize
 ```{r}
-typeof(A)  # Der Typ des Arrays
+typeof(A)                                   # Der Typ des Arrays
 ```
 \normalsize
 
@@ -262,7 +268,7 @@ Die Funktion `dim()` gibt die Dimensionen eines Arrays aus:
 
 \footnotesize
 ```{r}
-dim(A)  # Dimension des Arrays
+dim(A)                                      # Dimension des Arrays
 ```
 \normalsize
 
@@ -274,26 +280,26 @@ benötigt werden.
 
 \footnotesize
 ```{r}
-A        = array(1:12, dim = c(2,2,3))  # 2 x 2 x 3 Array der Zahlen 1,...,12
-a_223     = A[2,2,3]                    # Arrayelement mit Indexadresse [2,2,3] (12)
+A        = array(1:12, dim = c(2,2,3))      # 2 x 2 x 3-Array der Zahlen 1,...,12
+a_223     = A[2,2,3]                        # Arrayelement mit Indexadresse [2,2,3] (12)
 ```
 \normalsize
 
 ### Arithmetik {#sec-arrays-arithmetik}
 
-Wie bei Vektoren und Matrizen werden unitäre arithmetische Operatoren bei Arrays
+Wie bei Vektoren und Matrizen werden unäre arithmetische Operatoren bei Arrays
 elementweise ausgewertet. Ebenso analog werden binäre arithmetische Operatoren
 bei Arrays identischer Dimensionalität elementweise ausgewertet.
 
 \footnotesize
 ```{r}
-A     = array(1:4, dim = c(1,2,2))  # 1 x 2 x 2 Array der Zahlen 1,...,4
+A     = array(1:4, dim = c(1,2,2))          # 1 x 2 x 2-Array der Zahlen 1,...,4
 A
-B     = array(5:8, dim = c(1,2,2))  # 1 x 2 x 2 Array der Zahlen 5,...,8
+B     = array(5:8, dim = c(1,2,2))          # 1 x 2 x 2-Array der Zahlen 5,...,8
 B
-C     = A^2                         # elementweise Potenzierung
+C     = A^2                                 # elementweise Potenzierung
 C
-D         = A + B                   # elementweise Addition
+D         = A + B                           # elementweise Addition
 D
 ```
 \normalsize
@@ -305,8 +311,8 @@ Formal sind Arrays atomare Vektoren mit einem `dim`-Attribut.
 
 \footnotesize
 ```{r}
-A = array(1:12, dim = c(2,2,3))  # 2 x 2 x 3 Array der Zahlen 1,...,12
-attributes(A)                    # Aufrufen der Attribute von A
+A = array(1:12, dim = c(2,2,3))             # 2 x 2 x 3-Array der Zahlen 1,...,12
+attributes(A)                               # Aufrufen der Attribute von A
 ```
 \normalsize
 

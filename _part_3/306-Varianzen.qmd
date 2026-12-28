@@ -9,7 +9,7 @@ dient dabei als ein Maß für die "Variabilität" einer Zufallsvariable. Letztli
 handelt es sich bei der Varianz einer Zufallsvariable um eine spezielle Kovarianz
 (vgl. @sec-kovarianzen), nämlich die Kovarianz einer Zufallsvariable mit sich selbst.
 Eng verwandt mit dem Begriff der Varianz ist der Begriff der Standardabweichung, den
-wir parallel einführen wollen. Wir ergänzen diese Begriffe vorliegenden Kapitel 
+wir parallel einführen wollen. Wir ergänzen diese Begriffe im vorliegenden Kapitel 
 durch ihre deskriptiv-statistischen Äquivalente, die sogenannte *Stichprobenvarianz* 
 und *Stichprobenstandardabweichung* sowie ihr Auftreten in bedingten Verteilungen.  
 
@@ -42,11 +42,11 @@ immer gelten würde, dass
 \mathbb{E}(\xi-\mathbb{E}(\xi)) = \mathbb{E}(\xi) - \mathbb{E}(\xi) = 0.
 \end{equation}
 Intuitiv misst die Varianz also die *Streuung* oder *Variabilität* einer Zufallsvariable.
-Insbesondere besagt die in @sec-ungleichungen genauer diskutierte *Chebyshev Ungleichung*, dass
+Insbesondere besagt die in @sec-ungleichungen genauer diskutierte *Chebyshev-Ungleichung*, dass
 \begin{equation}
-\mathbb{P}(|\xi - \mathbb{E}(\xi)| \ge x) \le \frac{\mathbb{V}(\xi)}{x^2}.
+\mathbb{P}(|\xi - \mathbb{E}(\xi)| \ge x) \le \frac{\mathbb{V}(\xi)}{x^2}\quad\mbox{für }x>0.
 \end{equation}
-Mit der Chebyshev Ungleichung gelten beispielsweise, dass   
+Für $0<\mathbb{V}(\xi)<\infty$ gilt mit der Chebyshev-Ungleichung beispielsweise, dass   
 \begin{equation}
 \mathbb{P}\left(|\xi - \mathbb{E}(\xi)| \ge 2 \sqrt{\mathbb{V}(\xi)}\right)
 \le \frac{\mathbb{V}(\xi)}{\left(2 \sqrt{\mathbb{V}(\xi)}\right)^2} =
@@ -58,13 +58,15 @@ und
 \le \frac{\mathbb{V}(\xi)}{\left(3 \sqrt{\mathbb{V}(\xi)}\right)^2} =
 \frac{1}{9}.
 \end{equation}
-Für eine Zufallsvariable gilt also immer, dass die Wahrscheinlichkeit für eine 
-absolute Abweichung vom doppelten ihrer Standardabweichung höchstens $1/4$ ist, 
-also frequentistisch betrachtet nur für etwa ein Viertel ihrer Realisierungen
-zutrifft, und die Wahrscheinlichkeit für eine absolute Abweichung vom dreifachen 
-ihrer Standardabweichung höchstens $1/9$ ist, also frequentistisch betrachtet nur 
-für etwa ein Zehntel ihrer Realisierungen zutrifft, jeweils unabhängig davon, 
-von welcher genauen Form die Verteilung der Zufallsvariable ist. Neben der Varianz 
+Für eine Zufallsvariable mit positiver, endlicher Varianz beträgt die
+Wahrscheinlichkeit einer absoluten Abweichung vom Erwartungswert um mindestens
+das Doppelte ihrer Standardabweichung höchstens $1/4$. Für eine Abweichung um
+mindestens das Dreifache beträgt sie höchstens $1/9$. Diese Werte sind
+Obergrenzen und keine ungefähren Häufigkeiten. Bei vielen unabhängigen
+Realisierungen nähert sich der entsprechende Anteil der jeweiligen
+Wahrscheinlichkeit an. Die Schranken gelten unabhängig von der genauen Form
+der Verteilung.
+Neben der Varianz 
 gibt es allerdings viele weitere Maße für die Variabilität von Zufallsvariablen. 
 Hier seien die *erwartete absolute Abweichung* einer Zufallsvariable von ihrem Erwartungswert 
 \begin{equation}
@@ -72,7 +74,7 @@ Hier seien die *erwartete absolute Abweichung* einer Zufallsvariable von ihrem E
 \end{equation}
 und die sogenannte *Entropie* einer Zufallsvariable
 \begin{equation}
-\mathbb{H}(\xi) := -\mathbb{E}(\ln p(x))
+\mathbb{H}(\xi) := -\mathbb{E}(\ln p(\xi))
 \end{equation}
 genannt. Wir verdeutlichen die Definition der Varianz in @def-varianz-und-standardabweichung 
 zunächst an einigen Beispielen.
@@ -144,13 +146,88 @@ Es sei $\xi \sim N(\mu,\sigma^2)$. Dann ist die Varianz von $\xi$ gegeben durch
 Wir verzichten auf einen Beweis.
 :::
 
+:::{#exm-varianzen-einiger-weiterer-zufallsvariablen}
+## Varianzen einiger weiterer Zufallsvariablen
+
+Die folgende Tabelle zeigt die Varianzen einiger parametrischer Verteilungen.
+
+| Zufallsvariable | $\mathbb{V}(\xi)$ |
+|:----------------|:----------------:|
+| $\xi \sim \mbox{Bern}(\mu)$ | $\mu(1-\mu)$ |
+| $\xi \sim \mbox{Bin}(\mu,n)$ | $n\mu(1-\mu)$ |
+| $\xi \sim G(\alpha,\beta)$ | $\alpha\beta^2$ |
+| $\xi \sim \mbox{Beta}(\alpha,\beta)$ | $\frac{\alpha\beta}{(\alpha+\beta)^2(\alpha+\beta+1)}$ |
+| $\xi \sim U(a,b)$ | $\frac{(b-a)^2}{12}$ |
+
+Varianzen parametrischer Zufallsvariablen sind typischerweise Funktionen ihrer
+Parameter. Wir verzichten auf Beweise.
+:::
+
+:::{#exm-varianz-und-empirische-varianz}
+## Varianz und empirische Varianz
+
+Wir betrachten erneut eine diskrete Zufallsvariable $\xi$ mit Ergebnisraum
+$\{1,2,3\}$ und WMF
+\begin{equation}
+p(1)=\frac{1}{4},\qquad p(2)=\frac{1}{4},\qquad p(3)=\frac{1}{2}.
+\end{equation}
+Mit $\mathbb{E}(\xi)=\frac{9}{4}$ ergibt sich
+\begin{equation}
+\begin{aligned}
+\mathbb{V}(\xi)
+&=\sum_{x\in\{1,2,3\}}\left(x-\mathbb{E}(\xi)\right)^2p(x) \\
+&=\left(1-\frac{9}{4}\right)^2\frac{1}{4}+\left(2-\frac{9}{4}\right)^2\frac{1}{4}+\left(3-\frac{9}{4}\right)^2\frac{1}{2} \\
+&=\frac{11}{16}=0.6875.
+\end{aligned}
+\end{equation}
+Wir betrachten wieder $n=100$ unabhängige Realisierungen mit 27 Einsen,
+22 Zweien und 51 Dreien. Ihr Mittelwert ist $\bar{x}=2.24$. Ihre empirische
+Varianz ergibt sich zu
+\begin{equation}
+\begin{aligned}
+s^2
+&=\frac{1}{n-1}\sum_{i=1}^n(x_i-\bar{x})^2 \\
+&=\frac{1}{99}\left(27(1-2.24)^2+22(2-2.24)^2+51(3-2.24)^2\right) \\
+&=\frac{72.24}{99}\approx0.7297.
+\end{aligned}
+\end{equation}
+
+Schreiben wir die empirische Varianz mithilfe der relativen Häufigkeiten,
+so erhalten wir
+\begin{equation}
+\begin{aligned}
+s^2
+&=\frac{1}{99}\left(27(1-\bar{x})^2+22(2-\bar{x})^2+51(3-\bar{x})^2\right) \\
+&=\frac{100}{99}\left((1-\bar{x})^2\frac{27}{100}+(2-\bar{x})^2\frac{22}{100}+(3-\bar{x})^2\frac{51}{100}\right) \\
+&=\frac{100}{99}\sum_{x\in\{1,2,3\}}(x-\bar{x})^2\hat{p}(x).
+\end{aligned}
+\end{equation}
+Dabei verstehen wir die relativen Häufigkeiten
+\begin{equation}
+\hat{p}(1)=0.27\approx\frac{1}{4},\qquad
+\hat{p}(2)=0.22\approx\frac{1}{4},\qquad
+\hat{p}(3)=0.51\approx\frac{1}{2}
+\end{equation}
+wieder als Schätzungen der WMF-Werte. Außerdem gilt
+$\bar{x}=2.24\approx2.25=\mathbb{E}(\xi)$ und $\frac{100}{99}\approx1$.
+Damit fällt mit
+\begin{equation}
+s^2=\frac{n}{n-1}\sum_{x\in\{1,2,3\}}(x-\bar{x})^2\hat{p}(x)\approx\sum_{x\in\{1,2,3\}}\left(x-\mathbb{E}(\xi)\right)^2p(x)=\mathbb{V}(\xi)
+\end{equation}
+die formale Ähnlichkeit zwischen der Berechnung einer empirischen Varianz
+aus Realisierungen einer diskreten Zufallsvariable und der
+Definition der Varianz einer solchen Zufallsvariable nach
+@def-varianz-und-standardabweichung direkt ins Auge.
+:::
+
 Analog zum Begriff des Stichprobenmittels definiert man die deskriptiv-statistischen
-Äquivalente von zu @def-varianz-und-standardabweichung wie folgt.
+Äquivalente zu @def-varianz-und-standardabweichung wie folgt.
 
 :::{#def-stichprobenvarianz-und-stichprobenstandardabweichung} 
 ## Stichprobenvarianz und Stichprobenstandardabweichung
 
-$\xi_1,...,\xi_n$ seien Zufallsvariablen und $\bar{\xi}$ sei ihr Stichprobenmittel. 
+$\xi_1,...,\xi_n$ seien $n \ge 2$ Zufallsvariablen und $\bar{\xi}$ sei ihr
+Stichprobenmittel. 
 Die *Stichprobenvarianz von $\xi_1,...,\xi_n$* ist definiert als
 \begin{equation}
 S^2 := \frac{1}{n-1}\sum_{i=1}^n (\xi_i - \bar{\xi})^2 
@@ -173,7 +250,7 @@ Realisierungen von $S^2$ und $S$ bezeichnen wir $s^2$ bzw. $s$.
 Als Beispiel für die Realisationen einer Stichprobenvarianz bzw. einer 
 Stichprobenstandardabweichung betrachten wir erneut die in @tbl-varianzen-stichprobenrealisation 
 gezeigten Realisationen der Zufallsvariablen $\xi_1,...,\xi_{10} \sim N(1,2)$ 
-mit Stichprobenmittelrealisation $\bar{x} = 0.68$.
+mit Stichprobenmittelrealisation $\bar{x} = 0.688$.
 
 
 | $x_1$ | $x_2$ | $x_3$ | $x_4$ | $x_5$ | $x_6$ | $x_7$ | $x_8$ | $x_9$ | $x_{10}$ |
@@ -186,13 +263,13 @@ Die Stichprobenvarianzrealisation ist dann
 \begin{equation}
 s^2
 = \frac{1}{9}\sum_{i=1}^{10} (x_i - \bar{x})^2
-= \frac{1}{9}\sum_{i=1}^{10} (x_i - 0.68)^2
-= \frac{25.37}{9}
-= 2.82 
+= \frac{1}{9}\sum_{i=1}^{10} (x_i - 0.688)^2
+= \frac{25.36836}{9}
+\approx 2.82 
 \end{equation}
 und die Stichprobenstandardabweichungsrealisation entsprechend
 \begin{equation}
-s = \sqrt{s^2} = \sqrt{2.82} = 1.68.
+s = \sqrt{s^2} = \sqrt{\frac{25.36836}{9}} \approx 1.68.
 \end{equation}
 :::
 
@@ -207,9 +284,9 @@ Zufallsvariable allerdings in quadrierten Einheiten. Ein Beispiel hierfür ist d
 Berechnung der Stichprobenvarianz in @exm-stichprobenvarianz-und-stichprobenstandardabweichung,
 wenn man sich die Realisierungen in @tbl-varianzen-stichprobenrealisation als Längenmessungen 
 in Metern (m) denkt. Nach der @def-stichprobenvarianz-und-stichprobenstandardabweichung
-wird die Einheit bei Berechung der Stichprobenvarianz dann quadriert, 
+wird die Einheit bei Berechnung der Stichprobenvarianz dann quadriert, 
 \begin{equation}
-s^2 = \frac{1}{9} \sum_{i=1}^{10} \left(x_i \mbox{ m} - 0.68 \mbox { m}\right)^2 = \frac{1}{9} \cdot 25.37 \mbox{ m}^2 = 2.82 \mbox{ m}^2.
+s^2 = \frac{1}{9} \sum_{i=1}^{10} \left(x_i \mbox{ m} - 0.688 \mbox { m}\right)^2 = \frac{25.36836}{9} \mbox{ m}^2 \approx 2.82 \mbox{ m}^2.
 \end{equation}
 Das resultierende Maß für die Variabilität hätte somit die Einheit einer Fläche 
 ($\mbox{m}^2$), obwohl die ursprünglichen Daten Längen in Meter ($\mbox{m}$) darstellen. 
@@ -217,7 +294,7 @@ Das Wurzelziehen korrigiert die Einheiten zurück auf die Einheit der Daten und
 liefert als Standardabweichung dann ein Variabilitätsmaß in der ursprünglichen
 Einheit, 
 \begin{equation}
-s = \sqrt{2.82 \mbox{ m}^2} = \sqrt{2.82} \sqrt{\mbox{ m}^2} = 1.68 \mbox{ m}.
+s = \sqrt{\frac{25.36836}{9} \mbox{ m}^2} \approx 1.68 \mbox{ m}.
 \end{equation}
 Allerdings ist man in den meisten Anwendungskontexten eher an den Verhältnissen
 von Variabilitäten verschiedener Stichproben interessiert, wofür sich dann sowohl
@@ -237,7 +314,7 @@ $\xi$ sei eine Zufallsvariable. Dann gilt
 :::
 
 :::{.proof}
-Wir betrachten den Fall einer diskreten Zufallsvariable. Dann gilt zunächst
+Wir betrachten den Fall einer diskreten Zufallsvariablen. Dann gilt zunächst
 \begin{equation}
 (x - \mathbb{E}(\xi))^2 \ge 0 \mbox{ für alle } x \in \mathcal{X}.
 \end{equation}
@@ -251,13 +328,13 @@ p(x)(x - \mathbb{E}(\xi))^2 \ge 0 \mbox{ für alle } x \in \mathcal{X}.
 \end{equation}
 Damit gilt dann aber
 \begin{equation}
-\mathbb{V}(\xi) = \sum_{x \in \mathcal{X}} p(x)(x - \mathbb{E}(\xi))^2 \ge 0,
+\mathbb{V}(\xi) = \sum_{x \in \mathcal{X}} p(x)(x - \mathbb{E}(\xi))^2 \ge 0.
 \end{equation}
 Analog zeigt man die Nichtnegativität der Varianz bei kontinuierlichen Zufallsvariablen.
-::: 
+:::
 
 Das Berechnen von Varianzen wird durch folgendes Theorem, den sogenannten 
-*Varianzverschiebungssatz* oft erleichtert, insbesondere, wenn der 
+*Varianzverschiebungssatz*, oft erleichtert, insbesondere, wenn der 
 Erwartungswert der quadrierten Zufallsvariable leicht zu bestimmen oder bekannt ist.
 
 :::{#thm-varianzverschiebungssatz}
@@ -269,19 +346,20 @@ $\xi$ sei eine Zufallsvariable. Dann gilt
 :::
 
 :::{.proof}
-Mit der Definition der Varianz und der Linearität des Erwartungswerts gilt
-\begin{align}
+Wir betrachten den Fall einer diskreten Zufallsvariable $\xi$ mit
+Ergebnisraum $\mathcal{X}$ und WMF $p$. Mit
+@def-varianz-und-standardabweichung gilt
+\begin{equation}
 \begin{split}
 \mathbb{V}(\xi)
-& = \mathbb{E}\left((\xi - \mathbb{E}(\xi))^2\right) \\
-& = \mathbb{E}\left(\xi^2 - 2\xi\mathbb{E}(\xi) + \mathbb{E}(\xi)^2 \right) \\
-& = \mathbb{E}(\xi^2)
-    - 2\mathbb{E}(\xi)\mathbb{E}(\xi)
-    + \mathbb{E}\left(\mathbb{E}(\xi)^2\right)   \\
-& = \mathbb{E}(\xi^2) - 2\mathbb{E}(\xi)^2 + \mathbb{E}(\xi)^2  \\
-& = \mathbb{E}(\xi^2) - \mathbb{E}(\xi)^2.
+&= \sum_{x \in \mathcal{X}} (x - \mathbb{E}(\xi))^2 p(x) \\
+&= \sum_{x \in \mathcal{X}} \left(x^2 - 2x\mathbb{E}(\xi) + \mathbb{E}(\xi)^2\right)p(x) \\
+&= \sum_{x \in \mathcal{X}} x^2p(x) - 2\mathbb{E}(\xi)\sum_{x \in \mathcal{X}} xp(x) + \mathbb{E}(\xi)^2\sum_{x \in \mathcal{X}} p(x) \\
+&= \mathbb{E}(\xi^2) - 2\mathbb{E}(\xi)\mathbb{E}(\xi) + \mathbb{E}(\xi)^2 \\
+&= \mathbb{E}(\xi^2) - 2\mathbb{E}(\xi)^2 + \mathbb{E}(\xi)^2 \\
+&= \mathbb{E}(\xi^2) - \mathbb{E}(\xi)^2.
 \end{split}
-\end{align}
+\end{equation}
 :::
 
 In Analogie zu @thm-erwartungswert-bei-linear-affiner-transformation-einer-zufallsvariable
@@ -303,30 +381,28 @@ und
 \end{equation}
 :::
 
+Die Multiplikation einer Zufallsvariable mit $a \in \mathbb{R}$ verändert
+ihre Varianz um den Faktor $a^2$.
+
 :::{.proof}
-Es ergibt sich
-\begin{align}
+Mit der Linearität des Erwartungswerts nach
+@thm-linearitaet-des-erwartungswerts gilt
+\begin{equation}
 \begin{split}
-\mathbb{V}(f(\xi))
-& = \mathbb{V}(a\xi + b)                                                        \\
-& = \mathbb{E}\left((a\xi+b-\mathbb{E}(a\xi + b))^2\right) 	                    \\
-& = \mathbb{E}\left((a\xi+b-a\mathbb{E}(\xi)-b)^2\right) 	                    \\
-& = \mathbb{E}\left((a\xi-a\mathbb{E}(\xi))^2\right) 		                    \\
-& = \mathbb{E}\left(a(\xi - \mathbb{E}(\xi))^2\right) 		                    \\
-& = \mathbb{E}\left(a^2(\xi - \mathbb{E}(\xi))^2\right) 	                    \\
-& = a^2\mathbb{E}\left((\xi - \mathbb{E}(\xi))^2\right) 	                    \\
-& = a^2\mathbb{V}(\xi).  								                        \\
+\mathbb{V}(a\xi+b)
+& = \mathbb{E}\left((a\xi+b - \mathbb{E}(a\xi+b))^2\right) \\
+& = \mathbb{E}\left((a\xi+b - a\mathbb{E}(\xi) - b)^2\right) \\
+& = \mathbb{E}\left((a\xi - a\mathbb{E}(\xi))^2\right) \\
+& = \mathbb{E}\left(\left(a(\xi-\mathbb{E}(\xi))\right)^2\right) \\
+& = \mathbb{E}\left(a^2(\xi-\mathbb{E}(\xi))^2\right) \\
+& = a^2\mathbb{E}\left((\xi-\mathbb{E}(\xi))^2\right) \\
+& = a^2\mathbb{V}(\xi).
 \end{split}
-\end{align}
-Wurzelziehen unter Beachtung von 
-\begin{equation}
-a \ge 0 \Rightarrow a^2 \ge 0 \Rightarrow \sqrt{a^2} = a \ge 0 \Leftrightarrow \sqrt{a^2} = |a| \mbox{ für } a \ge 0
 \end{equation}
-sowie
+Wegen $\sqrt{a^2}=|a|$ folgt dann sofort
 \begin{equation}
-a < 0 \Rightarrow a^2 > 0 \Rightarrow \sqrt{a^2} =  -a  > 0 \Leftrightarrow \sqrt{a^2} = |a| \mbox{ für } a < 0
+\mathbb{S}(a\xi+b)=\sqrt{a^2\mathbb{V}(\xi)}=|a|\mathbb{S}(\xi).
 \end{equation}
-zeigt dann das Resultat für die Standardabweichung.
 :::
 
 Die Varianz der Linearkombination zweier unabhängiger Zufallsvariablen lässt sich
@@ -334,87 +410,90 @@ als modifizierte Linearkombination der Varianzen der Zufallsvariablen schreiben.
 
 :::{#thm-varianz-bei-linearkombination-zweier-unabhängiger-zufallsvariablen}
 ## Varianz bei Linearkombination zweier unabhängiger Zufallsvariablen
-$\xi_1$ und $\xi_2$ seien zwei unabhängige Zufallsvariablen und es seien $a_1,a_2 \in \mathbb{R}$. 
+$\xi_1$ und $\xi_2$ seien zwei unabhängige Zufallsvariablen und es seien
+$a_1,a_2 \in \mathbb{R}$.
 Dann gilt
 \begin{equation}
-\mathbb{V}\left(a_1\xi_1 + a_2\xi_2\right) = a_1^2\mathbb{V}(\xi_1) + a_2^2\mathbb{V}(\xi_1).
+\mathbb{V}\left(a_1\xi_1 + a_2\xi_2\right) = a_1^2\mathbb{V}(\xi_1) + a_2^2\mathbb{V}(\xi_2).
 \end{equation}
 ::: 
 
+Bei unabhängigen Zufallsvariablen addieren sich die mit $a_i^2$ gewichteten
+Varianzen.
+
 :::{.proof}
-
-
-Wir halten zunächst fest, dass mit @thm-erwartungswert-bei-linear-affiner-kombination-von-zufallsvariablen
-gilt, dass 
+Durch Ausmultiplizieren, Umsortieren und Anwendung der Linearität des
+Erwartungswerts nach @thm-linearitaet-des-erwartungswerts gilt die folgende
+Gleichungskette, wobei im vorletzten Schritt
+@thm-erwartungswert-des-produkts-unabhängiger-zufallsvariablen angewendet wird.
 \begin{equation}
-\mathbb{E}\left(a_1\xi_1 + a_2\xi_2\right) = a_1\mathbb{E}(\xi_1) + a_2\mathbb{E}(\xi_2).
+\begin{aligned}
+\mathbb{E}\left((\xi_1-\mathbb{E}(\xi_1))(\xi_2-\mathbb{E}(\xi_2))\right)
+&= \mathbb{E}\left(\xi_1\xi_2-\xi_1\mathbb{E}(\xi_2)-\mathbb{E}(\xi_1)\xi_2+\mathbb{E}(\xi_1)\mathbb{E}(\xi_2)\right) \\
+&= \mathbb{E}\left(\xi_1\xi_2-\mathbb{E}(\xi_2)\xi_1-\mathbb{E}(\xi_1)\xi_2+\mathbb{E}(\xi_1)\mathbb{E}(\xi_2)\right) \\
+&= \mathbb{E}(\xi_1\xi_2)-\mathbb{E}\left(\mathbb{E}(\xi_2)\xi_1\right)-\mathbb{E}\left(\mathbb{E}(\xi_1)\xi_2\right)+\mathbb{E}\left(\mathbb{E}(\xi_1)\mathbb{E}(\xi_2)\right) \\
+&= \mathbb{E}(\xi_1\xi_2)-\mathbb{E}(\xi_2)\mathbb{E}(\xi_1)-\mathbb{E}(\xi_1)\mathbb{E}(\xi_2)+\mathbb{E}(\xi_1)\mathbb{E}(\xi_2) \\
+&= \mathbb{E}(\xi_1\xi_2)-2\mathbb{E}(\xi_1)\mathbb{E}(\xi_2)+\mathbb{E}(\xi_1)\mathbb{E}(\xi_2) \\
+&= \mathbb{E}(\xi_1\xi_2)-\mathbb{E}(\xi_1)\mathbb{E}(\xi_2) \\
+&= \mathbb{E}(\xi_1)\mathbb{E}(\xi_2)-\mathbb{E}(\xi_1)\mathbb{E}(\xi_2) \\
+&= 0.
+\end{aligned}
 \end{equation}
-Weiterhin gilt mit @thm-erwartungswert-des-produkts-unabhängiger-zufallsvariablen, dass
-\begin{align}
-\begin{split}
-\mathbb{E}\left((\xi_1 - \mathbb{E}(\xi_1))(\xi_2 - \mathbb{E}(\xi_2))\right)
-& = \mathbb{E}\left(\xi_1\xi_2 - \mathbb{E}(\xi_1)\xi_2- \xi_1\mathbb{E}(\xi_2) + \mathbb{E}(\xi_1)\mathbb{E}(\xi_2)\right) \\
-& = \mathbb{E}(\xi_1\xi_2) - \mathbb{E}(\xi_1)\mathbb{E}(\xi_2) - \mathbb{E}(\xi_1)\mathbb{E}(\xi_2) + \mathbb{E}(\xi_1)\mathbb{E}(\xi_2)  \\
-& = \mathbb{E}(\xi_1)\mathbb{E}(\xi_2) - \mathbb{E}(\xi_1)\mathbb{E}(\xi_2)   \\
-& = 0.
-\end{split}
-\end{align}
-Es folgt also
-\begin{align}
-\begin{split} 
-\mathbb{V}(a_1\xi_1 + a_2\xi_2)                                                                
-& = \mathbb{E}\left((a_1\xi_1 + a_2\xi_2 - \mathbb{E}\left(a_1\xi_1 + a_2\xi_2\right))^2\right)     \\
-& = \mathbb{E}\left((a_1\xi_1 + a_2\xi_2 - a_1\mathbb{E}(\xi_1) - a_2\mathbb{E}(\xi_2))^2\right)    \\
-& = \mathbb{E}\left((a_1\xi_1 - a_1\mathbb{E}(\xi_1) + a_2\xi_2 - a_2\mathbb{E}(\xi_2))^2\right)    \\
-& = \mathbb{E}\left(a_1(\xi_1 - \mathbb{E}(\xi_1)) + (a_2(\xi_2 - \mathbb{E}(\xi_2)))^2\right)      \\
-& = \mathbb{E}\left(a_1(\xi_1 - \mathbb{E}(\xi_1)))^2
-				   + 2a_1(\xi_1 - \mathbb{E}(\xi_1))(a_2(\xi_2 - \mathbb{E}(\xi_2))
-				   + (a_2(\xi_2 - \mathbb{E}(\xi_2)))^2\right)                                      \\
-& = \mathbb{E}\left(a_1^2(\xi_1 - \mathbb{E}(\xi_1))^2
-				   + 2a_1a_2(\xi_1 - \mathbb{E}(\xi_1))(\xi_2 - \mathbb{E}(\xi_2))
-				   + a_2^2(\xi_2 - \mathbb{E}(\xi_2))^2\right)                                      \\
-& = a_1^2\mathbb{E}\left((\xi_1 - \mathbb{E}(\xi_1))^2\right) +
-    2a_1a_2\mathbb{E}\left((\xi_1 - \mathbb{E}(\xi_1))(\xi_2 - \mathbb{E}(\xi_2))\right) +
-    a_2^2\mathbb{E}\left((\xi_2 - \mathbb{E}(\xi_2))^2\right)                                       \\
-& = a_1^2\mathbb{V}(\xi_1) + 
-    2a_1a_2\mathbb{E}\left((\xi_1 - \mathbb{E}(\xi_1))(\xi_2 - \mathbb{E}(\xi_2))\right) +
-    a_2^2\mathbb{V}(\xi_2) \\
-& = a_1^2\mathbb{V}(\xi_1) + 
-    2a_1a_2\cdot 0 +
-    a_2^2\mathbb{V}(\xi_2) \\
-& = a_1^2\mathbb{V}(\xi_1) + a_2^2\mathbb{V}(\xi_2). \\
-\end{split}
-\end{align}
+Mit der Definition der Varianz nach
+@def-varianz-und-standardabweichung, der Linearität des Erwartungswerts nach
+@thm-linearitaet-des-erwartungswerts und dem Ergebnis des ersten Beweisteils
+gilt
+\begin{equation}
+\begin{aligned}
+\mathbb{V}(a_1\xi_1+a_2\xi_2)
+&= \mathbb{E}\left((a_1\xi_1+a_2\xi_2-\mathbb{E}(a_1\xi_1+a_2\xi_2))^2\right) \\
+&= \mathbb{E}\left((a_1\xi_1+a_2\xi_2-a_1\mathbb{E}(\xi_1)-a_2\mathbb{E}(\xi_2))^2\right) \\
+&= \mathbb{E}\left((a_1\xi_1-a_1\mathbb{E}(\xi_1)+a_2\xi_2-a_2\mathbb{E}(\xi_2))^2\right) \\
+&= \mathbb{E}\left(\left(a_1(\xi_1-\mathbb{E}(\xi_1))+a_2(\xi_2-\mathbb{E}(\xi_2))\right)^2\right) \\
+&= \mathbb{E}\left(a_1^2(\xi_1-\mathbb{E}(\xi_1))^2+2a_1a_2(\xi_1-\mathbb{E}(\xi_1))(\xi_2-\mathbb{E}(\xi_2))+a_2^2(\xi_2-\mathbb{E}(\xi_2))^2\right) \\
+&= \mathbb{E}\left(a_1^2(\xi_1-\mathbb{E}(\xi_1))^2\right)+\mathbb{E}\left(2a_1a_2(\xi_1-\mathbb{E}(\xi_1))(\xi_2-\mathbb{E}(\xi_2))\right)+\mathbb{E}\left(a_2^2(\xi_2-\mathbb{E}(\xi_2))^2\right) \\
+&= a_1^2\mathbb{E}\left((\xi_1-\mathbb{E}(\xi_1))^2\right)+2a_1a_2\mathbb{E}\left((\xi_1-\mathbb{E}(\xi_1))(\xi_2-\mathbb{E}(\xi_2))\right)+a_2^2\mathbb{E}\left((\xi_2-\mathbb{E}(\xi_2))^2\right) \\
+&= a_1^2\mathbb{V}(\xi_1)+2a_1a_2\mathbb{E}\left((\xi_1-\mathbb{E}(\xi_1))(\xi_2-\mathbb{E}(\xi_2))\right)+a_2^2\mathbb{V}(\xi_2) \\
+&= a_1^2\mathbb{V}(\xi_1)+2a_1a_2\cdot0+a_2^2\mathbb{V}(\xi_2) \\
+&= a_1^2\mathbb{V}(\xi_1)+a_2^2\mathbb{V}(\xi_2).
+\end{aligned}
+\end{equation}
 :::
 
-Weitergreifendere Aussage zur Varianz der Summe nicht unabhängiger Zufallsvariablen
+Weitergreifendere Aussagen zur Varianz der Summe nicht unabhängiger Zufallsvariablen
 lassen sich erst mithilfe des in @sec-kovarianzen eingeführten Begriffs der Kovarianz
 treffen.
 
 ## Bedingte Varianz {#sec-bedingte-varianz}
 :::{#def-bedingte-varianz}
 ## Bedingte Varianz
-Gegeben sei ein Zufallsvektor $\xi := (\xi_1,\xi_2)$ mit Ergebnisraum 
-$\mathcal{X} := \mathcal{X}_1 \times \mathcal{X}_2$. Dann ist die 
-*bedingte Varianz von $\xi_1$ gegeben $\xi_2 = x_2$* definiert als
+Gegeben sei ein Zufallsvektor $\xi := (\xi_1,\xi_2)$ mit Ergebnisraum
+$\mathcal{X} := \mathcal{X}_1 \times \mathcal{X}_2$ und gemeinsamer WMF oder WDF.
+Für einen Bedingungswert $x_2$ mit positiver marginaler WMF bzw. WDF existiere
+die entsprechende bedingte Verteilung, und es gelte
+$\mathbb{E}(\xi_1^2|\xi_2 = x_2) < \infty$.
+Dann ist die *bedingte Varianz von $\xi_1$ gegeben $\xi_2 = x_2$* definiert als
 \begin{equation}
-\mathbb{V}(\xi_1|\xi_2 = x_2) = \mathbb{E}\left(\left(\xi_1 - \mathbb{E}(\xi_1|\xi_2 = x_2)\right)^2|\xi_2 = x_2\right)
+\mathbb{V}(\xi_1|\xi_2 = x_2) := \mathbb{E}\left(\left(\xi_1 - \mathbb{E}(\xi_1|\xi_2 = x_2)\right)^2|\xi_2 = x_2\right)
 \end{equation}
 und die \textit{bedingte Standardabweichung von $\xi_1$ gegeben $\xi_2 = x_2$} ist definiert als
 \begin{equation}
-\mathbb{S}(\xi_1|\xi_2 = x_2) = \sqrt{\mathbb{V}(\xi_1|\xi_2 = x_2)}.
+\mathbb{S}(\xi_1|\xi_2 = x_2) := \sqrt{\mathbb{V}(\xi_1|\xi_2 = x_2)}.
 \end{equation}
 :::
 
-Die bedingte Varianz ist im Sinne des bedingten Erwartungswerts definiert, ebenso
-wie ein bedingter Erwartungswert ist eine bedingte Varianz also eine Zufallsvariable.
-Auch für die bedingte Varianz gilt der Verschiebungssatz, wie folgendes Theorem
-besagt.
-
+Für einen festen Bedingungswert $x_2$ sind die bedingte Varianz und die
+bedingte Standardabweichung feste Zahlen. Betrachtet man die bedingte Varianz
+dagegen als Funktion der Zufallsvariablen $\xi_2$, erhält man die
+Zufallsvariable $\mathbb{V}(\xi_1|\xi_2)$. Entsprechendes gilt für
+$\mathbb{S}(\xi_1|\xi_2)$. Auch für die bedingte Varianz gilt ein
+Verschiebungssatz.
 
 :::{#thm-kovarianzverschiebungssatz-der-bedingten-varianz}
-## Kovarianzverschiebungssatz der bedingten Varianz
-Gegeben sei ein Zufallsvektor $\xi := (\xi_1,\xi_2)$. Dann gilt
+## Verschiebungssatz der bedingten Varianz
+Gegeben sei ein Zufallsvektor $\xi := (\xi_1,\xi_2)$, wobei $\xi_1$ ein endliches
+zweites Moment besitzt. Für alle Bedingungswerte $x_2$ mit positiver marginaler
+WMF bzw. WDF und endlichem bedingtem zweiten Moment gilt
 \begin{equation}
 \mathbb{V}(\xi_1|\xi_2 = x_2) = \mathbb{E}\left(\xi_1^2|\xi_2 = x_2\right) - \mathbb{E}(\xi_1|\xi_2 = x_2)^2
 \end{equation}
@@ -447,13 +526,14 @@ bedingten Erwartungswerts (@def-bedingter-erwartungswert) gilt
 \end{align}
 :::
 
-Folgendes Theorem, der sogenannte *Satz von der iterierten Varianz* stellt einen
+Folgendes Theorem, der sogenannte *Satz von der iterierten Varianz*, stellt einen
 Zusammenhang zwischen der Varianz einer Zufallsvariable, ihrer bedingten Varianz
 und der Varianz ihres bedingten Erwartungswerts her.
 
 :::{#thm-satz-von-der-iterierten-varianz}
 ## Satz von der iterierten Varianz
-Gegeben sei ein Zufallsvektor $\xi := (\xi_1,\xi_2)$. Dann gilt
+Gegeben sei ein Zufallsvektor $\xi := (\xi_1,\xi_2)$, wobei $\xi_1$ ein endliches
+zweites Moment besitzt. Dann gilt
 \begin{equation}
 \mathbb{V}(\xi_1) = 
 \mathbb{E}(\mathbb{V}(\xi_1|\xi_2)) + \mathbb{V}(\mathbb{E}(\xi_1|\xi_2))
@@ -462,11 +542,12 @@ Gegeben sei ein Zufallsvektor $\xi := (\xi_1,\xi_2)$. Dann gilt
 
 :::{.proof}
 Wir beschränken uns auf den Beweis für einen diskreten Zufallsvektor. Der Beweis
-für einen kontinuierlichen Zufallsvektor folgt analog. Mit dem Kovarianzverschiebungssatz 
-(@thm-kovarianzverschiebungssatz), dem Satz vom iterierten Erwartungswert 
-(@thm-satz-vom-iterierten-erwartungswert) und dem Kovarianzverschiebungssatz 
+für einen kontinuierlichen Zufallsvektor folgt analog. Mit dem Varianzverschiebungssatz 
+(@thm-varianzverschiebungssatz), dem Satz vom iterierten Erwartungswert 
+(@thm-satz-vom-iterierten-erwartungswert) und dem Verschiebungssatz 
 der bedingten Varianz (@thm-kovarianzverschiebungssatz-der-bedingten-varianz)
-gilt
+ergibt sich folgende Rechnung. Die Summen über $x_2$ laufen nur über Werte
+mit $p(x_2) > 0$.
 \begin{align}
 \begin{split}
 \mathbb{V}(\xi_1) 

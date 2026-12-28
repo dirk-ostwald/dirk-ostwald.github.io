@@ -1,404 +1,461 @@
 # Punktschätzung {#sec-punktschaetzung}
 
-In diesem Kapitel gehen wir im Sinne der in @sec-frequentistische-inferenz
-eingeführten Begrifflichkeiten immer von einem parametrischem Produktmodell
+In diesem Kapitel gehen wir von einem parametrischen frequentistischen
+Produktmodell im Sinne von @sec-frequentistische-inferenz
 \begin{equation}
-\mathcal{M} := \{\mathcal{Y},\mathcal{A}, \{\mathbb{P}_\theta| \theta \in \Theta\}\}
+\mathcal{M} := \left(\mathcal{Y}, \mathcal{A},
+\{\mathbb{P}_\theta \mid \theta \in \Theta\}\right)
 \end{equation}
-mit $n$-dimensionalen Stichprobenraum (z.B. $\mathcal{Y} := \mathbb{R}^n$),
-$d$-dimensionalen Parameteraum $\Theta \subset \mathbb{R}^d$ und gegebener WMF
-oder WDF $p_\theta$ für alle $\theta \in \Theta$ aus. $y := (y_1,...,y_n)$
-bezeichnet die zu $\mathcal{M}$ gehörende Stichprobe unabhängig und identisch
-verteilter Zufallsvariablen, es gilt also durchgängig
+mit Parameterraum $\Theta \subseteq \mathbb{R}^d$ aus. Ist $\mathcal{Y}_0$ der
+Datenraum einer einzelnen Beobachtung und $\mathcal{A}_0$ die zugehörige
+$\sigma$-Algebra, so gilt
 \begin{equation}
-y_1,...,y_n \sim \mathbb{P}_\theta.
+\mathcal{Y} := \mathcal{Y}_0^n, \qquad
+\mathcal{A} := \mathcal{A}_0^{\otimes n}, \qquad
+\mathbb{P}_\theta := (\mathbb{P}_\theta^0)^{\otimes n}.
 \end{equation}
-Wesen und Ziel der hier behandelten *Punktschätzung* ist es, basierend auf der
-Stichprobe einen möglichst guten Tipp für eine interessierende Kennzahl der
-Verteilung $\mathbb{P}_\theta$ einer Stichprobenvariable anzugeben. Dabei ist der Tipp von
-der gleichen mathematischen Wesensart wie die entsprechende Kennzahl, also zum Beispiel
-ein skalarer Wert für einen skalaren Parameter. Dies ist nicht die einzige Möglichkeit
-der Schätzung, mit den Konfidenzintervallen werden wir in @sec-konfidenzintervalle
-eine Möglichkeit der Schätzung von skalaren Werten durch Intervalle kennenlernen.
-Die zu schätzenden Kennzahlen von $\mathbb{P}_\theta$ sind oft schlicht die wahren,
-aber unbekannten, Parameter selbst. Wir widmen uns diesem Fall ausführlich in
-@sec-maximum-likelihood-schaetzung. Allerdings sind viele grundlegende Resultate
-der Frequentistischen Punktschätzung auch dann valide, wenn es sich bei zu schätzenden
-Kennzahlen nicht um die Parameter selbst, sondern Funktionen von ihnen handelt.
-Beispiel hierfür sind die Schätzung des Erwartungswerts, der Varianz oder der
-Standardabweichung von $\mathbb{P}_\theta$. Beginnen wollen wir allerdings mit
-der *Parameterschätzung*. Um den wahren, aber unbekannten, Parameter eines
-Inferenzmodells zu schätzen, nutzt man in der Frequentistischen Inferenz sogenannte
-*Parameterpunktschätzer*.
+Die Stichprobe besteht aus $n$ unabhängig und identisch verteilten
+Zufallsvariablen
+\begin{equation}
+y_1,\ldots,y_n \sim \mathbb{P}_\theta^0.
+\end{equation}
+Für den Stichprobenzufallsvektor gilt damit
+\begin{equation}
+y := (y_1,\ldots,y_n) \sim \mathbb{P}_\theta.
+\end{equation}
+Eine Realisierung der Stichprobe bezeichnen wir mit
+$x := (x_1,\ldots,x_n) \in \mathcal{Y}$.
+
+Ziel der *Punktschätzung* ist es, auf Grundlage einer Datenrealisierung einen
+möglichst guten Tipp für eine interessierende Kenngröße $\tau(\theta)$
+anzugeben. Dabei ist $\theta$ der wahre, aber unbekannte Parameterwert und
+$\tau : \Theta \to \Sigma$ eine Abbildung. Der Tipp ist ein einzelner Wert in
+$\Sigma$, also zum Beispiel eine reelle Zahl für eine reellwertige Kenngröße. In
+@sec-konfidenzintervalle werden wir kennenlernen, wie man für eine reellwertige
+Kenngröße ein Intervall angibt.
+
+Oft interessiert uns der wahre, aber unbekannte Parameterwert selbst. In diesem
+Fall gilt $\tau(\theta) := \theta$. Weitere Beispiele für zu schätzende
+Kenngrößen sind der Erwartungswert $\mathbb{E}_\theta(y_1)$, die Varianz
+$\mathbb{V}_\theta(y_1)$ und die Standardabweichung $\mathbb{S}_\theta(y_1)$
+einer einzelnen Stichprobenvariablen mit Verteilung $\mathbb{P}_\theta^0$.
+Wir beginnen mit der *Parameterschätzung*.
 
 :::{#def-parameterpunktschätzer}
-$\mathcal{M} := (\mathcal{Y}, \mathcal{A}, \{\mathbb{P}_\theta|\theta \in \Theta\})$
-sei ein Frequentistisches Inferenzmodell, $(\Theta,\mathcal{S})$ sei ein Messraum und
-$\hat{\theta} : \mathcal{Y} \to \Theta$ sei eine Abbildung. Dann nennt man
-$\hat{\theta}$ einen *Parameterpunktschätzer* für $\theta$.
+$\mathcal{M}$ sei ein frequentistisches Inferenzmodell mit Datenraum
+$\mathcal{Y}$, zugehöriger $\sigma$-Algebra $\mathcal{A}$ und Parameterraum
+$\Theta$. Weiterhin sei $(\Theta,\mathcal{S})$ ein Messraum. Dann heißt eine
+messbare Abbildung
+\begin{equation}
+\hat{\theta} : \mathcal{Y} \to \Theta
+\end{equation}
+ein *Parameterpunktschätzer* für $\theta$.
 :::
 
-Parameterpunktschätzer werden meist auch einfach als *Parameterschätzer* bezeichnet.
-Im Sinne von @def-schätzer sind Parameterpunktschätzer Schätzer mit $\tau := \mbox{id}_\Theta$.
-Parameterpunktschätzer sind also Funktionen von Daten und nehmen Zahlwerte
-im Parameterraum an. Als Funktionen von Zufallsvariablen sind Parameterschätzer
-natürlich auch Zufallsvariablen. Oft wird dabei notationell nicht zwischen $\hat{\theta}$
-als Zufallsvariable und $\hat{\theta}(y)$ als Wert dieser Zufallsvariable unterschieden.
+Parameterpunktschätzer werden meist auch einfach als *Parameterschätzer*
+bezeichnet. Im Sinne von @def-schätzer ist ein Parameterpunktschätzer ein
+Schätzer für die Identität $\tau := \operatorname{id}_\Theta$. Wie bei
+Statistiken im Allgemeinen bezeichnet man sowohl die Abbildung $\hat{\theta}$
+als auch die Zufallsvariable $\hat{\theta}(y)$ als *Schätzer*. Für eine
+Datenrealisierung $x$ ist $\hat{\theta}(x)$ die zugehörige Realisierung von
+$\hat{\theta}(y)$ und heißt *Schätzwert*.
 
-@def-parameterpunktschätzer macht offenbar keine Angabe darüber, wie ein
-Parameterpunktschätzer zu konstruieren ist oder inwieweit er dann ein sinnvoller
-Schätzer sein mag. Im Folgenden werden wir mit der *Maximum-Likelihood-Schätzung*
-zunächst ein allgemeines Prinzip diskutieren, das es erlaubt, für ein gegebenes
-Frequentistisches Inferenzmodell Parameterschätzer zu bestimmen, die, wie wir an späterer
-Stelle sehen werden, garantiert bestimmte wünschenswerte Eigenschaften haben
-(@sec-eigenschaften-von-maximum-likelihood-schaetzern). Dabei beziehen sich diese
-Eigenschaften allgemein auf sein qualitatives Verteilungsverhalten bei
-festem Stichprobenumfang bzw. im Grenzübergang zu einem unendlich großen Stichprobenumfang.
-Wir führen diese Eigenschaften in @sec-schaetzereigenschaften-bei-endlichen-stichproben
-und @sec-asymptotische-schaetzereigenschaften ein.
+@def-parameterpunktschätzer lässt offen, wie man einen Parameterpunktschätzer
+konstruiert und wie man seine Güte beurteilt. In
+@sec-maximum-likelihood-schaetzung lernen wir mit der
+*Maximum-Likelihood-Schätzung* ein allgemeines Prinzip zur Konstruktion von
+Parameterschätzern kennen. Zur Beurteilung ihrer Güte betrachten wir in
+@sec-schaetzereigenschaften-bei-endlichen-stichproben ihr Verteilungsverhalten
+bei festem Stichprobenumfang und in @sec-asymptotische-schaetzereigenschaften
+ihr Verteilungsverhalten bei gegen unendlich strebenden Stichprobenumfängen.
+Unter geeigneten Voraussetzungen haben Maximum-Likelihood-Schätzer
+wünschenswerte asymptotische Eigenschaften (vgl.
+@sec-eigenschaften-von-maximum-likelihood-schaetzern).
 
 ## Maximum-Likelihood-Schätzung {#sec-maximum-likelihood-schaetzung}
 
-Die Grundidee der Maximum-Likelihood-Schätzung ist es, als Tipp
-für einen wahren, aber unbekannten, Parameterwert denjenigen Parameterwert zu wählen,
-für den die Wahrscheinlichkeit der beobachteten Daten maximal ist. Dafür ist es
-zunächst nötig, die Wahrscheinlichkeit beobachteter Daten eines Frequentistischen
-Inferenzmodells als Funktion des betreffenden Parameters zu betrachten. Dies
-ermöglichen und formalisieren die *Likelihood-Funktion* und ihr Logarithmus,
-die *Log-Likelihood-Funktion*. Wir definieren diese Begriffe hier für
-parametrische Produktmodelle.
+Die Grundidee der Maximum-Likelihood-Schätzung ist es, als Tipp für den wahren,
+aber unbekannten Parameterwert einen Parameterwert zu wählen, für den die
+gemeinsame WMF bzw. WDF an der Stelle der beobachteten Daten maximal ist. Im
+diskreten Modell maximieren wir also die Wahrscheinlichkeit der beobachteten
+Datenrealisierung. Im stetigen Modell hat jede einzelne Datenrealisierung die
+Wahrscheinlichkeit null. Hier maximieren wir die Wahrscheinlichkeitsdichte an
+der Stelle der beobachteten Daten. In beiden Fällen halten wir die
+Datenrealisierung $x$ fest und variieren den Parameterwert $\theta$.
 
 :::{#def-likelihood-funktion-und-log-likelihood-funktion}
 ## Likelihood-Funktion und Log-Likelihood-Funktion
-$\mathcal{M}$ sei ein parametrisches  Produktmodell mit WMF oder WDF $p_\theta$.
-Dann ist die *Likelihood-Funktion* definiert als
+$\mathcal{M}$ sei ein parametrisches Produktmodell und
+$x := (x_1,\ldots,x_n) \in \mathcal{Y}$ sei eine Datenrealisierung. Dann ist die
+*Likelihood-Funktion* definiert als
 \begin{equation}
-L : \Theta \to [0,\infty[, \theta \mapsto L(\theta) := \prod_{i=1}^n p_\theta(y_i)
+L : \Theta \to [0,\infty[, \quad
+\theta \mapsto L(\theta) := p_\theta(x) = \prod_{i=1}^n p_\theta(x_i).
 \end{equation}
-und die *Log-Likelihood-Funktion* ist definiert als
+Mit der Konvention $\ln(0) := -\infty$ ist die *Log-Likelihood-Funktion*
+definiert als
 \begin{equation}
-\ell_n : \Theta \to \mathbb{R}, \theta \mapsto \ell(\theta) := \ln L(\theta).
+\ell : \Theta \to \mathbb{R} \cup \{-\infty\}, \quad
+\theta \mapsto \ell(\theta) := \ln L(\theta)
+= \sum_{i=1}^n \ln p_\theta(x_i).
 \end{equation}
 :::
 
-Die Likelihood-Funktion ist also eine Funktion des Parameters und ihre Funktionswerte
-sind die Werte der gemeinsamen WMF bzw. WDF beobachteter Datenwerte $y_1,...,y_n$.
-Generell gibt es keinen Grund anzunehmen, dass eine Likelihood-Funktion über dem
-Parameterraum zu 1 integriert, die Likelihood-Funktion ist also im Allgemeinen
-keine WMF oder WDF. Die Log-Likelihood-Funktion ist schlicht die logarithmierte
-Likelihood-Funktion. Ein nach dem Prinzip der Maximum-Likelihood-Schätzung
-gewonnener Parameterschätzer soll nun die Likelihood-Funktion bzw. die Log-Likelihood-Funktion
-maximieren. Dies führt auf folgende Definition des Begriffs des *Maximum-Likelihood
-Schätzers*.
+Für festes $\theta$ ist $p_\theta$ eine WMF bzw. WDF auf dem Datenraum. Für
+festes $x$ ist $L$ eine Funktion auf dem Parameterraum. Im Allgemeinen gibt es
+keinen Grund dafür, dass die Summe bzw. das Integral der Likelihood-Funktion
+über den Parameterraum gleich eins ist.
 
 :::{#def-maximum-likelihood-schaetzer}
 ## Maximum-Likelihood-Schätzer
-$\mathcal{M}$ sei ein parametrisches  Produktmodell mit Parameter $\theta \in \Theta$.
-Ein *Maximum-Likelihood-Schätzer* von $\theta$
-ist definiert als
+$\mathcal{M}$ sei ein parametrisches Produktmodell mit Parameterraum $\Theta$.
+Ein Parameterschätzer $\hat{\theta}_{\mbox{\tiny ML}} : \mathcal{Y} \to \Theta$
+heißt *Maximum-Likelihood-Schätzer* für $\theta$, wenn für die
+Datenrealisierungen $x$ gilt, dass
 \begin{equation}
-\hat{\theta}^{\mbox{\tiny ML}} : \mathcal{Y} \to \Theta,
-y \mapsto \hat{\theta}^{\mbox{\tiny ML}}(y)
-:= \mbox{argmax}_{\theta \in \Theta} L(\theta)
- = \mbox{argmax}_{\theta \in \Theta} \ell(\theta)
+\hat{\theta}_{\mbox{\tiny ML}}(x)
+\in \operatorname*{argmax}_{\theta \in \Theta} L(\theta)
+= \operatorname*{argmax}_{\theta \in \Theta} \ell(\theta).
 \end{equation}
+Dabei darf die Menge der Ausnahmen unter jedem $\mathbb{P}_\theta$ nur die
+Wahrscheinlichkeit null haben.
 :::
 
-Man beachte bei @def-maximum-likelihood-schaetzer, dass eine Maximumstelle der
-Log-Likelihood-Funktion der Maximumstelle der Likelihood-Funktion entspricht,
-weil die Logarithmusfunktion eine monoton steigende Funktion ist. Das Arbeiten
-mit der Log-Likelihood-Funktion ist allerdings oft einfacher als das direkte Arbeiten
-mit der Likelihood-Funktion, zum Beispiel, wenn in der WMF oder WDF des Modells
-Exponentialfunktionen auftauchen. Weiterhin beachte man bei @def-maximum-likelihood-schaetzer,
-dass @def-likelihood-funktion-und-log-likelihood-funktion impliziert, dass
+In @def-maximum-likelihood-schaetzer bezeichnet $\operatorname{argmax}$ die
+Menge aller Maximumstellen. Gibt es mehrere Maximumstellen, so ordnet der
+Schätzer einer Datenrealisierung jeweils eine davon zu. Dabei muss die Zuordnung
+messbar sein. Es kann auch vorkommen, dass die Likelihood-Funktion ihr Supremum
+im Parameterraum nicht annimmt. Für eine solche Datenrealisierung existiert kein
+Maximum-Likelihood-Schätzwert.
+
+Da der Logarithmus streng monoton steigt, haben die Likelihood-Funktion und die
+Log-Likelihood-Funktion dieselben Maximumstellen. Das Arbeiten mit der
+Log-Likelihood-Funktion ist oft einfacher, weil der Logarithmus das Produkt in
+@def-likelihood-funktion-und-log-likelihood-funktion in eine Summe überführt.
+Bei einem Produktmodell suchen wir also für die beobachteten Daten
+$x_1,\ldots,x_n$ einen Wert
 \begin{equation}
-\hat{\theta}^{\mbox{\tiny ML}}(y)
-= \mbox{argmax}_{\theta \in \Theta} \prod_{i=1}^n p_\theta(y_i)
-= \mbox{argmax}_{\theta \in \Theta} \sum_{i=1}^n \ln p_\theta(y_i)
+\hat{\theta}_{\mbox{\tiny ML}}(x)
+\in \operatorname*{argmax}_{\theta \in \Theta} \prod_{i=1}^n p_\theta(x_i)
+= \operatorname*{argmax}_{\theta \in \Theta} \sum_{i=1}^n \ln p_\theta(x_i).
 \end{equation}
-was die Abhängigkeit eines Maximum-Likelihood-Schätzers von den Daten verdeutlicht.
 
-Mit @def-maximum-likelihood-schaetzer handelt es sich bei der Maximum-Likelihood
-Schätzung also um das Problem, Extremalstellen einer Funktion zu bestimmen.
-Für diese Extremalstellen stellt die Differenzialrechnung bekanntlich notwendige
-und hinreichende Bedingungen bereit (vgl. @sec-analytische-optimierung). In ihrer
-Anwendung auf die Gewinnung von Maximum-Likelihood-Schätzern begnügt man
-sich zumeist aufgrund der funktionellen Form der betrachteten Funktionen
-mit dem Erfülltsein der notwendigen Bedingung. Je nach Beschaffenheit der Log-Likelihood
-Funktion bieten sich dann Methoden der analytischen oder der numerischen Optimierung an.
-In den folgenden klassischen Beispielen nutzen wir einen analytischen Ansatz. Wir
-gehen dabei in folgenden Schritten vor:
+Zur Bestimmung der Maximumstellen bieten sich Verfahren der analytischen oder
+der numerischen Optimierung an (vgl. @sec-analytische-optimierung). An einer
+Maximumstelle im Inneren des Parameterraums müssen alle ersten partiellen
+Ableitungen der Log-Likelihood-Funktion verschwinden, sofern diese dort
+existieren. Diese notwendige Bedingung allein sichert noch kein Maximum. In den
+folgenden Beispielen gehen wir in vier Schritten vor.
 
-(1) Formulierung der Log-Likelihood-Funktion.
-(2) Bestimmung der ersten Ableitung der Log-Likelihood-Funktion und Nullsetzen.
-(3) Auflösen nach potenziellen Maximumstellen.
+(1) Wir formulieren die Likelihood-Funktion und die Log-Likelihood-Funktion.
+(2) Wir bestimmen die ersten Ableitungen der Log-Likelihood-Funktion im Inneren
+    des Parameterraums und setzen sie gleich null.
+(3) Wir lösen die resultierenden Gleichungen nach potenziellen Maximumstellen
+    auf.
+(4) Wir prüfen, ob und wo die Likelihood-Funktion ihr globales Maximum annimmt.
+    Dabei berücksichtigen wir auch mögliche Maximumstellen am Rand des
+    Parameterraums.
 
-In @thm-maximum-likelihood-schaetzer-des-bernoullimodells zeigen wir, dass der
-Maximum-Likelihood-Schätzer für den Parameter des Bernoullimodells aus
-@exm-bernoullimodell durch das entsprechende Stichprobenmittel gegeben ist und in
-@thm-maximum-likelihood-schaetzer-des-normalverteilungsmodells zeigen wir, dass die
-Maximum-Likelihood-Schätzer für den Erwartungswert- und Varianzparameter des
-Normalverteilungsmodells aus @exm-normalverteilungsmodell durch das Stichprobenmittel
-und eine modifizierte Stichprobenvarianz, respektive, gegeben sind.
+In @thm-maximum-likelihood-schaetzer-des-bernoullimodells zeigen wir, dass das
+Stichprobenmittel ein Maximum-Likelihood-Schätzer für den Parameter des
+Bernoullimodells aus @exm-bernoullimodell ist. In
+@thm-maximum-likelihood-schaetzer-des-normalverteilungsmodells zeigen wir für
+das Normalverteilungsmodell aus @exm-normalverteilungsmodell, dass das
+Stichprobenmittel ein Maximum-Likelihood-Schätzer für den
+Erwartungswertparameter und eine modifizierte Stichprobenvarianz ein
+Maximum-Likelihood-Schätzer für den Varianzparameter ist.
 
 ### Beispiele {-}
 
 :::{#thm-maximum-likelihood-schaetzer-des-bernoullimodells}
 ## Maximum-Likelihood-Schätzer des Bernoullimodells
-$\mathcal{M}$ sei das Bernoullimodell, es gelte also $y_1,...,y_n \sim \mbox{Bern}(\mu)$.
-Dann ist
+$\mathcal{M}$ sei das Bernoullimodell. Es gelte also
+$y_1,\ldots,y_n \sim \operatorname{Bern}(\mu)$ mit $\mu \in [0,1]$. Dann ist
 \begin{equation}
-\hat{\mu}^{\mbox{\tiny ML}} : \{0,1\}^n \to [0,1],
-y \mapsto \hat{\mu}^{\mbox{\tiny ML}}(y):= \frac{1}{n}\sum_{i=1}^n y_i
+\hat{\mu}_{\mbox{\tiny ML}} : \{0,1\}^n \to [0,1], \quad
+x \mapsto \hat{\mu}_{\mbox{\tiny ML}}(x) := \frac{1}{n}\sum_{i=1}^n x_i
 \end{equation}
-ein Maximum-Likelihood-Schätzer von $\mu$
+ein Maximum-Likelihood-Schätzer von $\mu$.
 :::
 
 :::{.proof}
-Wir formulieren zunächst die Log-Likelihood-Funktion. Für die Likelihood-Funktion gilt
+Es sei $x := (x_1,\ldots,x_n)$ eine Datenrealisierung. Dann ist
+$\sum_{i=1}^n x_i$ die Anzahl der beobachteten Einsen und
+$n-\sum_{i=1}^n x_i$ die Anzahl der beobachteten Nullen. Für jede Eins geht
+der Faktor $\mu$ und für jede Null der Faktor $1-\mu$ in die
+Likelihood-Funktion ein. Damit gilt für $\mu \in [0,1]$
 \begin{equation}
-L: ]0,1[ \to ]0,1[,
-\mu \mapsto L(\mu)
-:= \prod_{i=1}^n \mu^{y_i}(1 - \mu)^{1-y_i}
- = \mu^{\sum_{i=1}^n y_i}(1 - \mu)^{n - \sum_{i=1}^n y_i}.
+L(\mu) = \prod_{i=1}^n p_\mu(x_i)
+= \begin{cases}
+(1-\mu)^n & \text{für } \sum_{i=1}^n x_i=0,\\
+\mu^{\sum_{i=1}^n x_i}(1-\mu)^{n-\sum_{i=1}^n x_i}
+& \text{für } 0<\sum_{i=1}^n x_i<n,\\
+\mu^n & \text{für } \sum_{i=1}^n x_i=n.
+\end{cases}
 \end{equation}
-Logarithmieren ergibt
+
+Wir betrachten zunächst den Fall $0<\sum_{i=1}^n x_i<n$. Dann ist
+$L(0)=L(1)=0$ und $L(\mu)>0$ für $\mu \in ]0,1[$. Für eine
+Maximumstelle kommen also nur Werte im Inneren des Parameterraums infrage.
+Für diese Werte gilt
 \begin{equation}
-\ell: ]0,1[ \to \mathbb{R}, \mu \mapsto \ell(\mu)
-= \ln \mu \sum_{i=1}^n y_i + \ln (1- \mu) \left(n - \sum_{i=1}^n y_i \right).
+\ell(\mu) = \left(\sum_{i=1}^n x_i\right)\ln\mu
++ \left(n-\sum_{i=1}^n x_i\right)\ln(1-\mu).
 \end{equation}
-Wir werten dann die Ableitung der Log-Likelihood-Funktion aus. Es gilt
-\begin{align}
-\begin{split}
-\frac{d}{d\mu} \ell(\mu)
-& = \frac{d}{d\mu}\left(\ln \mu \sum_{i=1}^n y_i + \ln (1- \mu) \left(n - \sum_{i=1}^n y_i \right)\right)  \\
-& = \frac{d}{d\mu} \ln \mu \sum_{i=1}^n y_i  + \frac{d}{d\mu} \ln (1 - \mu) \left(n - \sum_{i=1}^n y_i \right)  \\
-& = \frac{1}{\mu}\sum_{i=1}^n y_i - \frac{1}{1-\mu} \left(n - \sum_{i=1}^n y_i \right).
-\end{split}
-\end{align}
-Nullsetzen ergibt dann folgende \textit{Maximum-Likelihood-Gleichung} als notwendige Bedingung für
-einen Maximum-Likelihood-Schätzer im Bernoullimodell:
+Die erste Ableitung der Log-Likelihood-Funktion ist
 \begin{equation}
-\frac{1}{\hat{\mu}^{\mbox{\tiny ML}}}\sum_{i=1}^n y_i - \frac{1}{1-\hat{\mu}^{\mbox{\tiny ML}}} \left(n - \sum_{i=1}^n y_i \right) = 0.
+\frac{d}{d\mu}\ell(\mu)
+= \frac{\sum_{i=1}^n x_i}{\mu}-\frac{n-\sum_{i=1}^n x_i}{1-\mu}.
 \end{equation}
-Auflösen der Maximum-Likelihood-Gleichung nach $\hat{\mu}^{\mbox{\tiny ML}}$ ergibt dann
-\begin{align}
-\begin{split}
-\frac{1}{\hat{\mu}^{\mbox{\tiny ML}}}\sum_{i=1}^n y_i - \frac{1}{1-\hat{\mu}^{\mbox{\tiny ML}}} \left(n - \sum_{i=1}^n y_i \right) & = 0 \\
-\Leftrightarrow
-\hat{\mu}^{\mbox{\tiny ML}}(1 - \hat{\mu}^{\mbox{\tiny ML}})\left(\frac{1}{\hat{\mu}^{\mbox{\tiny ML}}}\sum_{i=1}^n y_i - \frac{1}{1-\hat{\mu}^{\mbox{\tiny ML}}} \left(n - \sum_{i=1}^n y_i \right) \right) & = 0 \\
-\Leftrightarrow
-\sum_{i=1}^n y_i - \hat{\mu}^{\mbox{\tiny ML}} \sum_{i=1}^n y_i - n \hat{\mu}^{\mbox{\tiny ML}}  + \hat{\mu}^{\mbox{\tiny ML}}\sum_{i=1}^n y_i & = 0 \\
-\Leftrightarrow
-n \hat{\mu}^{\mbox{\tiny ML}}  & = \sum_{i=1}^n y_i \\
-\Leftrightarrow
-\hat{\mu}^{\mbox{\tiny ML}}  & = \frac{1}{n} \sum_{i=1}^n y_i. \\
-\end{split}
-\end{align}
-$\hat{\mu}^{\mbox{\tiny ML}} = \frac{1}{n}\sum_{i=1}^n y_i$ ist also ein Kandidat
-für einen Maximum-Likelihood-Schätzer von $\mu$. Dies könnte durch Betrachten
-der zweiten Ableitung von $\ell$ verifiziert werden, worauf wir hier aber verzichten wollen.
+Nullsetzen und Auflösen der *Maximum-Likelihood-Gleichung* nach $\mu$ ergibt
+\begin{equation}
+\begin{aligned}
+&\frac{\sum_{i=1}^n x_i}{\mu}-\frac{n-\sum_{i=1}^n x_i}{1-\mu}=0\\
+\Leftrightarrow\quad &(1-\mu)\sum_{i=1}^n x_i
+-\mu\left(n-\sum_{i=1}^n x_i\right)=0\\
+\Leftrightarrow\quad &\sum_{i=1}^n x_i-n\mu=0\\
+\Leftrightarrow\quad &\mu=\frac{1}{n}\sum_{i=1}^n x_i.
+\end{aligned}
+\end{equation}
+Für $\mu\in ]0,1[$ können wir die erste Ableitung auch schreiben als
+\begin{equation}
+\frac{d}{d\mu}\ell(\mu)
+= \frac{\sum_{i=1}^n x_i-n\mu}{\mu(1-\mu)}.
+\end{equation}
+Da der Nenner positiv ist, wechselt die Ableitung bei
+$\mu=\frac{1}{n}\sum_{i=1}^n x_i$ von positiven zu negativen Werten.
+Damit ist dies die eindeutige Maximumstelle der Likelihood-Funktion auf $[0,1]$.
+
+Haben wir ausschließlich Nullen beobachtet, so ist $\sum_{i=1}^n x_i=0$.
+In diesem Fall fällt $L(\mu)=(1-\mu)^n$ auf $[0,1]$ streng monoton und
+nimmt ihr Maximum bei $\mu=0$ an. Haben wir ausschließlich Einsen beobachtet,
+so ist $\sum_{i=1}^n x_i=n$. Dann steigt $L(\mu)=\mu^n$ auf $[0,1]$
+streng monoton und nimmt ihr Maximum bei $\mu=1$ an. In allen drei Fällen
+ergibt sich also das Stichprobenmittel als Maximum-Likelihood-Schätzer für
+$\mu$.
 :::
 
 :::{#thm-maximum-likelihood-schaetzer-des-normalverteilungsmodells}
 ## Maximum-Likelihood-Schätzer des Normalverteilungsmodells
-$\mathcal{M}$ sei das Normalverteilungsmodell, es gelte also
-$y_1,...,y_n \sim N\left(\mu,\sigma^2\right)$. Dann sind
+$\mathcal{M}$ sei das Normalverteilungsmodell mit Stichprobenumfang $n \ge 2$.
+Es gelte also $y_1,\ldots,y_n \sim N(\mu,\sigma^2)$ mit
+$(\mu,\sigma^2) \in \mathbb{R} \times \mathbb{R}_{>0}$. Für jede
+Datenrealisierung $x$ mit mindestens zwei verschiedenen Werten sind
 \begin{equation}
-\hat{\mu}^{\mbox{\tiny ML}} :
-\mathbb{R}^n \to \mathbb{R}, y \mapsto \hat{\mu}^{\mbox{\tiny ML}}(y)
-:= \frac{1}{n}\sum_{i=1}^n y_i
+\hat{\mu}_{\mbox{\tiny ML}}(x) := \bar{x} := \frac{1}{n}\sum_{i=1}^n x_i
 \end{equation}
 und
 \begin{equation}
-\hat{\sigma}^{2^{\mbox{\tiny ML}}} :
-\mathbb{R}^n \to \mathbb{R}_{\ge 0},
-y \mapsto \hat{\sigma}^{2^{\mbox{\tiny ML}}}(y)
-:= \frac{1}{n}\sum_{i=1}^n \left(y_i - \hat{\mu}^{\mbox{\tiny ML}}\right)^2.
+\hat{\sigma}_{\mbox{\tiny ML}}^2(x)
+:= \frac{1}{n}\sum_{i=1}^n \left(x_i - \bar{x}\right)^2
 \end{equation}
-Maximum-Likelihood-Schätzer für $\mu$ und $\sigma^2$, respektive.
+die eindeutigen Maximum-Likelihood-Schätzwerte für $\mu$ und $\sigma^2$. Die
+entsprechenden Maximum-Likelihood-Schätzer sind somit fast sicher durch das
+Stichprobenmittel und die modifizierte Stichprobenvarianz gegeben.
 :::
 
 :::{.proof}
-Wir formulieren zunächst die Log-Likelihood-Funktion. Für die Likelihood-Funktion
-ergibt sich
-\begin{align}
-\begin{split}
-L: \mathbb{R} \times \mathbb{R}_{>0} \to \mathbb{R}_{>0},
-(\mu,\sigma^2) \mapsto L(\mu,\sigma^2)
-:= & \prod_{i=1}^n \frac{1}{\sqrt{2\pi \sigma^2}}\exp\left(-\frac{1}{2\sigma^2}(y_i-\mu)^2\right) \\
- = & \left(2 \pi \sigma^2\right)^{-\frac{n}{2}}\exp\left(-\frac{1}{2\sigma^2}\sum_{i=1}^n(y_i-\mu)^2\right). \\
-\end{split}
-\end{align}
-Logarithmieren ergibt dann
+Für eine Datenrealisierung $x := (x_1,\ldots,x_n)$ ergibt sich die
+Likelihood-Funktion als
 \begin{equation}
-\ell: \mathbb{R} \times \mathbb{R}_{>0} \to \mathbb{R},
-(\mu,\sigma^2) \mapsto \mathcal{\ell}_n(\mu,\sigma^2)
-= -\frac{n}{2} \ln 2\pi - \frac{n}{2} \ln \sigma^2-\frac{1}{2\sigma^2}\sum_{i=1}^n(y_i-\mu)^2.
+\begin{aligned}
+L(\mu,\sigma^2)
+&= \prod_{i=1}^n \frac{1}{\sqrt{2\pi\sigma^2}}
+   \exp\left(-\frac{(x_i-\mu)^2}{2\sigma^2}\right)\\
+&= (2\pi\sigma^2)^{-\frac{n}{2}}
+   \exp\left(-\frac{1}{2\sigma^2}\sum_{i=1}^n(x_i-\mu)^2\right).
+\end{aligned}
 \end{equation}
-Die Auswertung der partiellen Ableitungen der Log-Likelihood-Funktion ergeben dann
+Logarithmieren ergibt die Log-Likelihood-Funktion
 \begin{equation}
-\frac{\partial}{\partial{\mu}} \ell(\mu,\sigma^2)
- = - \frac{\partial}{\partial{\mu}} \frac{1}{2\sigma^2}\sum_{i=1}^n(y_i-\mu)^2
- = - \frac{1}{2\sigma^2}\sum_{i=1}^n \frac{\partial}{\partial{\mu}} (y_i-\mu)^2
- = \frac{1}{\sigma^2}\sum_{i=1}^n (y_i-\mu)
+\ell(\mu,\sigma^2)
+= -\frac{n}{2}\ln(2\pi)-\frac{n}{2}\ln\sigma^2
+  -\frac{1}{2\sigma^2}\sum_{i=1}^n(x_i-\mu)^2.
+\end{equation}
+Für die partiellen Ableitungen der Log-Likelihood-Funktion gilt
+\begin{equation}
+\frac{\partial}{\partial\mu}\ell(\mu,\sigma^2)
+= -\frac{1}{2\sigma^2}\sum_{i=1}^n\frac{\partial}{\partial\mu}(x_i-\mu)^2
+= \frac{1}{\sigma^2}\sum_{i=1}^n(x_i-\mu)
 \end{equation}
 und
-\begin{align}
-\begin{split}
-\frac{\partial}{\partial\sigma^2} \ell(\mu,\sigma^2)
-= - \frac{n}{2} \frac{\partial}{\partial\sigma^2} \ln \sigma^2  - \frac{\partial}{\partial\sigma^2} \frac{1}{2\sigma^2}\sum_{i=1}^n(y_i-\mu)^2
-= - \frac{n}{2 \sigma^2} + \frac{1}{2\sigma^4}\sum_{i=1}^n(y_i-\mu)^2.
-\end{split}
-\end{align}
-Das System der Maximum-Likelihood-Gleichungen als Ausdruck der notwendigen Bedingungen
-für Extremstellen der Log-Likelihood-Funktion hat in diesem Fall also die Form
 \begin{equation}
-\sum_{i=1}^n (y_i-\hat{\mu}^{\mbox{\tiny ML}}) = 0
-\mbox{ und }
-- \frac{n}{2 \hat{\sigma}^{2^{\mbox{\tiny ML}}}} + \frac{1}{2\hat{\sigma}^{4^{\mbox{\tiny ML}}}}\sum_{i=1}^n(y_i-\mu)^2  = 0.
+\frac{\partial}{\partial\sigma^2}\ell(\mu,\sigma^2)
+= -\frac{n}{2\sigma^2}+\frac{1}{2\sigma^4}\sum_{i=1}^n(x_i-\mu)^2.
 \end{equation}
-Lösen des Systems der Maximum-Likelihood-Gleichungen ergibt dann zunächst
+Wir setzen die partiellen Ableitungen gleich null. Zur Vereinfachung der
+Notation schreiben wir für die gesuchten Schätzwerte
+$\hat{\mu}_{\mbox{\tiny ML}}$ und $\hat{\sigma}_{\mbox{\tiny ML}}^2$. Da
+$\sigma^2>0$ ist, erhalten wir die beiden Maximum-Likelihood-Gleichungen
 \begin{equation}
-\sum_{i=1}^n (y_i-\hat{\mu}^{\mbox{\tiny ML}})  = 0
-\Leftrightarrow \sum_{i=1}^n y_i  = n\hat{\mu}^{\mbox{\tiny ML}}
-\Leftrightarrow \hat{\mu}^{\mbox{\tiny ML}} = \frac{1}{n}\sum_{i=1}^n y_i.
+\sum_{i=1}^n(x_i-\hat{\mu}_{\mbox{\tiny ML}})=0
+\quad\text{und}\quad
+-\frac{n}{2\hat{\sigma}_{\mbox{\tiny ML}}^2}
++\frac{1}{2\left(\hat{\sigma}_{\mbox{\tiny ML}}^2\right)^2}
+\sum_{i=1}^n(x_i-\hat{\mu}_{\mbox{\tiny ML}})^2=0.
 \end{equation}
-Damit ist
+Aus der ersten Gleichung folgt
 \begin{equation}
-\hat{\mu}^{\mbox{\tiny ML}} = \frac{1}{n}\sum_{i=1}^n y_i
-\end{equation}
-ein potenzieller Maximum-Likelihood-Schätzer von $\mu$. Einsetzen dieses Schätzers
-in die zweite Maximum-Likelihood-Gleichung ergibt dann
-\begin{align}
-\begin{split}
-- \frac{n}{2 \hat{\sigma}^{2^{\mbox{\tiny ML}}}} + \frac{1}{2\hat{\sigma}^{4^{\mbox{\tiny ML}}}}\sum_{i=1}^n(y_i-\hat{\mu}^{\mbox{\tiny ML}})^2 & = 0 \\
+\sum_{i=1}^n x_i = n\hat{\mu}_{\mbox{\tiny ML}}
 \Leftrightarrow
-- n\hat{\sigma}^{2^{\mbox{\tiny ML}}} + \sum_{i=1}^n(y_i-\hat{\mu}^{\mbox{\tiny ML}})^2 & = 0 \\
-\Leftrightarrow
-\hat{\sigma}^{2^{\mbox{\tiny ML}}} & = \frac{1}{n} \sum_{i=1}^n(y_i-\hat{\mu}^{\mbox{\tiny ML}})^2.
-\end{split}
-\end{align}
-Also ist
-\begin{equation}
-\hat{\sigma}^{2^{\mbox{\tiny ML}}} = \frac{1}{n}\sum_{i=1}^n\left(y_i-\hat{\mu}^{\mbox{\tiny ML}}\right)^2
+\hat{\mu}_{\mbox{\tiny ML}}=\frac{1}{n}\sum_{i=1}^n x_i=\bar{x}.
 \end{equation}
-ein potenzieller Maximum-Likelihood-Schätzer von $\sigma^2$. Beide potenziellen
-Maximum-Likelihood-Schätzer können durch Betrachten der zweiten Ableitung von $\ell$
-verifiziert werden, worauf wir hier verzichten wollen.
+Einsetzen von $\bar{x}$ in die zweite Gleichung und Multiplikation mit
+$2(\hat{\sigma}_{\mbox{\tiny ML}}^2)^2$ ergibt
+\begin{equation}
+-n\hat{\sigma}_{\mbox{\tiny ML}}^2+\sum_{i=1}^n(x_i-\bar{x})^2=0
+\Leftrightarrow
+\hat{\sigma}_{\mbox{\tiny ML}}^2=\frac{1}{n}\sum_{i=1}^n(x_i-\bar{x})^2.
+\end{equation}
+
+Wir prüfen nun, ob die Log-Likelihood-Funktion an dieser Stelle ihr globales
+Maximum annimmt. Für jedes feste $\sigma^2>0$ gilt
+\begin{equation}
+\ell(\mu,\sigma^2)
+= \ell(\bar{x},\sigma^2)-\frac{n}{2\sigma^2}(\mu-\bar{x})^2,
+\end{equation}
+denn beim Ausmultiplizieren von $(x_i-\mu)^2=((x_i-\bar{x})+(\bar{x}-\mu))^2$
+verschwindet der gemischte Term nach der Summation wegen
+$\sum_{i=1}^n(x_i-\bar{x})=0$. Für jedes feste $\sigma^2>0$ ist also $\bar{x}$
+die eindeutige Maximumstelle bezüglich $\mu$.
+
+Für die Ableitung der verbleibenden Funktion von $\sigma^2$ gilt
+\begin{equation}
+\frac{d}{d\sigma^2}\ell(\bar{x},\sigma^2)
+= \frac{n}{2\sigma^4}
+\left(\frac{1}{n}\sum_{i=1}^n(x_i-\bar{x})^2-\sigma^2\right).
+\end{equation}
+Sind mindestens zwei Datenwerte verschieden, so ist
+$\hat{\sigma}_{\mbox{\tiny ML}}^2>0$. Die Ableitung ist für
+$0<\sigma^2<\hat{\sigma}_{\mbox{\tiny ML}}^2$ positiv und für
+$\sigma^2>\hat{\sigma}_{\mbox{\tiny ML}}^2$ negativ. Damit ist das gefundene
+Paar die eindeutige globale Maximumstelle der Log-Likelihood-Funktion und somit
+auch der Likelihood-Funktion.
+
+Sind alle Datenwerte gleich, so ist die Summe der quadrierten Abweichungen vom
+Stichprobenmittel null. Dann wächst $L(\bar{x},\sigma^2)$ für
+$\sigma^2\downarrow 0$ unbegrenzt. Da $\sigma^2=0$ nicht zum Parameterraum
+gehört, existiert in diesem Fall kein Maximum-Likelihood-Schätzwert. Für
+$n\geq 2$ hat dieses Ereignis bei unabhängig normalverteilten
+Stichprobenvariablen unter jedem zulässigen Parameterwert die Wahrscheinlichkeit
+null. Auf dieser Ausnahmemenge können wir den Schätzern einen festen Wert aus
+dem Parameterraum zuweisen.
 :::
 
-Man beachte bei @thm-maximum-likelihood-schaetzer-des-normalverteilungsmodells,
-dass $\hat{\mu}^{\mbox{\tiny ML}}$ mit dem Stichprobenmittel $\bar{y}$ identisch ist, aber
-$\hat{\sigma}^{2^{\mbox{\tiny ML}}}$ nicht mit der Stichprobenvarianz $S^2$ übereinstimmt.
-Im Gegensatz zur Stichprobenvarianz findet sich im Maximum-Likelihood-Schätzer
-von $\sigma^2$ der multiplikative Faktor $\frac{1}{n}$, nicht, wie in der Stichprobenvarianz,
-der multiplikative Faktor $\frac{1}{n-1}$. Wir werden auf diesen Unterschied im Kontext
-der Schätzereigenschaften zurückkommen.
+Nach @thm-maximum-likelihood-schaetzer-des-normalverteilungsmodells ist der
+Maximum-Likelihood-Schätzer für $\mu$ fast sicher das Stichprobenmittel
+$\bar{y}$. Zur Schätzung von $\sigma^2$ verwendet der ML-Schätzer den Faktor
+$1/n$, die in @exm-beispiele-für-statistiken eingeführte Stichprobenvarianz
+$s^2$ den Faktor $1/(n-1)$. Auf die Bedeutung dieses Unterschieds kommen wir bei
+der Betrachtung der Schätzereigenschaften zurück.
 
 :::{#exm-anwendungsbeispiel-parameterschaetzung}
 ## Anwendungsbeispiel
 
-Zum Abschluss dieses Abschnitts wollen wir @thm-maximum-likelihood-schaetzer-des-normalverteilungsmodells
-im Kontext des Anwendungsbeispiels aus @exm-anwendungsbeispiel betrachten.
-Wir hatten dort den beobachteten `dBDI` Werten das Normalverteilungsmodell
+In @exm-anwendungsbeispiel hatten wir den Prä-Post-Differenzen der BDI-II-Scores
+das Normalverteilungsmodell
 \begin{equation}
-y_1,...,y_n \sim N(\mu,\sigma^2)
+y_1,\ldots,y_n \sim N(\mu,\sigma^2)
 \end{equation}
-zugrundegelegt. Die Maximum-Likelihood-Schätzer für die Parameter dieses Modells
-lassen sich dann anhand von @thm-maximum-likelihood-schaetzer-des-normalverteilungsmodells
-mithilfe der **R** Stichprobenmittel- und Stichprobenvarianzfunktionen `mean()` und `var()`
-und unter Beachtung der Identität
+zugrunde gelegt. Nach
+@thm-maximum-likelihood-schaetzer-des-normalverteilungsmodells sind die
+Maximum-Likelihood-Schätzer für $\mu$ und $\sigma^2$ fast sicher gegeben durch
 \begin{equation}
-\frac{n-1}{n}s^2
-= \frac{n-1}{n}\cdot\frac{1}{n-1}\sum_{i=1}^n (y_i - \bar{y})^2
-= \frac{1}{n}\sum_{i=1}^n \left(y_i - \hat{\mu}^{\mbox{\tiny ML}}\right)^2
-= \hat{\sigma}^{2^{\mbox{\tiny ML}}}
+\hat{\mu}_{\mbox{\tiny ML}}(y)=\bar{y}
+\quad\text{und}\quad
+\hat{\sigma}_{\mbox{\tiny ML}}^2(y)
+=\frac{1}{n}\sum_{i=1}^n(y_i-\bar{y})^2
+=\frac{n-1}{n}s^2(y).
 \end{equation}
-wie in folgendem **R** Code auswerten.
+Für die zwölf beobachteten `dBDI`-Werte berechnen wir die zugehörigen
+*Schätzwerte* mit den **R**-Funktionen `mean()` und `var()`. Die Funktion
+`var()` verwendet den Faktor $1/(n-1)$. Wir multiplizieren ihren Rückgabewert
+deshalb mit $(n-1)/n$. Im folgenden **R**-Code enthält der Vektor `y` die
+Datenrealisierung $x$.
 
 \tiny
 ```{r, echo = TRUE}
-D           = read.csv("./_data/bdi-ii-datensatz.csv")      # Datensatzeinlesen
-y           = D$dBDI                                        # Datenauswahl
-mu_hat      = mean(y)                                       # Maximum-Likelihood-Schätzung des Erwartungswertparameters
-n           = length(y)                                     # Anzahl der Datenpunkte
-sigsqr_hat  = ((n-1)/n)*var(y)                              # Maximum-Likelihood-Schätzung des Varianzparameters
-cat("mu_hat     :", mu_hat,"\nsigsqr_hat :", sigsqr_hat)    # Ausgabe
+# Einlesen und Auswahl der Daten
+D          = read.csv("./_data/bdi-ii-datensatz.csv")  # Datensatz
+y          = D$dBDI                                    # Prä-Post-Differenzen der BDI-II-Scores
+
+# Maximum-Likelihood-Schätzung
+mu_hat     = mean(y)                                   # Schätzwert für den Erwartungswertparameter
+n          = length(y)                                 # Stichprobenumfang
+sigsqr_hat = ((n - 1)/n)*var(y)                        # Schätzwert für den Varianzparameter
+
+# Ausgabe
+cat("mu_hat     :", mu_hat, "\nsigsqr_hat :", sigsqr_hat)
 ```
 
 \normalsize
-Basierend auf dem Prinzip der Maximum-Likelihood-Schätzung und den vorliegenden $n = 12$ Datenpunkten sind also
+Für die vorliegende Datenrealisierung $x$ mit $n=12$ erhalten wir somit die
+Maximum-Likelihood-Schätzwerte
 \begin{equation}
-\hat{\mu}^{\mbox{\tiny ML}} = 3.17
-\mbox{ und }
-\hat{\sigma}^{2^{\mbox{\tiny ML}}} = 12.6
+\hat{\mu}_{\mbox{\tiny ML}}(x)\approx 3.17
+\quad\text{und}\quad
+\hat{\sigma}_{\mbox{\tiny ML}}^2(x)\approx 12.64
 \end{equation}
-Tipps für die wahren, aber unbekannten, Parameter des Modells.
+für den wahren, aber unbekannten Erwartungswertparameter $\mu$ und den wahren,
+aber unbekannten Varianzparameter $\sigma^2$.
+:::
 
 ## Schätzereigenschaften bei endlichen Stichproben {#sec-schaetzereigenschaften-bei-endlichen-stichproben}
 
-Allgemein betreffen Frequentistische Schätzereigenschaften die Verteilung
-von Schätzern in Abhängigkeit der Verteilung der ihnen zugrundeliegenden Daten.
-Weil Daten in der Frequentistischen Inferenz zufällig sind, sind auch Schätzer zufällig.
-Speziell werden beobachtete Datenwerte als Realisierungen von Zufallsvariablen interpretiert.
-Schätzer als Funktionen von Zufallsvariablen sind damit auch Zufallsvariablen,
-auch wenn sie natürlich bei Vorliegen eines konkreten Datensatzes nur einen
-konkreten Wert annehmen. Wir unterscheiden zwischen *Schätzereigenschaften bei
-endlichen Stichproben* und *Asymptotischen Schätzereigenschaften*. Erstere sind Inhalt
-dieses Abschnittes und betreffen die Eigenschaften eines Schätzers für einen festen
-Stichprobenumfang $n$, letztere sind Inhalt von @sec-asymptotische-schaetzereigenschaften
-und betreffen die Eigenschaften eines Schätzers im Grenzfall $n \to \infty$ von großen
-Stichprobenumfängen.
+Wie gut ein Schätzer ist, beurteilen wir in der frequentistischen Inferenz
+anhand seiner Verteilung bei wiederholter Datenerhebung. Für den konkret
+vorliegenden Datensatz $x$ erhalten wir einen einzelnen Schätzwert
+$\hat{\tau}(x)$. Bei einer Wiederholung der Datenerhebung erhalten wir im
+Allgemeinen einen anderen Schätzwert. Die Verteilung der Zufallsvariablen
+$\hat{\tau}(y)$ beschreibt, welche Schätzwerte wir unter $\mathbb{P}_\theta$ mit
+welchen Wahrscheinlichkeiten erhalten.
 
-Es sei zunächst $(\Sigma,S)$ ein Messraum und  $\hat{\tau} : \mathcal{Y} \to \Sigma$ ein
-Schätzer von $\tau : \Theta \to \Sigma$  (vgl. @def-schätzer).  In der Folge
-betrachten wir neben Parameterschätzern der Form
+In diesem Abschnitt betrachten wir die *Schätzereigenschaften bei endlichen
+Stichproben*. Dazu halten wir den Stichprobenumfang $n$ fest. In
+@sec-asymptotische-schaetzereigenschaften untersuchen wir dann, wie sich die
+Verteilung des Schätzers bei wachsendem Stichprobenumfang verhält. Wir gehen
+dabei stillschweigend davon aus, dass die jeweils verwendeten Größen
+wohldefiniert sind.
+
+Für die folgenden Definitionen von Fehler, Varianz und mittlerem quadratischem
+Fehler betrachten wir reellwertige Kenngrößen und Schätzer
 \begin{equation}
-\tau: \Theta \to \Sigma, \tau(\theta) := \theta
+\tau : \Theta \to \mathbb{R}
+\quad\text{und}\quad
+\hat{\tau} : \mathcal{Y} \to \mathbb{R}.
 \end{equation}
-auch wiederholt solche Schätzer, die bei parametrischen Produktmodellen
-nur Funktionen der Parameter wie den Erwartungswert, die Varianz oder die Standardabweichung
-der Stichprobenvariablen schätzen. Da nach Annahme die Verteilungen der
-Stichprobenvariablen $y_1,...,y_n$ identisch sind, handelt es sich dabei
-um Schätzer der Form
-\begin{align}
-\begin{split}
-\tau: \Theta \to \Sigma,\,
-\theta \mapsto \tau(\theta)
-\mbox{ mit }
-\tau(\theta) := \mathbb{E}_\theta(y_1),
-\tau(\theta) := \mathbb{V}_\theta(y_1) \mbox{ und }
+Dabei gibt $\tau$ an, *was* wir schätzen, und $\hat{\tau}$ gibt an, *wie* wir
+diese Kenngröße anhand der Daten schätzen (vgl. @def-schätzer). Für einen
+reellwertigen Parameter ist beispielsweise $\tau(\theta) := \theta$. Weitere
+Beispiele für Kenngrößen sind bei reellwertigen Stichprobenvariablen
+\begin{equation}
+\tau(\theta) := \mathbb{E}_\theta(y_1), \qquad
+\tau(\theta) := \mathbb{V}_\theta(y_1) \quad\text{oder}\quad
 \tau(\theta) := \mathbb{S}_\theta(y_1).
-\end{split}
-\end{align}
+\end{equation}
+So schätzen wir etwa die Kenngröße $\tau(\theta) := \mathbb{E}_\theta(y_1)$
+mithilfe des Stichprobenmittels $\hat{\tau}(y) := \bar{y}$.
 
-Speziell wollen wir in diesem Abschnitt vier Aspekte von Schätzereigenschaften
-bei endlichen Stichproben beleuchten. In @sec-erwartungstreue beschäftigen wir
-uns zunächst mit der *Erwartungstreue* eines Schätzers. Dabei heißt ein Schätzer
-*erwartungstreu*, wenn sein Erwartungswert mit dem wahren, aber unbekannten, Wert
-$\tau(\theta)$ für alle $\theta \in \Theta$ identisch ist. In @sec-varianz-und-standardfehler
-führen wir mit den Begriffen der *Varianz* und des *Standardfehlers* eines Schätzers
-zwei Maße für die Frequentistische Variabilität von Schätzern ein. Mit dem *mittleren
-quadratischen Fehler* eines Schätzers $\hat{\tau}$ als Erwartungswert der quadrierten Abweichung von
-$\hat{\tau}(y)$ von $\tau(\theta)$ führen wir dann in @sec-mittlerer-quadratischer-fehler
-eine Schätzereigenschaft ein, die es erlaubt, die Genauigkeit und die Variabilität
-eines Schätzers im Sinne eines sogenannten *Bias-Variance-Tradeoffs* miteinander
-in Beziehung zu setzen. Die in @sec-cramer-rao-ungleichung diskutierte
-*Cramér-Rao-Ungleichung* schließlich gibt eine untere Schranke für die Varianz
-erwartungstreuer Schätzer an. Ein erwartungstreuer Schätzer mit Varianz gleich
-der in der Cramér-Rao-Ungleichung gegebenen unteren Schranke hat die kleinstmögliche
-Varianz aller erwartungstreuen Schätzer und ist in diesem Sinne ein optimaler Schätzer.
+In @sec-erwartungstreue fragen wir zunächst, ob der Erwartungswert des Schätzers
+mit dem wahren, aber unbekannten Wert $\tau(\theta)$ übereinstimmt. Die
+Differenz zwischen beiden Größen heißt *systematischer Fehler* oder *Bias*. Wie
+stark die Schätzwerte um den Erwartungswert des Schätzers streuen, beschreiben
+wir in @sec-varianz-und-standardfehler mithilfe der *Varianz* und des
+*Standardfehlers*. In @sec-mittlerer-quadratischer-fehler zeigen wir, dass sich
+der *mittlere quadratische Fehler* aus dem quadrierten systematischen Fehler und
+der Varianz des Schätzers zusammensetzt. Schließlich betrachten wir in
+@sec-cramer-rao-ungleichung mit der *Cramér-Rao-Ungleichung* eine untere
+Schranke für die Varianz erwartungstreuer Schätzer.
 
 ### Erwartungstreue {#sec-erwartungstreue}
 
-Der Begriff der Erwartungstreue eines Schätzers ergibt sich im Kontext des *Fehlers*
-und des *systematischen Fehlers* eines Schätzers wie folgt.
+Der Begriff der Erwartungstreue eines Schätzers ergibt sich aus der
+Unterscheidung zwischen seinem *Fehler* und seinem *systematischen Fehler*.
 
 :::{#def-fehler-systematischer-fehler-und-erwartungstreue}
-## Fehler, Systematischer Fehler und Erwartungstreue
-$y = (y_1,...,y_n)$ sei eine Stichprobe eines Frequentistischen Inferenzmodells und
-$\hat{\tau}$ sei ein Schätzer für $\tau$.
+## Fehler, systematischer Fehler und Erwartungstreue
+$y := (y_1,\ldots,y_n)$ sei eine Stichprobe festen Umfangs $n$ und $\hat{\tau}$
+sei ein Schätzer für $\tau$.
 
 * Der *Fehler* von $\hat{\tau}$ ist definiert als
 \begin{equation}
@@ -406,63 +463,68 @@ $\hat{\tau}$ sei ein Schätzer für $\tau$.
 \end{equation}
 * Der *systematische Fehler* (engl. *Bias*) von $\hat{\tau}$ ist definiert als
 \begin{equation}
-\mbox{B}(\hat{\tau} ) := \mathbb{E}_{\theta}(\hat{\tau} (y)) - \tau(\theta).
+\mathrm{B}_\theta(\hat{\tau})
+:= \mathbb{E}_\theta(\hat{\tau}(y)-\tau(\theta))
+= \mathbb{E}_\theta(\hat{\tau}(y))-\tau(\theta).
 \end{equation}
-* Der Schätzer $\hat{\tau}$ heißt *erwartungstreu* (engl. *unbiased*), wenn
+* Der Schätzer $\hat{\tau}$ heißt *erwartungstreu* (engl. *unbiased*), wenn für
+  alle $\theta \in \Theta$ gilt, dass
 \begin{equation}
-\mbox{B}(\hat{\tau} ) = 0\Leftrightarrow
-\mathbb{E}_{\theta}(\hat{\tau} (y)) = \tau(\theta) \mbox{ für alle } \theta \in \Theta \mbox{ und alle } n \in \mathbb{N}.
+\mathbb{E}_\theta(\hat{\tau}(y)) = \tau(\theta).
 \end{equation}
-Andernfalls heißt $\hat{\tau}$  *verzerrt (engl. biased)*.
+Andernfalls heißt $\hat{\tau}$ *verzerrt* (engl. *biased*).
 :::
 
-Man beachte, dass in @def-fehler-systematischer-fehler-und-erwartungstreue der
-Fehler eines Schätzers von der spezifischen Realisation der Stichprobe $y$
-abhängt. Der systematische Fehler dagegen ist der erwartete Fehler über
-Stichprobenrealisationen und damit von einer spezifischen Realisation unabhängig.
-Für den speziellen Fall eines Parameterpunktschätzers gilt nach
-@def-fehler-systematischer-fehler-und-erwartungstreue, dass er erwartungstreu ist,
-wenn gilt, dass
+Für eine konkrete Datenrealisierung $x$ ergibt sich der Fehler
+$\hat{\tau}(x)-\tau(\theta)$. Der systematische Fehler ist der Erwartungswert
+des Fehlers bei wiederholter Datenerhebung unter $\mathbb{P}_\theta$. Ein
+Schätzer ist also genau dann erwartungstreu, wenn
+$\mathrm{B}_\theta(\hat{\tau})=0$ für alle $\theta \in \Theta$ gilt. Dabei
+betrachten wir jeweils einen festen Stichprobenumfang $n$, für den der Schätzer
+definiert ist. Für einen reellwertigen Parameterpunktschätzer $\hat{\theta}$
+lautet die Bedingung für Erwartungstreue
 \begin{equation}
-\mathbb{E}_{\theta}(\hat{\theta}) = \theta.
+\mathbb{E}_\theta(\hat{\theta}(y))=\theta
+\quad\text{für alle }\theta\in\Theta.
 \end{equation}
 
-Als erste Beispiele für erwartungstreue Schätzer betrachten wir in folgendem
-Theorem das Stichprobenmittel und die Stichprobenvarianz als Schätzer für den
-Erwartungswert und die Varianz einer Stichprobenvariable.
+Als erste Beispiele betrachten wir das Stichprobenmittel und die
+Stichprobenvarianz als Schätzer für den Erwartungswert und die Varianz einer
+Stichprobenvariable.
 
 :::{#thm-erwartungstreue-von-stichprobenmittel-und-stichprobenvarianz}
 ## Erwartungstreue von Stichprobenmittel und Stichprobenvarianz
-$y := (y_1,...,y_n)$ sei die Stichprobe eines parametrischen Produktmodells.
-Dann gelten
+$y := (y_1,\ldots,y_n)$ sei die Stichprobe eines parametrischen Produktmodells
+mit reellwertigen Stichprobenvariablen.
 
 (1) Das Stichprobenmittel
 \begin{equation}
 \bar{y} := \frac{1}{n}\sum_{i=1}^n y_i
 \end{equation}
-ist ein erwartungstreuer Schätzer des Erwartungswerts $\mathbb{E}_\theta(y_1)$.
-(2) Die Stichprobenvarianz
+ein erwartungstreuer Schätzer von $\mathbb{E}_\theta(y_1)$.
+(2) Für $n\geq 2$ ist die Stichprobenvarianz
 \begin{equation}
-S^2 := \frac{1}{n-1}\sum_{i=1}^n (y_i - \bar{y})^2
+s^2 := \frac{1}{n-1}\sum_{i=1}^n (y_i-\bar{y})^2
 \end{equation}
-ist ein erwartungstreuer Schätzer der Varianz $\mathbb{V}_\theta(y_1)$.
+ein erwartungstreuer Schätzer von $\mathbb{V}_\theta(y_1)$.
 :::
 
 :::{.proof}
 \noindent (1) Die Erwartungstreue des Stichprobenmittels ergibt sich mit
 @thm-erwartungswert-bei-linear-affiner-kombination-von-zufallsvariablen aus
-\begin{align}
+\begin{equation}
 \mathbb{E}_\theta(\bar{y})
 = \mathbb{E}_\theta \left(\frac{1}{n}\sum_{i=1}^n y_i \right)
 = \frac{1}{n}\sum_{i=1}^n \mathbb{E}_\theta\left(y_i \right)
 = \frac{1}{n}\sum_{i=1}^n \mathbb{E}_\theta\left(y_1 \right)
 = \frac{1}{n} n \mathbb{E}_\theta\left(y_1 \right)
 = \mathbb{E}_\theta\left(y_1 \right).
-\end{align}
+\end{equation}
 
 \noindent (2) Um die Erwartungstreue der Stichprobenvarianz zu zeigen, halten
-wir zunächst fest, dass mit @thm-varianz-einer-linearkombination-von-zufallsvariablen
-bei Unabhängigkeit der betrachteten Zufallsvariablen gilt, dass
+wir zunächst fest, dass mit
+@thm-varianz-einer-linearkombination-von-zufallsvariablen bei Unabhängigkeit der
+betrachteten Zufallsvariablen gilt, dass
 \begin{equation}
 \mathbb{V}_\theta(\bar{y})
 = \mathbb{V}_\theta\left(\frac{1}{n} \sum_{i=1}^n y_i \right)
@@ -471,13 +533,14 @@ bei Unabhängigkeit der betrachteten Zufallsvariablen gilt, dass
 = \frac{1}{n^2} n \mathbb{V}_\theta\left(y_1 \right)
 = \frac{\mathbb{V}_\theta\left(y_1 \right)}{n}.
 \end{equation}
-Weiterhin gilt für den Term der summierten quadratischen Abweichungen in der Stichprobenvarianz, dass
-\begin{align}
+Weiterhin gilt für den Term der summierten quadratischen Abweichungen in der
+Stichprobenvarianz, dass
+\begin{equation}
 \sum_{i=1}^n \left(y_i - \bar{y}\right)^2 = \sum_{i=1}^n (y_i - \mathbb{E}_\theta(y_1))^2 - n(\bar{y} - \mathbb{E}_\theta(y_1))^2,
-\end{align}
+\end{equation}
 weil
-\begin{align}
-\begin{split}
+\begin{equation}
+\begin{aligned}
 \sum_{i=1}^n \left(y_i - \bar{y}\right)^2
 & = \sum_{i=1}^n \left(y_i - \mathbb{E}_\theta(y_1) - \bar{y} + \mathbb{E}_\theta(y_1) \right)^2 \\
 & = \sum_{i=1}^n \left((y_i - \mathbb{E}_\theta(y_1)) - (\bar{y} - \mathbb{E}_\theta(y_1)) \right)^2 \\
@@ -486,11 +549,12 @@ weil
 & = \sum_{i=1}^n (y_i-\mathbb{E}_\theta(y_1))^2 - 2(\bar{y}-\mathbb{E}_\theta(y_1))\left(n\left(\frac{1}{n}\sum_{i=1}^ny_i\right)- n\mathbb{E}_\theta(y_1)\right) + n(\bar{y}-\mathbb{E}_\theta(y_1))^2 \\
 & = \sum_{i=1}^n (y_i-\mathbb{E}_\theta(y_1))^2 - 2n(\bar{y}-\mathbb{E}_\theta(y_1))^2 + n(\bar{y}-\mathbb{E}_\theta(y_1))^2 \\
 & = \sum_{i=1}^n (y_i - \mathbb{E}_\theta(y_1))^2 - n(\bar{y} - \mathbb{E}_\theta(y_1))^2.
-\end{split}
-\end{align}
+\end{aligned}
+\end{equation}
 Zusammen ergibt sich also
-\begin{align}
-\mathbb{E}_\theta\left((n-1)S^2\right)
+\begin{equation}
+\begin{aligned}
+\mathbb{E}_\theta\left((n-1)s^2\right)
 & = \mathbb{E}_\theta\left(\sum_{i=1}^n \left(y_i - \bar{y}\right)^2 \right) \\
 & = \mathbb{E}_\theta\left(\sum_{i=1}^n (y_i - \mathbb{E}_\theta(y_1))^2 - n(\bar{y} - \mathbb{E}_\theta(y_1))^2 \right) \\
 & = \sum_{i=1}^n \mathbb{E}_\theta\left((y_i - \mathbb{E}_\theta(y_1))^2\right) - n \mathbb{E}_\theta\left((\bar{y} - \mathbb{E}_\theta(y_1))^2 \right) \\
@@ -498,164 +562,174 @@ Zusammen ergibt sich also
 & = n \mathbb{V}_\theta(y_1) - n \frac{\mathbb{V}_\theta(y_1)}{n} \\
 & = n \mathbb{V}_\theta(y_1) - \mathbb{V}_\theta(y_1) \\
 & = (n - 1) \mathbb{V}_\theta(y_1).
-\end{align}
+\end{aligned}
+\end{equation}
 Schließlich ergibt sich dann
 \begin{equation}
-\mathbb{E}_\theta\left(S^2\right)
-= \mathbb{E}_\theta\left(\frac{1}{n-1}(n-1)S^2 \right)
-= \frac{1}{n-1}\mathbb{E}_\theta\left((n-1)S^2 \right)
+\mathbb{E}_\theta\left(s^2\right)
+= \mathbb{E}_\theta\left(\frac{1}{n-1}(n-1)s^2 \right)
+= \frac{1}{n-1}\mathbb{E}_\theta\left((n-1)s^2 \right)
 = \frac{1}{n-1}(n - 1)  \mathbb{V}_\theta(y_1)
 = \mathbb{V}_\theta(y_1)
 \end{equation}
 und damit die Erwartungstreue der Stichprobenvarianz als Schätzer der Varianz.
 :::
 
-Natürlich sind in @thm-erwartungstreue-von-stichprobenmittel-und-stichprobenvarianz
-aufgrund der identischen Verteilung der Stichprobenvariablen eines parametrischen
-Produktmodells das Stichprobenmittel und die Stichprobenvarianz auch erwartungstreue
-Schätzer des Erwartungswertes und der Varianz einer beliebigen Stichprobenvariablen
-$y_i$ mit $1 \le i \le n$. Man beachte, dass im Beweis der Erwartungstreue der
-Stichprobenvarianz der Nenner $n-1$ in der Definition der Stichprobenvarianz eine
-entscheidende Rolle spielt.
+Da die Stichprobenvariablen identisch verteilt sind, gelten beide Aussagen aus
+@thm-erwartungstreue-von-stichprobenmittel-und-stichprobenvarianz auch für jede
+andere Stichprobenvariable $y_i$. Für die Erwartungstreue der Stichprobenvarianz
+spielt der Nenner $n-1$ eine entscheidende Rolle.
 
-Obwohl die Stichprobenvarianz ein unverzerrter Schätzer der Varianz einer
-Stichprobenvariable eines parametrischen Produktmodells ist, trifft dies auf
-die Stichprobenstandardabweichung als Schätzer der Standardabweichung nicht zu.
-Dies ist Inhalt des folgenden Theorems.
+Aus der Erwartungstreue der Stichprobenvarianz ergibt sich die Frage, ob auch
+ihre Quadratwurzel ein erwartungstreuer Schätzer der Standardabweichung ist.
 
 :::{#thm-verzerrtheit-der-stichprobenstandardabweichung}
 ## Verzerrtheit der Stichprobenstandardabweichung
-$y = (y_1,...,y_n)$ sei die Stichprobe eines parametrischen Produktmodells.
-Dann ist die Stichprobenstandard-
-abweichung
+$y := (y_1,\ldots,y_n)$ sei die Stichprobe eines parametrischen Produktmodells
+mit reellwertigen Stichprobenvariablen und $n\geq 2$. Für die
+Stichprobenstandardabweichung $s := \sqrt{s^2}$ gilt
 \begin{equation}
-S := \sqrt{S^2}
+\mathbb{E}_\theta(s) \leq \mathbb{S}_\theta(y_1).
 \end{equation}
-ein verzerrter Schätzer der Standardabweichung $\mathbb{S}_\theta(y_1)$.
+Im Allgemeinen ist $s$ ein verzerrter Schätzer der Standardabweichung
+$\mathbb{S}_\theta(y_1)$.
 :::
 
 :::{.proof}
-Wir halten zunächst fest, dass $\sqrt{\cdot}$ eine strikt konkave Funktion und
-$\sigma^2 > 0$ ist. Dann aber gilt mit der Jensenschen Ungleichung
-$\mathbb{E}(f(\xi)) < f(\mathbb{E}(\xi))$ für strikt konkave Funktionen
-(vgl. @thm-jensensche-ungleichung), dass
+Mit dem Varianzverschiebungssatz und der Erwartungstreue der Stichprobenvarianz
+ergibt sich
 \begin{equation}
-\mathbb{E}_\theta(S)
-= \mathbb{E}_\theta\left(\sqrt{S^2}\right)
-< \sqrt{\mathbb{E}_\theta(S^2)}
-= \sqrt{\mathbb{V}_\theta(y_1)}
+\mathbb{V}_\theta(s)
+= \mathbb{E}_\theta(s^2)-\mathbb{E}_\theta(s)^2
+= \mathbb{V}_\theta(y_1)-\mathbb{E}_\theta(s)^2.
+\end{equation}
+Da $s$ nichtnegativ ist, folgt
+\begin{equation}
+\mathbb{E}_\theta(s)
+= \sqrt{\mathbb{V}_\theta(y_1)-\mathbb{V}_\theta(s)}
+\leq \sqrt{\mathbb{V}_\theta(y_1)}
 = \mathbb{S}_\theta(y_1).
 \end{equation}
+
+Dass die Ungleichung strikt sein kann, sehen wir am Beispiel zweier unabhängiger
+Münzwürfe mit $y_1,y_2\sim\operatorname{Bern}(1/2)$. Bei zwei gleichen
+Ergebnissen ist $s=0$, bei zwei verschiedenen Ergebnissen ist $s=1/\sqrt{2}$.
+Beide Ereignisse haben die Wahrscheinlichkeit $1/2$. Somit gilt
+\begin{equation}
+\mathbb{E}_{1/2}(s)
+= \frac{1}{2}\cdot 0+\frac{1}{2}\cdot\frac{1}{\sqrt{2}}
+= \frac{1}{2\sqrt{2}} < \frac{1}{2}
+= \mathbb{S}_{1/2}(y_1).
+\end{equation}
 :::
-Allgemein führen nicht-lineare Transformationen von erwartungstreuen Schätzern
+
+Allgemein führen nichtlineare Transformationen von erwartungstreuen Schätzern
 oft auf verzerrte Schätzer, was wir hier aber nicht weiter vertiefen wollen.
 
 :::{#exm-simulationsbeispiel-erwartungstreue}
 ## Simulationsbeispiel
 
-Folgender **R** Code demonstriert exemplarisch die Begriffe der Unverzerrtheit
-und Verzerrtheit von Stichprobenmittel, Stichprobenvarianz und Stichprobenstandardabweichung
-am Beispiel eines parametrischen Produktmodells mit Stichprobenverteilung
+Folgender **R**-Code demonstriert exemplarisch die Begriffe der Unverzerrtheit
+und Verzerrtheit von Stichprobenmittel, Stichprobenvarianz und
+Stichprobenstandardabweichung am Beispiel eines parametrischen Produktmodells
+mit Stichprobenverteilung
 \begin{equation}
-y_1,...,y_{12} \sim N(1.7,2)
+y_1,\ldots,y_{12} \sim N(1.7,2).
 \end{equation}
-Dabei werden die Erwartungswerte der Schätzer anhand ihrer Stichprobenmittel über
-viele Realisierungen von $y_1,...,y_{12}$ als Funktion der Anzahl an
+Dabei werden die Erwartungswerte der Schätzer anhand ihrer Stichprobenmittel
+über viele Realisierungen von $y_1,\ldots,y_{12}$ als Funktion der Anzahl der
 Realisierungen (Simulationen) geschätzt.
 
 \tiny
 ```{r, echo = TRUE}
 # Modellformulierung
-set.seed(0)                          # Zufallszahlengenerator
-mu      = 1.7        	             # wahrer, aber unbekannter, Erwartungswertparameter
-sigsqr  = 2         		         # wahrer, aber unbekannter, Varianzparameter
-n       = 12       			         # Stichprobenumfang n
-nsim    = 5e4                        # Anzahl der Simulationen
-y_bar   = rep(NaN,nsim)   	         # Stichprobenmittelarray
-s_sqr   = rep(NaN,nsim)		         # Stichprobenvarianzarray
-s       = rep(NaN,nsim)   	         # Stichprobenstandardabweichungarray
+set.seed(0)                                  # Startwert des Zufallszahlengenerators
+mu     = 1.7                                 # wahrer, aber unbekannter Erwartungswertparameter
+sigsqr = 2                                   # wahrer, aber unbekannter Varianzparameter
+n      = 12                                  # Stichprobenumfang
 
-# Simulationsiterationen
-for(sim in 1:nsim){
+# Vorbereitung der Simulation
+nsim   = 5e4                                 # Anzahl der Simulationen
+y_bar  = rep(NaN, nsim)                      # Stichprobenmittel
+s_sqr  = rep(NaN, nsim)                      # Stichprobenvarianzen
+s      = rep(NaN, nsim)                      # Stichprobenstandardabweichungen
 
-	# Stichprobenrealisation von y_1,...,y_{12}
-    y          = rnorm(n,mu,sqrt(sigsqr))
-
-    # Erwartungswert-, Varianz-, Standardabweichung-Schätzer
-    y_bar[sim] = mean(y)     	     # Stichprobenmittel
-    s_sqr[sim] = var(y) 		     # Stichprobenvarianz
-    s[sim]     = sd(y)   		     # Stichprobenstandardabweichung
+# Simulation
+for (sim in 1:nsim) {
+    y          = rnorm(n, mu, sqrt(sigsqr))  # Stichprobenrealisierung
+    y_bar[sim] = mean(y)                     # Stichprobenmittel
+    s_sqr[sim] = var(y)                      # Stichprobenvarianz
+    s[sim]     = sd(y)                       # Stichprobenstandardabweichung
 }
 
-# Erwartungswertschaetzung
-E_hat_y_bar = cumsum(y_bar)/(1:nsim) # \mathbb{E}(\bar{y}) Schaetzungen
-E_hat_s_sqr = cumsum(s_sqr)/(1:nsim) # \mathbb{E}(S^2) Schaetzungen
-E_hat_s     = cumsum(s)    /(1:nsim) # \mathbb{E}(S) Schaetzungen
+# Schätzung der Erwartungswerte
+E_hat_y_bar = cumsum(y_bar)/(1:nsim)         # geschätzter Erwartungswert des Stichprobenmittels
+E_hat_s_sqr = cumsum(s_sqr)/(1:nsim)         # geschätzter Erwartungswert der Stichprobenvarianz
+E_hat_s     = cumsum(s)/(1:nsim)             # geschätzter Erwartungswert der Stichprobenstandardabweichung
 ```
 \normalsize
 
-@fig-erwartungstreue visualisiert die Ergebnisse obiger Simulation. Gezeigt sind
-Schätzungen der Erwartungswerte von Stichprobenmittel, Stichprobenvarianz und
-Stichprobenstandardabweichung als Funktion der Anzahl an Realisierungen der
-Stichprobenvariablen $y_1,...,y_{12}$ sowie die wahren, aber unbekannten,
-Werte des Erwartungswerts, der Varianz und der Standardabweichung der $y_1,...,y_{12}$.
-Es fällt auf, dass diese Schätzungen bei geringer Realisierungsanzahl
-variabler ausfallen. Ab einer Schätzung basierend auf etwa 10.000 Realisierungen
-von $y_1,...,y_{12}$ entsprechen die Stichprobenmittel von $\bar{y}$ und $S^2$
-gemäß ihrer Erwartungstreue ihren wahren, aber unbekannten, Werten.
-Die Stichprobenstandardabweichung dagegen zeigt gemäß ihrer Verzerrtheit
-auch bei weiter ansteigenden Anzahlen von der Realisierungen von $y_1,...,y_{12}$
-konstant eine zu niedrige Schätzung der wahren, aber unbekannten, Standardabweichung.
+@fig-erwartungstreue zeigt für jeden der drei Schätzer den Mittelwert seiner
+bisherigen Schätzwerte im Verlauf der Simulation. Bei wenigen Realisierungen
+schwanken diese Mittelwerte noch deutlich. Nach 10.000 Realisierungen betragen
+die Mittelwerte des Stichprobenmittels und der Stichprobenvarianz gerundet
+$1.702$ und $2.001$. Sie liegen damit nahe bei den wahren, aber unbekannten
+Parameterwerten $\mu=1.7$ und $\sigma^2=2$. Erwartungstreue ist eine Aussage
+über den Erwartungswert eines Schätzers. Auch bei einer großen, aber endlichen
+Anzahl von Simulationen kann der Mittelwert seiner Schätzwerte von diesem
+Erwartungswert abweichen.
+
+Der Mittelwert der Stichprobenstandardabweichungen beträgt nach 10.000
+Realisierungen gerundet $1.383$ und liegt damit unter dem wahren, aber
+unbekannten Wert $\sigma=\sqrt{2}\approx 1.414$. Die
+Stichprobenstandardabweichung unterschätzt die Standardabweichung in diesem
+Modell im Erwartungswert. Eine einzelne Stichprobenstandardabweichung kann
+durchaus größer als $\sigma$ sein.
 :::
 
-```{r, eval = FALSE, echo = FALSE}
-# Visualisierung
-library(latex2exp)
-pdf("./_figures/402-erwartungstreue.pdf", width = 7, height = 5)
-fig  = par(
-family      = "sans",
-bty         = "l",
-lwd         = 1,
-las         = 1,
-mgp         = c(2,1,0),
-xaxs        = "i",
-yaxs        = "i",
-font.main   = 1,
-cex         = 1,
-cex.main    = 1)
-matplot(
-1:nsim,
-matrix(c(E_hat_y_bar, E_hat_s_sqr, E_hat_s), ncol = 3),                         # geschätzte Erwartungswerte
-col         = c("gray10", "gray50", "gray80"),
-type        = "l",
-lty         = 1,
-ylab        = " ",
-xlab        = TeX("Anzahl an Realisierungen von $y_1,...y_{12}$"),
-ylim        = c(1.3,2.2))
-abline(mu          ,0, col = "gray10", lty = 3)                                 # wahrer, aber unbekannter Wert von \mu
-abline(sigsqr      ,0, col = "gray50", lty = 3)                                 # wahrer, aber unbekannter Wert von \sigma^2
-abline(sqrt(sigsqr),0, col = "gray80", lty = 3)                                 # wahrer, aber unbekannter Wert von \sigma
-legend(
-"top",
-c(TeX("$\\hat{E}(\\bar{y})$"),
-  TeX("$E(y_i)$"),
-  TeX("$\\hat{E}(S^2)$"),
-  TeX("$V(y_i)$"),
-  TeX("$\\hat{E}(S)$"),
-  TeX("$S(y_i)$")),
-cex         = .9,
-lty         = c(1,3,1,3,1,3),
-col         = c("gray10", "gray10", "gray50", "gray50","gray80","gray80"),
-lwd         = 1,
-bty         = "n",
-horiz = TRUE)
-dev.off()
+```{r, echo = FALSE, results = "hide"}
+# Gemeinsame Ausgabe für Skript und Webseite
+speichere_abbildung = function(name, breite, hoehe, zeichnen) {
+    pfad = file.path("_figures", paste0("402-", name))
+    for (format in c("pdf", "png")) {
+        if (format == "pdf") {
+            cairo_pdf(paste0(pfad, ".pdf"), width = breite, height = hoehe,
+                      family = "Arial", pointsize = 12)
+        } else {
+            png(paste0(pfad, ".png"), width = breite, height = hoehe, units = "in",
+                res = 180, type = "cairo", family = "Arial", pointsize = 12)
+        }
+        tryCatch({
+            par(bty = "l", las = 1, mgp = c(2.9, 0.8, 0), xaxs = "i", yaxs = "i",
+                mar = c(4.5, 5, 0.6, 1), font.main = 1)
+            zeichnen()
+        }, finally = dev.off())
+    }
+}
+
+farben = c("#154F75", "#B24C18", "#167465")
+speichere_abbildung("erwartungstreue", 7.5, 4.7, function() {
+    par(mar = c(4.5, 4.5, 3.6, 1.6))
+    werte = cbind(E_hat_y_bar, E_hat_s_sqr, E_hat_s)
+    matplot(seq_len(nsim), werte, type = "n", log = "x", xaxt = "n",
+            ylim = extendrange(werte, f = 0.04), ylab = "Mittelwert der Schätzwerte",
+            xlab = expression("Anzahl der Realisierungen von "*y[1]*", …, "*y[12]))
+    ticks = c(1, 10, 100, 1000, 10000, 50000)
+    axis(1, at = ticks, labels = format(ticks, scientific = FALSE, trim = TRUE))
+    abline(h = c(mu, sigsqr, sqrt(sigsqr)), col = farben, lty = 2, lwd = 1.5)
+    matlines(seq_len(nsim), werte, col = farben, lty = 1, lwd = 1.5)
+    legend("top", inset = c(0, -0.23), xpd = NA, bty = "n", ncol = 3,
+           legend = expression(hat(E)[theta]*group("(",bar(y),")"), E[theta]*group("(",y[i],")"),
+                               hat(E)[theta]*group("(",s^2,")"), V[theta]*group("(",y[i],")"),
+                               hat(E)[theta]*group("(",s,")"), S[theta]*group("(",y[i],")")),
+           lty = c(1, 2), lwd = 1.5, col = rep(farben, each = 2))
+})
 ```
 
-![Simulation der Erwartungstreue von Stichprobenmittel und Stichprobenvarianz
-als Schätzer des Erwartungswerts und der Varianz bei normalverteilten Stichprobenvariablen
-und Simulation der Verzerrtheit der Stichprobenstandardabweichung als Schätzer der
-Standardabweichung bei normalverteilten Stichprobenvariablen](./_figures/402-erwartungstreue){#fig-erwartungstreue fig-align="center"}
+![Mittelwerte der simulierten Schätzwerte für den Erwartungswert, die Varianz
+und die Standardabweichung im Normalverteilungsmodell mit $n=12$. Die
+gestrichelten Geraden zeigen die Werte $\mu=1.7$, $\sigma^2=2$ und
+$\sigma=\sqrt{2}$. Die horizontale Achse ist logarithmisch skaliert.](./_figures/402-erwartungstreue){#fig-erwartungstreue fig-align="center" fig-pos="H" width=85%}
 
 ### Varianz und Standardfehler {#sec-varianz-und-standardfehler}
 
@@ -665,1255 +739,1136 @@ Wir nutzen folgende Definition.
 
 :::{#def-varianz-und-standardfehler}
 ## Varianz und Standardfehler
-$y = (y_1,...,y_n)$ sei die Stichprobe eines Frequentistischen Inferenzmodells
-und $\hat{\tau}$ sei ein Schätzer von $\tau$.
+$y := (y_1,\ldots,y_n)$ sei eine Stichprobe und $\hat{\tau}$ sei ein
+reellwertiger Schätzer für $\tau$.
 
 * Die *Varianz* von $\hat{\tau}$ ist definiert als
 \begin{equation}
-\mathbb{V}_\theta(\hat{\tau} ) :=
-\mathbb{E}_\theta
-\left((\hat{\tau} (y) - \mathbb{E}_\theta(\hat{\tau} (y)))^2\right).
+\mathbb{V}_\theta(\hat{\tau})
+:= \mathbb{E}_\theta\left(
+\left(\hat{\tau}(y)-\mathbb{E}_\theta(\hat{\tau}(y))\right)^2\right).
 \end{equation}
 * Der *Standardfehler* von $\hat{\tau}$ ist definiert als
 \begin{equation}
-\mbox{SE}(\hat{\tau} ) := \sqrt{\mathbb{V}_\theta(\hat{\tau})}.
+\mathrm{SE}_\theta(\hat{\tau}) := \sqrt{\mathbb{V}_\theta(\hat{\tau})}.
 \end{equation}
 :::
 
 Die Varianz eines Schätzers $\hat{\tau}$ ist also als die Varianz der
 Zufallsvariable $\hat{\tau}(y)$ definiert. Der Standardfehler eines Schätzers
 $\hat{\tau}$ ist als die Standardabweichung von $\hat{\tau}(y)$ definiert. Als
-erstes Beispiel für einen Standardfehler betrachten wir den *Standardfehler des Stichprobenmittels*.
+erstes Beispiel für einen Standardfehler betrachten wir den *Standardfehler des
+Stichprobenmittels*.
 
 :::{#thm-standardfehler-des-stichprobenmittels}
 ## Standardfehler des Stichprobenmittels
-$y = (y_1,...,y_n)$ sei die Stichprobe eines parametrischen Produktmodells.
-Dann ist der \textit{Standardfehler des Stichprobenmittels} gegeben durch
+$y := (y_1,\ldots,y_n)$ sei die Stichprobe eines parametrischen Produktmodells
+mit reellwertigen Stichprobenvariablen. Dann ist der \textit{Standardfehler
+des Stichprobenmittels} gegeben durch
 \begin{equation}
-\mbox{SE}(\bar{y}) = \frac{\mathbb{S}_\theta(y_1)}{\sqrt{n}}.
-\end{equation}.
+\mathrm{SE}_\theta(\bar{y}) = \frac{\mathbb{S}_\theta(y_1)}{\sqrt{n}}.
+\end{equation}
 :::
 
 :::{.proof}
 Mit der Varianz des Stichprobenmittels ergibt sich
 \begin{equation}
-\mbox{SE}(\bar{y})
+\mathrm{SE}_\theta(\bar{y})
 = \sqrt{\mathbb{V}_\theta(\bar{y})}
 = \sqrt{\frac{\mathbb{V}_\theta(y_1)}{n}}
 = \frac{\mathbb{S}_\theta(y_1)}{\sqrt{n}}.
 \end{equation}
 :::
 
-Der Standardfehler des Mittelwerts beschreibt die Variabilität des Stichprobenmittels.
-Da die Standardabweichung $\mathbb{S}_\theta(y_1)$ unbekannt ist, ist auch der
-Standardfehler $\mbox{SE}(\bar{y})$ unbekannt, kann also nur geschätzt werden.
-Mit der Stichprobenstandardabweichung als verzerrtem Schätzer der Standardabweichung
-$\mathbb{S}_\theta(y_1)$ ergibt sich ein ebenfalls verzerrter Schätzer für
-den Standardfehler des Stichprobenmittels als
+Der Standardfehler des Stichprobenmittels gibt an, wie stark die
+Stichprobenmittel bei wiederholter Datenerhebung um ihren Erwartungswert
+streuen. Ist die Standardabweichung $\mathbb{S}_\theta(y_1)$ bekannt, so können
+wir den Standardfehler unmittelbar berechnen. Ist sie unbekannt, so können wir
+sie für $n\geq 2$ durch die Stichprobenstandardabweichung $s$ schätzen. Damit
+erhalten wir den geschätzten Standardfehler
 \begin{equation}
-\hat{\mbox{SE}}(\bar{y}) = \frac{S}{\sqrt{n}}.
+\widehat{\mathrm{SE}}(\bar{y}) := \frac{s}{\sqrt{n}}.
 \end{equation}
+Der systematische Fehler von $s$ überträgt sich dabei mit dem Faktor
+$1/\sqrt{n}$ auf den Schätzer des Standardfehlers.
 
-Als zweites Beispiel wollen wir den Standardfehler des Maximum-Likelihood-Schätzers
-für den Parameter eines Bernoulli-Modells betrachten.
+Als zweites Beispiel wollen wir den Standardfehler des
+Maximum-Likelihood-Schätzers für den Parameter eines Bernoullimodells
+betrachten.
 
 :::{#thm-standardfehler-des-bernoulli-ml-parameters-schaetzers}
-## Standardfehler des Maximum-Likelihood-Schätzers des Bernoullimodellparameters
-$y = (y_1,...,y_n)$ sei die Stichprobe eines Bernoullimodells und
-$\hat{\mu}^{\mbox{\tiny ML}}$ sei der Maximum-Likelihood-Schätzer für den
-Bernoullimodellparameter $\mu$. Dann ist der Standardfehler von
-$\hat{\mu}^{\mbox{\tiny ML}}$ gegeben durch
+## Standardfehler des Maximum-Likelihood-Schätzers für den Parameter des Bernoullimodells
+$y = (y_1,\ldots,y_n)$ sei die Stichprobe eines Bernoullimodells und
+$\hat{\mu}_{\mbox{\tiny ML}}$ sei der Maximum-Likelihood-Schätzer für dessen
+Parameter $\mu$. Dann ist der Standardfehler von $\hat{\mu}_{\mbox{\tiny ML}}$
+gegeben durch
 \begin{equation}
-\mbox{SE}\left(\hat{\mu}^{\mbox{\tiny ML}}\right) = \sqrt{\frac{\mu(1-\mu)}{n}}.
+\mathrm{SE}_\mu\left(\hat{\mu}_{\mbox{\tiny ML}}\right) = \sqrt{\frac{\mu(1-\mu)}{n}}.
 \end{equation}
 :::
 
 :::{.proof}
 Es gilt
-\begin{align}
-\begin{split}
-\mbox{SE}\left(\hat{\mu}^{\mbox{\tiny ML}}\right)
-= \sqrt{\mathbb{V}_\mu\left(\hat{\mu}^{\mbox{\tiny ML}}\right)}
+\begin{equation}
+\mathrm{SE}_\mu\left(\hat{\mu}_{\mbox{\tiny ML}}\right)
+= \sqrt{\mathbb{V}_\mu\left(\hat{\mu}_{\mbox{\tiny ML}}\right)}
 = \sqrt{\mathbb{V}_\mu\left(\frac{1}{n}\sum_{i=1}^n y_i \right)}
 = \sqrt{\frac{1}{n^2}\sum_{i=1}^n \mathbb{V}_\mu(y_i)}
 = \sqrt{\frac{n \mu(1-\mu)}{n^2}}
-= \sqrt{\frac{\mu(1-\mu)}{n}},
-\end{split}
-\end{align}
-wobei die dritte Gleichung mit der Unabhängigkeit der $y_i$ und die
-vierte Gleichung mit der Varianz
-\begin{equation}
-\mathbb{V}_\mu(y_1) = \mathbb{V}_\mu(y_i) = \mu(1-\mu)
+= \sqrt{\frac{\mu(1-\mu)}{n}}.
 \end{equation}
-der Stichprobenvariablen folgt.
+Die dritte Gleichung folgt aus der Unabhängigkeit der $y_i$. Für die vierte
+Gleichung nutzen wir die Varianz der Stichprobenvariablen
+\begin{equation}
+\mathbb{V}_\mu(y_1) = \mathbb{V}_\mu(y_i) = \mu(1-\mu).
+\end{equation}
 :::
 
-Wie im Falle des Standardfehlers des Stichprobenmittels ist auch der Standardfehler
-des Maximum-Likelihood-Schätzers des Bernoullimodellparameters ein wahrer, aber
-unbekannter, Wert. Ein Schätzer für $\mbox{SE}\left(\hat{\mu}^{\mbox{\tiny ML}}\right)$
-ergibt sich mit dem Maximum-Likelihood-Schätzer für den Bernoullimodellparameter durch
+Da der Standardfehler von $\hat{\mu}_{\mbox{\tiny ML}}$ vom wahren, aber
+unbekannten Parameterwert $\mu$ abhängt, setzen wir für $\mu$ den
+Maximum-Likelihood-Schätzer ein. So erhalten wir den geschätzten Standardfehler
 \begin{equation}
-\hat{\mbox{SE}}\left(\hat{\mu}^{\mbox{\tiny ML}}\right)
-= \sqrt{\frac{\hat{\mu}^{\mbox{\tiny ML}}(1-\hat{\mu}^{\mbox{\tiny ML}})}{n}}.
+\widehat{\mathrm{SE}}\left(\hat{\mu}_{\mbox{\tiny ML}}\right)
+:= \sqrt{\frac{\hat{\mu}_{\mbox{\tiny ML}}(1-\hat{\mu}_{\mbox{\tiny ML}})}{n}}.
 \end{equation}
+Beobachten wir ausschließlich Nullen oder ausschließlich Einsen, so ist
+$\hat{\mu}_{\mbox{\tiny ML}}(x)=0$ bzw. $\hat{\mu}_{\mbox{\tiny ML}}(x)=1$. In
+beiden Fällen beträgt der geschätzte Standardfehler null. Auch bei einem wahren,
+aber unbekannten Parameterwert $\mu\in ]0,1[$ können diese Datenrealisierungen
+auftreten. Der tatsächliche Standardfehler ist dann positiv.
 
 :::{#exm-simulationsbeispiel-standardfehler}
 ## Simulationsbeispiel
 
-Folgender **R** Code simuliert die Verteilung des Maximum-Likelihood-Schätzers
-für den Parameter eines Bernoullimodells mit wahrem, aber unbekanntem,
-Parameterwert $\mu := 0.4$ für die Stichprobenumfänge $n = 20, n = 100$ und $n = 200$.
-@fig-sem visualisiert die resultierenden Verteilungen mithilfe von Histogrammen.
-Die Variabilität der Schätzwerte, also die Breite der Histogrammverteilungen, hängt
-dabei offenbar vom Stichprobenumfang ab. Höhere Stichprobenumfänge resultieren
-in einer geringeren Variabilität des Schätzers. Diesen Gedanken werden wir in
-@sec-asymptotische-schaetzereigenschaften vertiefen.
+Folgender **R**-Code simuliert die Verteilung des Maximum-Likelihood-Schätzers
+für den Parameter eines Bernoullimodells mit wahrem, aber unbekanntem
+Parameterwert $\mu := 0.4$ für die Stichprobenumfänge $n = 20, n = 100$ und
+$n = 200$. @fig-sem visualisiert die resultierenden Verteilungen mithilfe von
+Histogrammen. Die Variabilität der Schätzwerte, also die Breite der
+Histogrammverteilungen, hängt dabei offenbar vom Stichprobenumfang ab. Höhere
+Stichprobenumfänge resultieren in einer geringeren Variabilität des Schätzers.
+Diesen Gedanken werden wir in @sec-asymptotische-schaetzereigenschaften
+vertiefen.
 
 \tiny
 ```{r, echo = TRUE}
 # Modellformulierung
-mu       = 0.4                                                      # wahrer, aber unbekannter, Parameterwert
-n_all    = c(20,100,200)                                            # Stichprobenumfänge n
-ns       = 1e4                                                      # Anzahl der Simulationen
-mu_hat   = matrix(rep(NaN, length(n_all)*ns), nrow = length(n_all)) # Maximum-Likelihood-Schätzerarray
+set.seed(1)                                            # Startwert des Zufallszahlengenerators
+mu     = 0.4                                           # wahrer, aber unbekannter Parameterwert
+n_all  = c(20, 100, 200)                               # Stichprobenumfänge
 
-# Stichprobenumfängeiterationen
-for(i in seq_along(n_all)){
+# Vorbereitung der Simulation
+ns     = 1e4                                           # Anzahl der Simulationen je Stichprobenumfang
+mu_hat = matrix(NaN, nrow = length(n_all), ncol = ns)  # ML-Schätzwerte
 
-    # Simulationsiterationen
-    for(s in 1:ns){
-        y               = rbinom(n_all[i],1,mu)                     # Stichprobenrealisation von y_1,...,y_n
-        mu_hat[i,s]  = mean(y)                                      # Stichprobenmittel
+# Simulation
+for (i in seq_along(n_all)) {
+    for (s in 1:ns) {
+        y           = rbinom(n_all[i], 1, mu)          # Stichprobenrealisierung
+        mu_hat[i,s] = mean(y)                          # ML-Schätzwert
     }
 }
 ```
-
-:::
-
-```{r, echo = FALSE, eval = FALSE}
-# Visualisierung
-library(latex2exp)
-pdf(file  = file.path("./_figures/402-sem.pdf"), width = 10, height = 3.3)
-fig  = par(
-family      = "sans",
-bty         = "l",
-mfcol       = c(1,3),
-lwd         = 1,
-las         = 1,
-mgp         = c(2,1,0),
-xaxs        = "i",
-yaxs        = "i",
-font.main   = 1,
-cex         = .9,
-cex.main    = 1.4)
-
-for(i in seq_along(n_all)){
-    hist(
-    mu_hat[i,],
-    ylim        = c(0,2.5e3),
-    xlim        = c(0,1),
-    col         = "gray90",
-    xlab        = TeX("$\\hat{\\mu}^{ML}_{n}$"),
-    ylab        = "",
-    main        = sprintf("n = %d", n_all[i]))
-}
-dev.off()
-```
-:::
-
-![Simulation der Verteilung des Maximum-Likelihood-Schätzers eines Bernoullimodells.
-Die Variabilität des Schätzers hängt dabei offenbar vom Stichprobenumfang $n$ ab.](./_figures/402-sem){#fig-sem fig-align="center"}
-
 \normalsize
+
+:::
+
+```{r, echo = FALSE, results = "hide"}
+# Die Histogrammklassen sind auf die möglichen Schätzwerte 0, 1/n, ..., 1 zentriert.
+zeichne_histogramme = function(schaetzwerte, n_all, x = NULL, dichte = NULL) {
+    par(mfrow = c(1, length(n_all)), mar = c(4, 3.9, 2.3, 0.6), cex = 1.05,
+        mgp = c(2.4, 0.7, 0))
+    h = lapply(seq_along(n_all), function(i) {
+        n = n_all[i]
+        grenzen = (seq(0, n + 1) - 0.5)/n
+        hist(schaetzwerte[i, ], breaks = grenzen, plot = FALSE)
+    })
+    maximum = max(sapply(h, function(z) max(z$density)), dichte)
+    for (i in seq_along(n_all)) {
+        plot(h[[i]], freq = FALSE, xlim = c(-0.05, 1.05), ylim = c(0, 1.08*maximum),
+             xlab = expression(hat(mu)[paste(n, ",", plain(ML))]), ylab = "Dichte",
+             main = bquote(n == .(n_all[i])), col = "grey90", border = "grey35")
+        if (!is.null(dichte)) lines(x, dichte[i, ], lwd = 2.5, col = "#C6510F")
+    }
+}
+speichere_abbildung("sem", 11.5, 3.9, function() {
+    zeichne_histogramme(mu_hat, n_all)
+})
+```
+
+![Verteilung des ML-Schätzers im Bernoullimodell mit $\mu=0.4$ für drei
+Stichprobenumfänge. Mit wachsendem $n$ nimmt der Standardfehler
+$\sqrt{\mu(1-\mu)/n}$ ab.](./_figures/402-sem){#fig-sem fig-align="center" fig-pos="H" width=90%}
 
 ### Mittlerer quadratischer Fehler {#sec-mittlerer-quadratischer-fehler}
 
-Mit der Erwartungstreue und der Varianz eines Schätzers haben wir in den beiden
-vorherigen Abschnitten zwei unabhängige Kriterien für die Güte von Schätzern kennengelernt.
-Der in diesem Abschnitt eingeführte *Mittlere quadratische Fehler* eines
-Schätzers ermöglicht eine integrierte Betrachtung der Genauigkeit (Erwartungstreue)
-und Variabilität (Varianz) eines Schätzers im Sinne seiner sogenannten
-*Bias-Varianz-Zerlegung*. Wir definieren den mittleren quadratischen Fehler
-eines Schätzers zunächst wie folgt.
+Mit der Erwartungstreue und der Varianz haben wir zwei unterschiedliche
+Kriterien für die Güte von Schätzern kennengelernt. Der systematische Fehler
+beschreibt, wie weit der Erwartungswert des Schätzers vom wahren, aber
+unbekannten Wert $\tau(\theta)$ abweicht und in welche Richtung. Die Varianz
+beschreibt, wie stark der Schätzer um seinen eigenen Erwartungswert streut. Der
+*mittlere quadratische Fehler* berücksichtigt beide Aspekte.
 
 :::{#def-mittlerer-quadratischer-fehler}
 ## Mittlerer quadratischer Fehler
-$y = (y_1,...,y_n)$ sei die Stichprobe eines parametrischen
-Produktmodells und $\hat{\tau}$ ein Schätzer für $\tau$. Dann ist der
-*mittlere quadratischer Fehler (engl. mean squared error)* von $\hat{\tau}$
-definiert als
+$y := (y_1,\ldots,y_n)$ sei eine Stichprobe und $\hat{\tau}$ sei ein
+reellwertiger Schätzer für $\tau$. Dann ist der *mittlere quadratische Fehler*
+(engl. *mean squared error*) von $\hat{\tau}$ definiert als
 \begin{equation}
-\mbox{MQF}(\hat{\tau})
- := \mathbb{E}_\theta\left((\hat{\tau}(y) - \tau(\theta))^2\right).
+\mathrm{MQF}_\theta(\hat{\tau})
+:= \mathbb{E}_\theta\left((\hat{\tau}(y)-\tau(\theta))^2\right).
 \end{equation}
 :::
 
-Der mittlere quadratische Fehler von $\hat{\tau}$ ist also die erwartete quadrierte
-Abweichung von $\hat{\tau}(y)$ von $\tau(\theta)$. Man beachte, dass in Abgrenzung
-dazu die Varianz von $\hat{\tau}$ die erwartete quadrierte Abweichung von
-$\hat{\tau}$ von $\mathbb{E}_\theta(\hat{\tau}(y))$ ist. Dabei kann, wie in
-@sec-erwartungstreue gesehen $\mathbb{E}_\theta(\hat{\tau}(y))$ mit $\tau(\theta)$
-übereinstimmen, ein Schätzer also erwartungstreu sein, er muss es aber nicht. Nutzt man
-den mittleren quadratischen Fehler als Gütekriterium für einen Schätzer, zum Beispiel
-indem man versucht, einen Schätzer mit möglichst geringem mittleren quadratischen
-Fehler zu konstruieren, so kann man dabei eventuelle leichte Abweichungen von
-der Erwartungstreue zugunsten einer geringen Schätzervarianz in Kauf nehmen.
-Für den mittleren quadratischen Fehler gilt nämlich folgendes Theorem.
+Der mittlere quadratische Fehler bezieht sich auf die Abweichung von
+$\tau(\theta)$, die Varianz auf die Abweichung von
+$\mathbb{E}_\theta(\hat{\tau}(y))$. Bei einem erwartungstreuen Schätzer stimmen
+die beiden Bezugswerte überein. Für einen beliebigen Schätzer gilt die
+folgende *Bias-Varianz-Zerlegung*.
 
 :::{#thm-zerlegung-des-mittleren-quadratischen-fehlers}
 ## Zerlegung des mittleren quadratischen Fehlers
-$y = (y_1,...,y_n)$ sei die Stichprobe eines parametrischen
-Produktmodells, $\hat{\tau}$ sei ein Schätzer für $\tau$, und
-$\mbox{MQF}(\hat{\tau})$ sei der mittlere quadratische Fehler von $\hat{\tau}$.
-Dann gilt
+Unter den Voraussetzungen von @def-mittlerer-quadratischer-fehler gilt für alle
+$\theta\in\Theta$
 \begin{equation}
-\mbox{MQF}(\hat{\tau}) = \mbox{B}(\hat{\tau})^2 + \mathbb{V}_\theta(\hat{\tau}).
+\mathrm{MQF}_\theta(\hat{\tau})
+= \mathrm{B}_\theta(\hat{\tau})^2 + \mathbb{V}_\theta(\hat{\tau}).
 \end{equation}
 :::
 
 :::{.proof}
-Zur Vereinfachung der Notation seien $\tau := \tau(\theta)$,
-$\hat{\tau} := \hat{\tau}(y)$ und $\bar{\tau}_n := \mathbb{E}_\theta(\hat{\tau}(y))$.
-Dann gilt:
-\begin{align}
-\begin{split}
-\mathbb{E}_\theta\left((\hat{\tau} - \tau)^2\right)
-& = \mathbb{E}_\theta\left((\hat{\tau} - \bar{\tau}_n + \bar{\tau}_n - \tau)^2\right) \\
-& = \mathbb{E}_\theta
-\left(
-(\hat{\tau} - \bar{\tau}_n)^2 + 2(\hat{\tau} - \bar{\tau}_n)(\bar{\tau}_n - \tau) + (\bar{\tau}_n - \tau)^2
-\right)
-\\
-& = \mathbb{E}_\theta\left((\hat{\tau} - \bar{\tau}_n)^2\right) + 2\mathbb{E}_\theta\left((\hat{\tau} - \bar{\tau}_n)(\bar{\tau}_n - \tau)\right) + \mathbb{E}_\theta\left((\bar{\tau}_n - \tau)^2\right) \\
-& = \mathbb{E}_\theta\left((\hat{\tau} - \bar{\tau}_n)^2\right) + 2\mathbb{E}_\theta\left(
-\hat{\tau}\bar{\tau}_n - \hat{\tau}\tau - \bar{\tau}_n\bar{\tau}_n + \bar{\tau}_n\tau
-\right) + \mathbb{E}_\theta\left((\bar{\tau}_n - \tau)^2\right)
-\\
-& =
-\mathbb{E}_\theta\left((\hat{\tau} - \bar{\tau}_n)^2\right) + 2\left(
-\bar{\tau}_n\bar{\tau}_n - \bar{\tau}_n\tau
-\right) + \mathbb{E}_\theta\left((\bar{\tau}_n - \tau)^2\right) \\
-& =
-\mathbb{E}_\theta\left((\hat{\tau} - \bar{\tau}_n)^2\right) + 0 + \mathbb{E}_\theta\left((\bar{\tau}_n - \tau)^2\right) \\
-& =
-\mathbb{E}_\theta\left((\bar{\tau}_n - \tau)^2\right) + \mathbb{E}_\theta\left((\hat{\tau} - \bar{\tau}_n)^2\right) \\
-& =
-\mathbb{E}_\theta\left((\mathbb{E}_\theta(\hat{\tau}) - \tau)^2\right) + \mathbb{E}_\theta\left((\hat{\tau} - \mathbb{E}_\theta(\hat{\tau}))^2\right) \\
-& =
-(\mathbb{E}_\theta(\hat{\tau}) - \tau)^2 + \mathbb{V}_\theta(\hat{\tau}) \\
-& =
-\mbox{B}(\hat{\tau})^2 + \mathbb{V}_\theta(\hat{\tau}).
-\end{split}
-\end{align}
+Zur Vereinfachung der Notation schreiben wir
+$m_\theta := \mathbb{E}_\theta(\hat{\tau}(y))$. Wir subtrahieren und addieren
+$m_\theta$ im Schätzfehler und multiplizieren das Quadrat aus. Damit ergibt sich
+\begin{equation}
+\begin{aligned}
+\mathrm{MQF}_\theta(\hat{\tau})
+&= \mathbb{E}_\theta\left(
+  \left((\hat{\tau}(y)-m_\theta)+(m_\theta-\tau(\theta))\right)^2\right)\\
+&= \mathbb{E}_\theta\left((\hat{\tau}(y)-m_\theta)^2\right)
++ 2(m_\theta-\tau(\theta))\,
+  \mathbb{E}_\theta\left(\hat{\tau}(y)-m_\theta\right)
++ (m_\theta-\tau(\theta))^2.
+\end{aligned}
+\end{equation}
+Der gemischte Term verschwindet, denn
+\begin{equation}
+\mathbb{E}_\theta\left(\hat{\tau}(y)-m_\theta\right)
+= \mathbb{E}_\theta(\hat{\tau}(y))-m_\theta=0.
+\end{equation}
+Der erste Summand ist die Varianz des Schätzers, der letzte sein quadrierter
+systematischer Fehler. Es folgt
+\begin{equation}
+\mathrm{MQF}_\theta(\hat{\tau})
+= \mathbb{V}_\theta(\hat{\tau})+\mathrm{B}_\theta(\hat{\tau})^2.
+\end{equation}
 :::
+
+Für einen erwartungstreuen Schätzer ist der mittlere quadratische Fehler also
+gleich der Varianz. Ein verzerrter Schätzer kann einen kleineren mittleren
+quadratischen Fehler als ein erwartungstreuer Schätzer haben, wenn die
+Verringerung der Varianz größer ist als der quadrierte systematische Fehler.
 
 ### Cramér-Rao-Ungleichung {#sec-cramer-rao-ungleichung}
 
-Hat man mehrere erwartungstreue Schätzer vorliegen, so gilt, dass derjenige Schätzer
-mit der kleinsten Varianz am verlässlichsten seinen Zweck erfüllt. Weil aber die
-Stichprobenrealisierungen Frequentistischer Inferenzmodelle in aller Regel variabel sind,
-kann auch die Variabilität erwartungstreuer Schätzer nicht beliebig klein sein. Die
-*Cramér-Rao-Ungleichung* gibt eine untere Schranke für die Varianz
-erwartungstreuer Schätzer an. Ein erwartungstreuer Schätzer mit Varianz gleich
-dieser unteren Schranke hat damit die kleinstmögliche Varianz aller erwartungstreuer
-Schätzer und ist - in diesem Sinne - ein optimaler Schätzer.
+Vergleichen wir zwei erwartungstreue Schätzer derselben Kenngröße bei festem
+Stichprobenumfang und festem Parameterwert, so hat der Schätzer mit der
+kleineren Varianz auch den kleineren mittleren quadratischen Fehler. Damit
+stellt sich die Frage, wie klein die Varianz eines erwartungstreuen Schätzers
+überhaupt sein kann. Unter geeigneten Voraussetzungen gibt die
+*Cramér-Rao-Ungleichung* eine untere Schranke für diese Varianz an. Um diese
+Schranke zu bestimmen, betrachten wir zunächst die *Scorefunktion* und die
+*Fisher-Information*.
 
-Die Cramér-Rao-Ungleichung basiert auf dem Begriff der sogenannten *Fisher-Information*,
-welche wiederum auf dem Begriff der *Scorefunktion* eines Frequentistischen Inferenzmodells
-beruht. Wir führen im Folgenden also zunächst diese beiden Begrifflichkeiten ein,
-bevor die Cramér-Rao-Ungleichung formuliert und bewiesen werden soll.
+Wir beschränken uns in diesem Abschnitt auf parametrische Produktmodelle mit
+eindimensionalem Parameter und setzen im Folgenden die
+Fisher-Regularitätsbedingungen aus @def-fisher-regularitaetsbedingungen voraus.
 
-Dabei gelten die vorgestellten Resultate allgemein nur unter einer
-Reihe mathematischer Annahmen, den sogenannten *Fisher-Regularitätsbedingungen*.
-Diese bestehen für ein Frequentistisches Inferenzmodell mit WMF oder WDF $p_\theta$
-und Parameterraum $\Theta$ darin, dass angenommen wird, dass (1) $\Theta$ eine
-offene Menge ist, der wahre, aber unbekannte, Parameterwert damit nicht an
-einer Parameterraumgrenze liegen kann, (2) die Teilmenge von $\Theta$, auf der $p_\theta$
-von null verschiedene Werte annimmt, nicht von $\theta$ abhängt, (3) das Modell
-selbst identifizierbar ist, dass also WMFen oder WDFen mit unterschiedlichen Parameterwerten
-unterschiedliche Funktionen sind und damit unterschiedliche Stichprobenverteilungen
-implizieren, (4) die Likelihood-Funktion des Modells zweimal stetig differenzierbar
-und (5) dass für die Likelihood-Funktion Integration und Differentiation vertauscht werden
-dürfen. Wir setzen die Fisher-Regularitätsbedingungen also als erfüllt voraus und
-wollen nur Modelle mit eindimensionalem Parameterräumen $\Theta \subseteq \mathbb{R}$
-betrachten. Wir definieren zunächst die Begriffe der *Scorefunktion* und der
-*Fisher-Information* wie folgt.
+\clearpage
+
+:::{#def-fisher-regularitaetsbedingungen}
+## Fisher-Regularitätsbedingungen
+Ein parametrisches Produktmodell $\mathcal{M}$ mit eindimensionalem Parameter
+$\theta$ erfüllt die *Fisher-Regularitätsbedingungen*, wenn die folgenden
+sechs Bedingungen gelten.
+
+(1) Der Parameterraum $\Theta\subseteq\mathbb{R}$ ist offen.
+(2) Die Menge $\mathcal{D}:=\{x\in\mathcal{Y}\mid p_\theta(x)>0\}$, auf der die
+    gemeinsame WMF bzw. WDF positiv ist, ist für alle $\theta\in\Theta$
+    dieselbe.
+(3) Das Modell ist identifizierbar. Verschiedene Parameterwerte bestimmen
+    verschiedene Wahrscheinlichkeitsmaße.
+(4) Für jedes $x\in\mathcal{D}$ ist $p_\theta(x)$ als Funktion von $\theta$
+    zweimal stetig differenzierbar.
+(5) Bei der Berechnung der ersten und zweiten Ableitung der Summe bzw. des
+    Integrals von $p_\theta(x)$ über $\mathcal{D}$ dürfen wir die
+    Differentiation mit der Summation bzw. Integration vertauschen.
+(6) Die erwartete Fisher-Information ist für alle $\theta\in\Theta$ positiv.
+:::
+
+Für die Cramér-Rao-Ungleichung benötigen wir zusätzlich eine Voraussetzung zur
+Differentiation des Erwartungswerts des betrachteten Schätzers. Wir formulieren
+sie im zugehörigen Theorem.
 
 :::{#def-scorefunktion-und-fisher-information}
 ## Scorefunktion und Fisher-Information
+Es sei $\ell$ die Log-Likelihood-Funktion für eine Datenrealisierung
+$x=(x_1,\ldots,x_n)\in\mathcal{D}$.
 
-$y = (y_1,...,y_n)$ sei die Stichprobe eines parametrischen
-Produktmodells mit eindimensionalem Parameter $\theta \in \Theta \subseteq \mathbb{R}$
-und $\ell$ sei die zugehörige Log-Likelihood-Funktion. Dann gelten:
-
-* Die erste Ableitung von $\ell$ wird *Scorefunktion der Stichprobe*
-genannt und wird mit
+* Die *Scorefunktion der Stichprobe* ist die erste Ableitung der
+  Log-Likelihood-Funktion
 \begin{equation}
-S(\theta) := \frac{d}{d\theta}\ell(\theta)
+S_n := \frac{d}{d\theta}\ell(\theta).
 \end{equation}
-bezeichnet. Für $n = 1$ schreiben wir $S(\theta) := S_1(\theta)$ und nennen
-$S(\theta)$ *Scorefunktion einer Zufallsvariable*.
-* Die negative zweite Ableitung von $\ell$ wird *Fisher-Information der Stichprobe*
-genannt und mit
+* Die *Fisher-Information der Stichprobe* ist die negative zweite Ableitung der
+  Log-Likelihood-Funktion
 \begin{equation}
-I(\theta) := -\frac{d^2}{d\theta^2}\ell(\theta)
+I_n := -\frac{d^2}{d\theta^2}\ell(\theta).
 \end{equation}
-bezeichnet. Für $n  = 1$ schreiben wir $I(\theta) := I_1(\theta)$ und
-nennen $I(\theta)$ die *Fisher-Information einer Zufallsvariable*.
+Die Beiträge der $i$-ten Beobachtung zur Scorefunktion und zur
+Fisher-Information bezeichnen wir mit $S_{1,i}$ und $I_{1,i}$.
 :::
 
-Da Likelihood- und Log-Likelihood-Funktionen von der Realisierung einer Stichprobe
-abhängen, sind sie vor dem Hintergrund eines Frequentistischen Inferenzmodells
-zufällige Funktionen. Da die Fisher-Information als Funktion der Log-Likelihood-Funktion
-damit auch eine Zufallsvariable ist, muss man zwischen den *beobachteten* und
-den *erwarteten* Werten der Fisher-Information unterscheiden.
+Für eine gegebene Datenrealisierung $x$ sind $S_n$ und $I_n$ Funktionen des
+Parameters $\theta$. Ersetzen wir $x$ durch die Stichprobe $y$, so sind $S_n$
+und $I_n$ für jedes feste $\theta$ Zufallsvariablen.
 
 :::{#def-beobachtete-und-erwartete-fisher-information}
 ## Beobachtete und erwartete Fisher-Information
+Es sei $x$ eine Realisierung der Stichprobe $y$.
 
-$y = (y_1,...,y_n)$ sei die Stichprobe eines parametrischen
-Produktmodells mit eindimensionalem Parameter $\theta \in \Theta \subseteq \mathbb{R}$,
-$\ell$ sei die zugehörige Log-Likelihood-Funktion und $\hat{\theta}^{\mbox{\tiny ML}}$
-sei ein Maximum-Likelihood-Schätzer von $\theta$. Dann gelten:
-
-* Die *beobachtete Fisher-Information der Stichprobe* ist definiert als
+* Die für $x$ berechnete Fisher-Information $I_n$ heißt *beobachtete
+  Fisher-Information*. Häufig wertet man sie am Maximum-Likelihood-Schätzwert
+  $\hat{\theta}_{\mbox{\tiny ML}}(x)$ aus, sofern dieser existiert und im
+  Inneren des Parameterraums liegt. Dann gilt
 \begin{equation}
-I\left(\hat{\theta}^{\mbox{\tiny ML}}\right)
-:= -\frac{d^2}{d\theta^2}\ell\left(\hat{\theta}^{\mbox{\tiny ML}}\right),
+\left.I_n\right|_{\theta=\hat{\theta}_{\mbox{\tiny ML}}(x)}
+= -\left.\frac{d^2}{d\theta^2}\ell(\theta)
+  \right|_{\theta=\hat{\theta}_{\mbox{\tiny ML}}(x)}.
 \end{equation}
-die beobachtete Fisher-Information der Stichprobe ist also die Fisher-Information
-an der Stelle des Maximum-Likelihood-Schätzers $\hat{\theta}^{\mbox{\tiny ML}}$.
-* Die *erwartete Fisher-Information der Stichprobe* ist definiert als
+* Die *erwartete Fisher-Information* ist der Erwartungswert der
+  Fisher-Information über die möglichen Realisierungen von $y$ unter
+  $\mathbb{P}_\theta$
 \begin{equation}
-J(\theta) := \mathbb{E}_\theta(I(\theta)).
+J_n := \mathbb{E}_\theta(I_n).
 \end{equation}
-Für $n = 1$ schreiben wir $J(\theta) := J_1(\theta)$ und nennen $J(\theta)$ die
-\textit{erwartete Fisher-Information einer Zufallsvariable.}
+Da die Stichprobenvariablen identisch verteilt sind, ist die erwartete
+Fisher-Information $J_1$ für jede einzelne Beobachtung dieselbe.
 :::
 
-Bevor wir diese Begrifflichkeiten anhand des Bernoullimodells
-(@thm-scorefunktion-und-fisher-informationen-des-bernoullimodells) und des
-Normalverteilungsmodells
-(@thm-scorefunktion-und-fisher-informationen-des-normalverteilungsmodells-bei-bekanntem-erwartungswertparameter
+Bevor wir die Scorefunktion und die Fisher-Information für das Bernoullimodell
+(@thm-scorefunktion-und-fisher-informationen-des-bernoullimodells) und das
+Normalverteilungsmodell
+(@thm-scorefunktion-und-fisher-informationen-des-normalverteilungsmodells-bei-bekanntem-varianzparameter
 und
-@thm-scorefunktion-und-fisher-informationen-des-normalverteilungsmodells-bei-bekanntem-varianzparameter)
-verdeutlichen wollen, führen wir mit der *Additivität der Fisher-Information* bei
-parametrischen Produktmodellen (@thm-additivität-der-fisher-information) und dem
-Erwartungswert und der Varianz der Scorefunktion (@thm-erwartungswert-und-varianz-der-scorefunktion)
-noch wichtige Eigenschaften der genannten Begriffe ein, die die folgende Diskussion
-vereinfachen.
-
+@thm-scorefunktion-und-fisher-informationen-des-normalverteilungsmodells-bei-bekanntem-erwartungswertparameter)
+berechnen, betrachten wir zwei allgemeine Eigenschaften.
 
 :::{#thm-additivität-der-fisher-information}
 ## Additivität der Fisher-Information
-
-$y = (y_1,...,y_n)$ sei die Stichprobe eines parametrischen
-Produktmodells mit Parameter $\theta \in \Theta \subseteq \mathbb{R}$,
-$\ell$ sei die zugehörige Log-Likelihood-Funktion und $I(\theta)$ und
-$J(\theta)$ seien die Fisher-Information und die erwartete Fisher-Information
-der Stichprobe, respektive. Dann gilt
+Für ein parametrisches Produktmodell mit Stichprobenumfang $n$ gilt
 \begin{equation}
-I(\theta) = nI_1(\theta) \mbox{ und } J(\theta) = nJ_1(\theta).
+I_n = \sum_{i=1}^n I_{1,i}
+\quad\text{und}\quad
+J_n = nJ_1.
 \end{equation}
 :::
 
 :::{.proof}
-Wir zeigen das Resultat für die erwartete Fisher-Information, das Resultat für
-die beobachtete Fisher-Information gilt dann implizit. Mit der Linearität von Ableitungen und
-Erwartungswerten gilt
-\begin{align}
-\begin{split}
-J(\theta)
-& = \mathbb{E}_\theta\left(-\frac{d^2}{d\theta^2} \ell(\theta)\right) \\
-& = \mathbb{E}_\theta\left(-\frac{d^2}{d\theta^2} \ln \left(\prod_{i=1}^n p_\theta(y_i)\right)\right) \\
-& = \mathbb{E}_\theta\left(-\frac{d^2}{d\theta^2} \sum_{i=1}^n \ln p_\theta(y_i)\right) \\
-& = \mathbb{E}_\theta\left(-\frac{d^2}{d\theta^2} \sum_{i=1}^n \ln p_\theta(y_1)\right) \\
-& = \mathbb{E}_\theta\left(-\frac{d^2}{d\theta^2} \ell_1(\theta)n\right) \\
-& = n \mathbb{E}_\theta\left(-\frac{d^2}{d\theta^2}\ell_1(\theta))\right) \\
-& = n J(\theta).
-\end{split}
-\end{align}
+Die Log-Likelihood-Funktion der Stichprobe ist die Summe der
+Log-Likelihood-Funktionen der einzelnen Beobachtungen. Damit gilt
+\begin{equation}
+I_n
+= -\frac{d^2}{d\theta^2}\sum_{i=1}^n \ln p_\theta(x_i)
+= \sum_{i=1}^n\left(-\frac{d^2}{d\theta^2}\ln p_\theta(x_i)\right)
+= \sum_{i=1}^n I_{1,i}.
+\end{equation}
+Die Zufallsvariablen $I_{1,i}$ haben alle denselben Erwartungswert $J_1$.
+Mit der Linearität des Erwartungswerts folgt
+\begin{equation}
+J_n
+= \mathbb{E}_\theta\left(\sum_{i=1}^n I_{1,i}\right)
+= \sum_{i=1}^n\mathbb{E}_\theta(I_{1,i})
+= \sum_{i=1}^n J_1 = nJ_1.
+\end{equation}
 :::
 
-Nach @thm-additivität-der-fisher-information genügt es zur Berechnung der beobachteten
-oder erwarteten Fisher-Information einer Stichprobe bei parametrischen Produktmodellen
-also, die beobachtete oder erwartete Fisher-Information einer der Zufallsvariablen der
-Stichprobe zu berechnen. Weitere Vereinfachungen in der Bestimmung von Fisher-Informationen
-und der Begründung der Cramér-Rao-Ungleichung ergeben sich durch die im folgenden
-Theorem formulierten Identitäten.
+Nach @thm-additivität-der-fisher-information genügt es also, die erwartete
+Fisher-Information einer einzelnen Beobachtung zu berechnen und mit $n$ zu
+multiplizieren. Die beobachteten Beiträge können dagegen von Beobachtung zu
+Beobachtung verschieden sein.
 
 :::{#thm-erwartungswert-und-varianz-der-scorefunktion}
 ## Erwartungswert und Varianz der Scorefunktion
-
-Der Erwartungswert der Scorefunktion einer Zufallsvariable ist
+Unter den Voraussetzungen von @def-fisher-regularitaetsbedingungen gilt für
+die Scorefunktion der Stichprobe
 \begin{equation}
-\mathbb{E}_\theta(S(\theta)) = 0
+\mathbb{E}_\theta(S_n)=0
+\quad\text{und}\quad
+\mathbb{V}_\theta(S_n)=J_n.
 \end{equation}
-und die Varianz der Scorefunktion einer Zufallsvariable ist
+Für den Beitrag der $i$-ten Stichprobenvariablen gilt entsprechend
 \begin{equation}
-\mathbb{V}_\theta(S(\theta)) = J(\theta).
+\mathbb{E}_\theta(S_{1,i})=0
+\quad\text{und}\quad
+\mathbb{V}_\theta(S_{1,i})=J_1.
 \end{equation}
 :::
 
 :::{.proof}
-
-Wir betrachten nur den Fall, dass $p_\theta$ eine WDF ist und zeigen zunächst,
-dass $\mathbb{E}_\theta(S(\theta)) = 0$ ist.
-\begin{align}
-\begin{split}
-\mathbb{E}_\theta(S(\theta))
-& = \int S(\theta)p_\theta(x) \,dx \\
-& = \int \frac{d}{d\theta}\ell(\theta)p_\theta(x) \,dx \\
-& = \int \frac{d}{d\theta} \ln L(\theta) p_\theta(x) \,dx \\
-& = \int \frac{1}{L(\theta)}\frac{d}{d\theta}L(\theta) p_\theta(x) \,dx  \\
-& = \int \frac{1}{p_\theta(x)}\frac{d}{d\theta}L(\theta) p_\theta(x) \,dx  \\
-& = \int \frac{d}{d\theta}L(\theta) \,dx  \\
-& = \frac{d}{d\theta} \int p_\theta(x)\,dx \\
-& = \frac{d}{d\theta} 1 \\
-& = 0.
-\end{split}
-\end{align}
-Mit der Definition der Varianz folgt dann sofort, dass
-$\mathbb{V}_\theta(S(\theta)) = \mathbb{E}_\theta(S(\theta)^2)$ ist. Als
-Nächstes zeigen wir, dass $J(\theta) =  \mathbb{E}_\theta(S(\theta)^2)$
-und deshalb $\mathbb{V}_\theta(S(\theta)) = J(\theta)$ ist.
-\begin{align}
-\begin{split}
-J(\theta)
-& = \mathbb{E}_\theta\left(-\frac{d^2}{d\theta^2} \ln L(\theta)\right) \\
-& = \mathbb{E}_\theta\left(-\frac{d}{d\theta} \frac{\frac{d}{d\theta}L(\theta)}{L(\theta)}\right) \\
-& = \mathbb{E}_\theta\left(-\frac{\frac{d^2}{d\theta^2} L(\theta) L(\theta) - \frac{d}{d\theta}L(\theta)\frac{d}{d\theta}L(\theta)}{L(\theta)L(\theta)}\right) \\
-& = - \mathbb{E}_\theta\left(\frac{\frac{d^2}{d\theta^2} L(\theta)}{L(\theta)}\right) +
-\mathbb{E}_\theta\left(\frac{\left(\frac{d}{d\theta}L(\theta)\right)^2}{(L(\theta))^2}\right) \\
-& = - \int \frac{\frac{d^2}{d\theta^2} L(\theta)}{L(\theta)} p_\theta(x) \,dx +
-      \int \frac{\left(\frac{d}{d\theta}L(\theta)\right)^2}{(L(\theta))^2} p_\theta(x) \,dx \\
-& = - \frac{d^2}{d\theta^2} \int p_\theta(x) \,dx +
-      \int \left(\frac{1}{L(\theta)}\frac{d}{d\theta}L(\theta)\right)^2 p_\theta(x) \,dx \\
-& = - \frac{d^2}{d\theta^2} 1 +
-\int \left(\frac{d}{d\theta} \ln L(\theta) \right)^2 p_\theta(x) \,dx \\
-& = \mathbb{E}_\theta\left(S(\theta)^2\right).
-\end{split}
-\end{align}
+Wir führen den Beweis für die gemeinsame WDF $p_\theta$ der Stichprobe. Im
+diskreten Fall treten an die Stelle der Integrale Summen über $\mathcal{D}$. Mit
+$p_\theta'(x)$ und $p_\theta''(x)$ bezeichnen wir die erste und zweite Ableitung
+von $p_\theta(x)$ nach $\theta$. Für $x\in\mathcal{D}$ gilt
+\begin{equation}
+S_n=\frac{d}{d\theta}\ln p_\theta(x)
+=\frac{p_\theta'(x)}{p_\theta(x)}.
+\end{equation}
+Mit Bedingung (5) aus @def-fisher-regularitaetsbedingungen ergibt sich
+\begin{equation}
+\mathbb{E}_\theta(S_n)
+=\int_{\mathcal{D}}\frac{p_\theta'(x)}{p_\theta(x)}p_\theta(x)\,dx
+=\int_{\mathcal{D}}p_\theta'(x)\,dx
+=\frac{d}{d\theta}\int_{\mathcal{D}}p_\theta(x)\,dx
+=\frac{d}{d\theta}1=0.
+\end{equation}
+Erneutes Ableiten und die Quotientenregel liefern
+\begin{equation}
+I_n
+=-\frac{d}{d\theta}\frac{p_\theta'(x)}{p_\theta(x)}
+=-\frac{p_\theta''(x)}{p_\theta(x)}
++\left(\frac{p_\theta'(x)}{p_\theta(x)}\right)^2.
+\end{equation}
+Für die erwartete Fisher-Information folgt damit
+\begin{equation}
+J_n
+=-\int_{\mathcal{D}}p_\theta''(x)\,dx
+  +\mathbb{E}_\theta(S_n^2)
+=-\frac{d^2}{d\theta^2}\int_{\mathcal{D}}p_\theta(x)\,dx
+  +\mathbb{E}_\theta(S_n^2)
+=\mathbb{E}_\theta(S_n^2)
+=\mathbb{V}_\theta(S_n).
+\end{equation}
+Die letzte Gleichheit folgt aus dem bereits gezeigten Erwartungswert von null.
+Für $n=1$ ergeben sich die Aussagen für eine einzelne Beobachtung.
 :::
 
-Der Erwartungswert der Ableitung der Log-Likelihood-Funktion ist also immer Null und
-die erwartete Fisher-Information ist immer gleich der Varianz der Scorefunktion.
-Wir wollen die Scorefunktion und die verschiedenen Formen der Fisher-Information
-nun für die uns vertrauten Frequentistischen Inferenzmodelle konkret berechnen.
-Nachfolgendes Theorem fasst zunächst die Ergebnisse für das Bernoullimodell zusammen.
+Wir wenden diese Resultate zunächst auf das Bernoullimodell an. Für die
+Differentiation beschränken wir uns auf das Innere $]0,1[$ des in
+@exm-bernoullimodell eingeführten Parameterraums $[0,1]$.
 
 :::{#thm-scorefunktion-und-fisher-informationen-des-bernoullimodells}
 ## Scorefunktion und Fisher-Informationen des Bernoullimodells
-Es sei $y = (y_1,...,y_n)$ die Stichprobe eines Bernoullimodells mit
-Parameter $\mu \in ]0,1[$. Dann gelten:
-
-* Die Scorefunktion der Stichprobe ist
+Es sei $y$ die Stichprobe eines Bernoullimodells und $\mu\in ]0,1[$. Für eine
+Datenrealisierung $x$ gilt
 \begin{equation}
-S : ]0,1[ \to \mathbb{R}, \mu \mapsto S(\mu) := \frac{1}{\mu}\sum_{i=1}^n y_i  -  \frac{1}{1-\mu} \left(n - \sum_{i=1}^n y_i \right).
+\begin{aligned}
+S_n&=\frac{\sum_{i=1}^n x_i}{\mu}
+-\frac{n-\sum_{i=1}^n x_i}{1-\mu},\\
+I_n&=\frac{\sum_{i=1}^n x_i}{\mu^2}
++\frac{n-\sum_{i=1}^n x_i}{(1-\mu)^2}.
+\end{aligned}
 \end{equation}
-* Die Fisher-Information der Stichprobe ist
+Für die erwartete Fisher-Information gilt
 \begin{equation}
-I : ]0,1[ \to \mathbb{R}, \mu \mapsto I(\mu) := I(\mu) =  \frac{ny}{\mu^2} + \frac{n(1 - y)}{1-\mu}^{2}.
+J_n=\frac{n}{\mu(1-\mu)}.
 \end{equation}
-* Die beobachtete Fisher-Information der Stichprobe ist
+Für $0<\sum_{i=1}^n x_i<n$ ergibt sich am Maximum-Likelihood-Schätzwert
+$\hat{\mu}_{\mbox{\tiny ML}}(x)=\frac{1}{n}\sum_{i=1}^n x_i$ die beobachtete
+Fisher-Information
 \begin{equation}
-I: ]0,1[ \to \mathbb{R}, \hat{\mu}^{\mbox{\tiny ML}} \mapsto
-I\left(\hat{\mu}^{\mbox{\tiny ML}}\right)
-:= \frac{ny}{\hat{\mu}_{n}^{{\mbox{\tiny ML}}^2}} + \frac{n(1 - y)}{1-\hat{\mu}^{\mbox{\tiny ML}}}.
-\end{equation}
-* Die erwartete Fisher-Information der Stichprobe ist
-\begin{equation}
-J: ]0,1[ \to \mathbb{R}, \mu \mapsto J(\mu)
-:= \frac{n}{\mu(1-\mu)}.
+\left.I_n\right|_{\mu=\hat{\mu}_{\mbox{\tiny ML}}(x)}
+=\frac{n}{\hat{\mu}_{\mbox{\tiny ML}}(x)(1-\hat{\mu}_{\mbox{\tiny ML}}(x))}.
 \end{equation}
 :::
 
 :::{.proof}
-Die Scorefunktion wurde bereits im Kontext der Maximum-Likelihood-Schätzung von
-$\mu$ hergeleitet. Wir betrachten die Fisher-Information einer einzelnen
-Bernoulli-Zufallsvariable $y$.
-\begin{align}
-\begin{split}
-I(\mu)
-& := -\frac{d^2}{d\mu^2} \ell_1(\mu) 															                            \\
-&  = -\frac{d^2}{d\mu^2} \ln p_\mu(y) 														                                \\
-&  = -\frac{d^2}{d\mu^2}\left(y \ln \mu + (1 - y) \ln (1-\mu)\right)							                            \\
-&  = -\frac{\partial}{\partial{\mu}}\left(\frac{\partial}{\partial{\mu}}\left(y \ln \mu + (1 - y) \ln (1-\mu)\right)\right)	\\
-&  = -\frac{\partial}{\partial{\mu}}\left(\frac{y}{\mu} + \frac{(1 - y)}{1-\mu}\right) 						                \\
-&  = -\left(-\frac{y}{\mu^2} - \frac{(1 - y)}{1-\mu}^{2}\right) 								                            \\
-&  =  \frac{y}{\mu^2} + \frac{(1 - y)}{1-\mu}^{2}. 											                                \\
-\end{split}
-\end{align}
-Damit ergibt sich die erwartete Fisher-Information der Zufallsvariable $y$ als
-\begin{align}
-\begin{split}
-J(\mu)
-& = \mathbb{E}_\mu(I(\mu)) 																	\\
-& = \mathbb{E}_\mu \left(\frac{y}{\mu^2} + \frac{(1 - y)}{1-\mu}^{2} \right) 			\\
-& = \frac{\mathbb{E}_\mu(y)}{\mu^2} + \frac{(1 - \mathbb{E}_\mu(y))}{1-\mu}^{2} 		\\
-& = \frac{\mu}{\mu^2} + \frac{(1 - \mu)}{1-\mu}^{2} 										\\
-& = \frac{1}{\mu(1-\mu)}. 																	\\
-\end{split}
-\end{align}
-Mit der Additivitätseigenschaft der Fisher-Information und der Definition der
-beobachteten Fisher-Information ergibt sich dann sofort
+Im Beweis von @thm-maximum-likelihood-schaetzer-des-bernoullimodells haben wir
+für $0<\sum_{i=1}^n x_i<n$ die erste Ableitung der Log-Likelihood-Funktion
+bestimmt. Für eine einzelne Beobachtung $x_i$ gilt
 \begin{equation}
-I(\mu)
-=  \frac{ny}{\mu^2} + \frac{n(1 - y)}{1-\mu}^{2}
-\mbox{ und }
-J(\mu) = \frac{n}{\mu(1-\mu)}.
+\begin{aligned}
+S_{1,i}
+&=\frac{d}{d\mu}\left(x_i\ln\mu+(1-x_i)\ln(1-\mu)\right)
+=\frac{x_i}{\mu}-\frac{1-x_i}{1-\mu},\\
+I_{1,i}
+&=-\frac{d}{d\mu}\left(\frac{x_i}{\mu}-\frac{1-x_i}{1-\mu}\right)
+=\frac{x_i}{\mu^2}+\frac{1-x_i}{(1-\mu)^2}.
+\end{aligned}
 \end{equation}
+Summieren über die $n$ Beobachtungen ergibt die angegebenen Ausdrücke für
+$S_n$ und $I_n$. Mit $\mathbb{E}_\mu(y_i)=\mu$ folgt
+\begin{equation}
+J_1
+=\frac{\mathbb{E}_\mu(y_i)}{\mu^2}
++\frac{1-\mathbb{E}_\mu(y_i)}{(1-\mu)^2}
+=\frac{1}{\mu}+\frac{1}{1-\mu}
+=\frac{1}{\mu(1-\mu)}.
+\end{equation}
+Nach @thm-additivität-der-fisher-information ist $J_n=nJ_1$. Für
+$0<\sum_{i=1}^n x_i<n$ setzen wir den Maximum-Likelihood-Schätzwert
+$\hat{\mu}_{\mbox{\tiny ML}}(x)=\frac{1}{n}\sum_{i=1}^n x_i$ in die
+beobachtete Fisher-Information ein. Mit
+$\sum_{i=1}^n x_i=n\hat{\mu}_{\mbox{\tiny ML}}(x)$ erhalten wir
+\begin{equation}
+\left.I_n\right|_{\mu=\hat{\mu}_{\mbox{\tiny ML}}(x)}
+=\frac{n}{\hat{\mu}_{\mbox{\tiny ML}}(x)}
++\frac{n}{1-\hat{\mu}_{\mbox{\tiny ML}}(x)}
+=\frac{n}{\hat{\mu}_{\mbox{\tiny ML}}(x)(1-\hat{\mu}_{\mbox{\tiny ML}}(x))}.
+\end{equation}
+Bei ausschließlich beobachteten Nullen oder Einsen liegt der Schätzwert des
+Modells mit Parameterraum $[0,1]$ am Rand. Die letzte Formel ist dort nicht
+anwendbar.
 :::
 
-Die Scorefunktion und die Fisher-Informationen des Normalverteilungsmodells betrachten
-wir lediglich unter der zusätzlichen Annahme eines bekannten Varianzparameters
-(@thm-scorefunktion-und-fisher-informationen-des-normalverteilungsmodells-bei-bekanntem-varianzparameter)
-bzw. eines bekannten Erwartungswertparameters (@thm-scorefunktion-und-fisher-informationen-des-normalverteilungsmodells-bei-bekanntem-erwartungswertparameter)
+Im Normalverteilungsmodell betrachten wir jeweils einen der beiden Parameter als
+bekannt. So können wir die bisherigen Resultate für einen eindimensionalen
+Parameter direkt anwenden.
 
 :::{#thm-scorefunktion-und-fisher-informationen-des-normalverteilungsmodells-bei-bekanntem-varianzparameter}
 ## Scorefunktion und Fisher-Informationen des Normalverteilungsmodells bei bekanntem Varianzparameter
-
-$y = (y_1,...,y_n)$ sei die Stichprobe eines Normalverteilungsmodells
-und der Varianzparameter $\sigma^2$ sei als bekannt vorausgesetzt. Dann gelten:
-
-* Die Scorefunktion der Stichprobe ist
+Es sei $y$ die Stichprobe eines Normalverteilungsmodells mit bekanntem
+Varianzparameter $\sigma^2>0$. Für $\mu\in\mathbb{R}$ gilt
 \begin{equation}
-S: \mathbb{R} \to \mathbb{R}, \mu \mapsto S(\mu) := \frac{1}{\sigma^2}\sum_{i=1}^n(y_i-\mu).
+S_n=\frac{1}{\sigma^2}\sum_{i=1}^n(x_i-\mu)
+\quad\text{und}\quad
+I_n=\frac{n}{\sigma^2}.
 \end{equation}
-* Die Fisher-Information der Stichprobe ist
+Die beobachtete Fisher-Information am Maximum-Likelihood-Schätzwert und die
+erwartete Fisher-Information stimmen überein. Es gilt
 \begin{equation}
-I: \mathbb{R} \to \mathbb{R}, \mu \mapsto I(\mu) := \frac{n}{\sigma^2}.
-\end{equation}
-* Die beobachtete Fisher-Information der Stichprobe ist
-\begin{equation}
-I(\hat{\mu}^{\mbox{\tiny ML}}_n) = \frac{n}{\sigma^2}.
-\end{equation}
-* Die erwartete Fisher-Information der Stichprobe ist
-\begin{equation}
-J : \mathbb{R} \to \mathbb{R}, \mu \mapsto J(\mu) := \frac{n}{\sigma^2}.
+\left.I_n\right|_{\mu=\hat{\mu}_{\mbox{\tiny ML}}(x)}
+=J_n=\frac{n}{\sigma^2}.
 \end{equation}
 :::
 
 :::{.proof}
-Wir erinnern uns, dass die Log-Likelihood-Funktion eines Normalverteilungsmodells
-bei bekanntem Varianzparameter $\sigma^2$ durch
+Bei bekanntem Varianzparameter $\sigma^2$ ist die Log-Likelihood-Funktion
+gegeben durch
 \begin{equation}
-\ell: \mathbb{R} \to \mathbb{R},
-\mu \mapsto \ell(\mu)
-:= -\frac{n}{2} \ln 2\pi - \frac{n}{2} \ln \sigma^2 - \frac{1}{2\sigma^2}\sum_{i=1}^n(y_i-\mu)^2
+\ell(\mu)=-\frac{n}{2}\ln(2\pi)-\frac{n}{2}\ln\sigma^2
+-\frac{1}{2\sigma^2}\sum_{i=1}^n(x_i-\mu)^2.
 \end{equation}
-gegeben ist. Damit ergibt sich die Scorefunktion als
-\begin{align}
-\begin{split}
-S(\mu)
-= \frac{\partial}{\partial{\mu}}\ell(\mu)
-= \frac{1}{\sigma^2}\sum_{i=1}^n(y_i-\mu)
-\end{split}
-\end{align}
-Die Fisher-Information der Stichprobe ergibt sich als
-\begin{align}
-\begin{split}
-I(\mu)
-= -\frac{d^2}{d\mu^2}\ell(\mu)
-= -\frac{\partial}{\partial{\mu}}S(\mu)
-= -\frac{1}{\sigma^2}\frac{\partial}{\partial{\mu}}\left(\sum_{i=1}^n y_i -  n\mu \right)
-= \frac{n}{\sigma^2}.
-\end{split}
-\end{align}
-Die beobachtete Fisher-Information ist die Fisher-Information an der Stelle des
-Maximum-Likelihood-Schätzers $\hat{\mu}^{\mbox{\tiny ML}}_n$. Die erwartete
-Fisher-Information schließlich ergibt sich als
-\begin{align}
-\begin{split}
-J(\mu)
-= \mathbb{E}_\mu(I(\mu))
-= \mathbb{E}_\mu\left(\frac{n}{\sigma^2}\right)
-= \frac{n}{\sigma^2}.
-\end{split}
-\end{align}
+Durch Ableiten nach $\mu$ ergibt sich
+\begin{equation}
+S_n=\frac{d}{d\mu}\ell(\mu)
+=\frac{1}{\sigma^2}\sum_{i=1}^n(x_i-\mu).
+\end{equation}
+Erneutes Ableiten und der Vorzeichenwechsel liefern
+\begin{equation}
+I_n=-\frac{d}{d\mu}S_n
+=-\frac{1}{\sigma^2}\frac{d}{d\mu}\left(\sum_{i=1}^n x_i-n\mu\right)
+=\frac{n}{\sigma^2}.
+\end{equation}
+Dieser Wert hängt weder von $\mu$ noch von $x$ ab. Er bleibt daher beim
+Einsetzen von $\hat{\mu}_{\mbox{\tiny ML}}(x)=\bar{x}$ und bei der Bildung des
+Erwartungswerts unverändert.
 :::
 
 :::{#thm-scorefunktion-und-fisher-informationen-des-normalverteilungsmodells-bei-bekanntem-erwartungswertparameter}
 ## Scorefunktion und Fisher-Informationen des Normalverteilungsmodells bei bekanntem Erwartungswertparameter
-
-$y = (y_1,...,y_n)$ sei die Stichprobe eines Normalverteilungsmodells
-und der Varianzparameter $\sigma^2$ sei als bekannt vorausgesetzt. Dann gelten:
-
-* Die Scorefunktion der Stichprobe ist gegeben durch
+Es sei $y$ die Stichprobe eines Normalverteilungsmodells mit bekanntem
+Erwartungswertparameter $\mu$. Für $\sigma^2>0$ gilt
 \begin{equation}
-S: \mathbb{R}_{>0} \to \mathbb{R}, \sigma^2 \mapsto S(\sigma^2) := - \frac{n}{2 \sigma^2} + \frac{1}{2\sigma^4}\sum_{i=1}^n(y_i-\mu)^2
+\begin{aligned}
+S_n&=-\frac{n}{2\sigma^2}
++\frac{1}{2\sigma^4}\sum_{i=1}^n(x_i-\mu)^2,\\
+I_n&=\frac{1}{\sigma^6}\sum_{i=1}^n(x_i-\mu)^2
+-\frac{n}{2\sigma^4}.
+\end{aligned}
 \end{equation}
-* Die Fisher-Information der Stichprobe ist gegeben durch
+Weicht mindestens ein Datenwert von $\mu$ ab, so ist der
+Maximum-Likelihood-Schätzwert für $\sigma^2$ gegeben durch
 \begin{equation}
-I: \mathbb{R}_{>0} \to \mathbb{R}, \sigma^2 \mapsto I(\sigma^2) :=
-\frac{1}{\sigma^6}\sum_{i=1}^n (y_i - \mu)^2 - \frac{n}{2\sigma^4}
+\hat{\sigma}_{\mbox{\tiny ML}}^2(x)
+=\frac{1}{n}\sum_{i=1}^n(x_i-\mu)^2.
 \end{equation}
-* Die beobachtete Fisher-Information der Stichprobe ist gegeben durch
+Für die beobachtete Fisher-Information an dieser Stelle und die erwartete
+Fisher-Information gilt
 \begin{equation}
-I(\hat{\sigma}^{2\,\mbox{\tiny ML}}_n) =  \frac{n}{2\hat{\sigma}_{\mbox{\tiny ML}}^4}
-\end{equation}
-* Die erwartete Fisher-Information der Stichprobe ist gegeben durch
-\begin{equation}
-J: \mathbb{R}_{>0} \to \mathbb{R}, \sigma^2 \mapsto J(\sigma^2) := \frac{n}{2\sigma^4}.
+\left.I_n\right|_{\sigma^2=\hat{\sigma}_{\mbox{\tiny ML}}^2(x)}
+=\frac{n}{2\left(\hat{\sigma}_{\mbox{\tiny ML}}^2(x)\right)^2}
+\quad\text{und}\quad
+J_n=\frac{n}{2\sigma^4}.
 \end{equation}
 :::
 
 :::{.proof}
-Wir erinnern uns, dass die Log-Likelihood-Funktion der Stichprobe eines Normalverteilungsmodells
-bei bekanntem Erwartungswertparameter $\mu$ durch
+Bei bekanntem Erwartungswertparameter $\mu$ ist die Log-Likelihood-Funktion
+gegeben durch
 \begin{equation}
-\ell: \mathbb{R}_{>0} \to \mathbb{R},
-\sigma^2 \mapsto \ell(\sigma^2)
-:= -\frac{n}{2} \ln 2\pi - \frac{n}{2} \ln \sigma^2  - \frac{1}{2\sigma^2}\sum_{i=1}^n(y_i-\mu)^2.
+\ell(\sigma^2)=-\frac{n}{2}\ln(2\pi)-\frac{n}{2}\ln\sigma^2
+-\frac{1}{2\sigma^2}\sum_{i=1}^n(x_i-\mu)^2.
 \end{equation}
-gegeben ist. Die Scorefunktion ergibt sich also als
-\begin{align}
-\begin{split}
-S(\sigma^2)
- = \frac{\partial}{\partial\sigma^2}\ell(\sigma^2)
- = - \frac{n}{2 \sigma^2} + \frac{1}{2\sigma^4}\sum_{i=1}^n(y_i-\mu)^2.
-\end{split}
-\end{align}
-Die Fisher-Information der Stichprobe ergibt sich als
-\begin{align}
-\begin{split}
-I(\sigma^2)
-& = -\frac{\partial}{\partial\sigma^2}S(\sigma^2) \\
-& = - \frac{\partial}{\partial\sigma^2}\left(\frac{n}{2\sigma^4} - \frac{1}{\sigma^6}\sum_{i=1}^n (y_i - \mu)^2\right) \\
-& = \frac{1}{\sigma^6}\sum_{i=1}^n (y_i - \mu)^2 - \frac{n}{2\sigma^4}.
-\end{split}
-\end{align}
-Die beobachtete Fisher-Information ist die Fisher-Information an der Stelle des
-Maximum-Likelihood-Schätzers $\hat{\sigma}^{2^{\mbox{\tiny ML}}}$,
-\begin{align}
-\begin{split}
-I(\hat{\sigma}^{2\,\mbox{\tiny ML}}_n)
-& =   \frac{\sum_{i=1}^n (y_i - \mu)^2}{\left(\hat{\sigma}^{2\,\mbox{\tiny ML}}_n \right)^3} -
-      \frac{n}{2\left(\hat{\sigma}^{2\,\mbox{\tiny ML}}_n \right)^2} 									\\
-& =   \frac{\sum_{i=1}^n (y_i - \mu)^2}{\frac{1}{n^3}\left(\sum_{i=1}^n (y_i - \mu)^2 \right)^3} -
-      \frac{n}{2\left(\hat{\sigma}^{2\,\mbox{\tiny ML}}_n \right)^2}									\\
-& =   \frac{1}{\frac{1}{n^3}\left(\sum_{i=1}^n (y_i - \mu)^2 \right)^2} -
-	  \frac{n}{2\left(\hat{\sigma}^{2\,\mbox{\tiny ML}}_n \right)^2} 									\\
-& =   \frac{n}{\left(\hat{\sigma}^{2\,\mbox{\tiny ML}}_n \right)^2} -
-      \frac{n}{2\left(\hat{\sigma}^{2\,\mbox{\tiny ML}}_n \right)^2}   								\\
-& =  \frac{n}{2\left(\hat{\sigma}^{2\,\mbox{\tiny ML}}_n \right)^2}   									\\
-& =  \frac{n}{2\hat{\sigma}^{4\,\mbox{\tiny ML}}_n}.
-\end{split}
-\end{align}
-Die erwartete Fisher-Information ergibt sich schließlich als
-\begin{align}
-\begin{split}
-J(\sigma^2)
-& = \mathbb{E}_{\sigma^2}(I(\sigma^2))	\\
-& = \mathbb{E}_{\sigma^2}\left(\frac{1}{\sigma^6}\sum_{i=1}^n (y_i - \mu)^2  - \frac{n}{2\sigma^4}\right)	\\
-& = \frac{1}{\sigma^6}\sum_{i=1}^n \mathbb{E}_{\sigma^2}\left((y_i - \mu)^2 \right)   - \frac{n}{2\sigma^4}	\\
-& = \frac{1}{\sigma^6}\sum_{i=1}^n \sigma^2 - \frac{n}{2\sigma^4}	\\
-& = \frac{n\sigma^2}{\sigma^6} - \frac{n}{2\sigma^4}	\\
-& = \frac{n}{\sigma^4} - \frac{n}{2\sigma^4}	\\
-& = \frac{n}{2\sigma^4}. 	\\
-\end{split}
-\end{align}
+Wir leiten nach dem Varianzparameter $\sigma^2$ ab und erhalten
+\begin{equation}
+S_n
+=-\frac{n}{2\sigma^2}+\frac{1}{2\sigma^4}\sum_{i=1}^n(x_i-\mu)^2
+=\frac{\sum_{i=1}^n(x_i-\mu)^2-n\sigma^2}{2\sigma^4}.
+\end{equation}
+Für $\sum_{i=1}^n(x_i-\mu)^2>0$ wechselt diese Ableitung bei
+$\sigma^2=\frac{1}{n}\sum_{i=1}^n(x_i-\mu)^2$ von positiven zu negativen
+Werten. Damit ist $\frac{1}{n}\sum_{i=1}^n(x_i-\mu)^2$ der eindeutige
+Maximum-Likelihood-Schätzwert. Der Fall $\sum_{i=1}^n(x_i-\mu)^2=0$ tritt
+unter dem Modell mit Wahrscheinlichkeit null ein. Wie beim Modell mit
+unbekanntem Erwartungswertparameter ist die Likelihood-Funktion in diesem
+Fall nach oben unbeschränkt.
+
+Für die Fisher-Information ergibt sich
+\begin{equation}
+I_n
+=-\frac{d}{d\sigma^2}S_n
+=-\left(\frac{n}{2\sigma^4}-\frac{\sum_{i=1}^n(x_i-\mu)^2}{\sigma^6}\right)
+=\frac{\sum_{i=1}^n(x_i-\mu)^2}{\sigma^6}-\frac{n}{2\sigma^4}.
+\end{equation}
+Mit $\sum_{i=1}^n(x_i-\mu)^2=n\hat{\sigma}_{\mbox{\tiny ML}}^2(x)$ folgt
+\begin{equation}
+\left.I_n\right|_{\sigma^2=\hat{\sigma}_{\mbox{\tiny ML}}^2(x)}
+=\frac{n}{\left(\hat{\sigma}_{\mbox{\tiny ML}}^2(x)\right)^2}
+-\frac{n}{2\left(\hat{\sigma}_{\mbox{\tiny ML}}^2(x)\right)^2}
+=\frac{n}{2\left(\hat{\sigma}_{\mbox{\tiny ML}}^2(x)\right)^2}.
+\end{equation}
+Für die erwartete Fisher-Information nutzen wir
+$\mathbb{E}_{\sigma^2}((y_i-\mu)^2)=\sigma^2$. Damit gilt
+\begin{equation}
+J_n
+=\frac{\mathbb{E}_{\sigma^2}\left(\sum_{i=1}^n(y_i-\mu)^2\right)}{\sigma^6}
+-\frac{n}{2\sigma^4}
+=\frac{n\sigma^2}{\sigma^6}-\frac{n}{2\sigma^4}
+=\frac{n}{2\sigma^4}.
+\end{equation}
 :::
 
-Mit den oben diskutierten Eigenschaften der Scorefunktion können wir nun die
+Mit den Eigenschaften der Scorefunktion können wir nun die
 Cramér-Rao-Ungleichung formulieren und beweisen.
 
 :::{#thm-cramer-rao-ungleichung}
 ## Cramér-Rao-Ungleichung
-
-Gegeben sei ein Frequentistisches Inferenzmodell mit eindimensionalem Parameter
-$\theta \in \Theta \subseteq \mathbb{R}$, WMF oder WDF $p_\theta$ und $\hat{\tau}$
-sei ein erwartungstreuer Schätzer von $\tau(\theta)$. Dann gilt
+Es gelten die Fisher-Regularitätsbedingungen aus
+@def-fisher-regularitaetsbedingungen.
+$\tau:\Theta\to\mathbb{R}$ sei differenzierbar und $\hat{\tau}$ sei ein
+erwartungstreuer Schätzer für $\tau$. Bei der Berechnung der Ableitung von
+$\mathbb{E}_\theta(\hat{\tau}(y))$ dürfen Differentiation und Summation bzw.
+Integration vertauscht werden. Dann gilt für alle $\theta\in\Theta$
 \begin{equation}
-\mathbb{V}_\theta(\hat{\tau}) \ge \frac{\left(\frac{d}{d\theta}\tau(\theta)\right)^2}{J(\theta)}.
+\mathbb{V}_\theta(\hat{\tau})\geq\frac{\tau'(\theta)^2}{J_n}.
 \end{equation}
-Speziell gilt für einen Parameterschätzer mit $\tau(\theta) := \theta$ und somit
+Für einen erwartungstreuen Parameterschätzer $\hat{\theta}$ gilt wegen
+$\tau(\theta)=\theta$ und $\tau'(\theta)=1$ insbesondere
 \begin{equation}
-\hat{\tau} = \hat{\theta} \mbox{ und } \left(\frac{d}{d\theta}\tau(\theta)\right)^2 = 1,
+\mathbb{V}_\theta(\hat{\theta})\geq\frac{1}{J_n}.
 \end{equation}
-dass
-\begin{equation}
-\mathbb{V}_\theta(\hat{\theta}) \ge \frac{1}{J(\theta)}.
-\end{equation}
-Die rechte Seite obiger Ungleichungen wird dabei *Cramér-Rao-Schranke* genannt.
+Die rechte Seite der jeweiligen Ungleichung heißt *Cramér-Rao-Schranke*.
 :::
 
 :::{.proof}
-Wir halten zunächst fest, dass für die Zufallsvariablen $S(\theta)$ und $\hat{\tau}$
-mit der Korrelationsungleichung (@thm-korrelationsungleichung) und der Identität von
-$\mathbb{V}_\theta(S(\theta))$ und $J(\theta)$ (@thm-erwartungswert-und-varianz-der-scorefunktion)
-gilt, dass
+Wir wenden die Cauchy-Schwarz-Ungleichung (@thm-cauchy-schwarz-ungleichung) auf
+die zentrierten Zufallsvariablen $S_n$ und
+$\hat{\tau}(y)-\tau(\theta)$ an. Mit
+@thm-erwartungswert-und-varianz-der-scorefunktion ergibt sich
 \begin{equation}
-\frac{\mathbb{C}_\theta(S(\theta), \hat{\tau})^2}{\mathbb{V}_\theta(S(\theta))\mathbb{V}_\theta(\hat{\tau})}
-\le 1
-\Leftrightarrow \mathbb{V}_\theta(\hat{\tau})
-\ge \frac{\mathbb{C}_\theta(S(\theta),\hat{\tau})^2}{J(\theta)}.
+\begin{aligned}
+\mathbb{C}_\theta(S_n,\hat{\tau}(y))^2
+&\leq \mathbb{V}_\theta(S_n)\,\mathbb{V}_\theta(\hat{\tau})\\
+&= J_n\,\mathbb{V}_\theta(\hat{\tau}).
+\end{aligned}
 \end{equation}
-Mit dem Kovarianzverschiebungssatz (@thm-kovarianzverschiebungssatz), der Tatsache,
-dass der Erwartungswert der Scorefunktion immer Null ist (@thm-erwartungswert-und-varianz-der-scorefunktion)
-und der vorausgesetzten Erwartungstreue von $\hat{\tau}$ ergibt sich dann zunächst
-\begin{align}
-\begin{split}
-\mathbb{C}_\theta(S(\theta),\hat{\tau})
-& = \mathbb{E}_\theta(S(\theta)\hat{\tau})  - \mathbb{E}_\theta(S(\theta))\mathbb{E}_\theta(\hat{\tau}) \\
-& = \mathbb{E}_\theta(S(\theta)\hat{\tau})                                                              \\
-& = \int S(\theta)\,\hat{\tau}\,p_\theta(x) \,dx                                                        \\
-& = \int \frac{d}{d\theta} \ln L(\theta)\,\hat{\tau}\,p_\theta(x) \,dx                                  \\
-& = \int \frac{\frac{d}{d\theta} L(\theta)}{L(\theta)}\,\hat{\tau}\,p_\theta(x) \,dx                    \\
-& = \int \frac{\frac{d}{d\theta} L(\theta)}{p_\theta(x)}\,\hat{\tau}\,p_\theta(x) \,dx                  \\
-& = \int \frac{d}{d\theta} L(\theta)\, \hat{\tau}  \,dx                                                 \\
-& = \frac{d}{d\theta} \int L(\theta)\, \hat{\tau}  \,dx                                                 \\
-& = \frac{d}{d\theta} \int \hat{\tau}\, p_\theta(x) \,dx                                                \\
-& = \frac{d}{d\theta} \mathbb{E}_\theta(\hat{\tau})                                                     \\
-& = \frac{d}{d\theta} \tau(\theta).
-\end{split}
-\end{align}
-Damit folgt dann aber direkt
+Da die Scorefunktion den Erwartungswert null hat, ist die Kovarianz nach
+@thm-kovarianzverschiebungssatz gleich dem Erwartungswert des Produkts. Für eine
+gemeinsame WDF $p_\theta$ erhalten wir
 \begin{equation}
-\mathbb{V}_\theta(\hat{\tau}) \ge \frac{\left(\frac{d}{d\theta}\tau(\theta) \right)^2}{J(\theta)}.
+\begin{aligned}
+\mathbb{C}_\theta(S_n,\hat{\tau}(y))
+&=\mathbb{E}_\theta\left(S_n\hat{\tau}(y)\right)\\
+&=\int_{\mathcal{D}}\frac{p_\theta'(x)}{p_\theta(x)}
+  \hat{\tau}(x)p_\theta(x)\,dx\\
+&=\int_{\mathcal{D}}\hat{\tau}(x)p_\theta'(x)\,dx\\
+&=\frac{d}{d\theta}\int_{\mathcal{D}}\hat{\tau}(x)p_\theta(x)\,dx\\
+&=\frac{d}{d\theta}\mathbb{E}_\theta(\hat{\tau}(y))\\
+&=\tau'(\theta).
+\end{aligned}
+\end{equation}
+Die letzte Gleichheit folgt aus der Erwartungstreue von $\hat{\tau}$. Für eine
+gemeinsame WMF gilt dieselbe Rechnung mit Summen anstelle der Integrale.
+Einsetzen in die obige Ungleichung und Division durch $J_n>0$ ergibt
+\begin{equation}
+\mathbb{V}_\theta(\hat{\tau})\geq\frac{\tau'(\theta)^2}{J_n}.
 \end{equation}
 :::
 
-Für Parameterschätzer gilt also insbesondere, dass die Varianz eines erwartungstreuen
-Parameterschätzers $\hat{\theta}$ immer größer oder gleich der reziproken
-erwarteten Fisher-Information $J(\theta)$ ist. Im Fall, dass sogar
-\begin{equation}
-\mathbb{V}_\theta(\hat{\theta}) = \frac{1}{J(\theta)}
-\end{equation}
-ist, ist die Varianz des Parameterschätzers minimal und der Schätzer somit als
-optimaler Schätzer im Sinne der Cramér-Rao-Ungleichung nachgewiesen. Wir kommen
-auf diesen Gedanken in @sec-eigenschaften-von-maximum-likelihood-schaetzern zurück.
+Erreicht ein erwartungstreuer Schätzer die Cramér-Rao-Schranke für alle
+$\theta\in\Theta$, so hat er unter allen erwartungstreuen Schätzern derselben
+Kenngröße, die die Voraussetzungen des Theorems erfüllen, gleichmäßig minimale
+Varianz. Wir kommen auf diesen Gedanken in
+@sec-eigenschaften-von-maximum-likelihood-schaetzern zurück.
 
 ## Asymptotische Schätzereigenschaften {#sec-asymptotische-schaetzereigenschaften}
 
-In diesem Abschnitt geben wir eine Kurzeinführung in die *Asymptotische Statistik*
-(@vaart1998). Die Asymptotische Statistik ist der Bereich der Frequentistischen
-Inferenz, der sich mit dem Verhalten von Statistiken und Schätzern bei
-großen Stichprobenumfängen beschäftigt. Dabei werden Methoden der Asymptotischen
-Statistik zum einen benutzt um, wie hier, qualitative Schätzereigenschaften zu
-studieren und andererseits um Schätzereigenschaften bei großen Stichprobenumfängen
-approximieren zu können. Da Stichprobenumfänge heutzutage durchaus groß sein können,
-sind die Methoden der Asymptotischen Statistik also für die Anwendung gut motiviert
-und dort vielseitig einsetzbar.
+In diesem Abschnitt geben wir eine kurze Einführung in die *asymptotische
+Statistik* (@vaart1998). Die asymptotische Statistik ist der Bereich der
+frequentistischen Inferenz, der sich mit dem Verhalten von Statistiken und
+Schätzern bei großen Stichprobenumfängen beschäftigt. Die Methoden der
+asymptotischen Statistik werden zum einen dazu verwendet, qualitative
+Schätzereigenschaften zu untersuchen, und zum anderen dazu,
+Schätzereigenschaften bei großen Stichprobenumfängen zu approximieren. Da in der
+Praxis häufig große Stichproben vorliegen, sind diese Methoden vielseitig
+einsetzbar.
 
-In Fortführung von @sec-schaetzereigenschaften-bei-endlichen-stichproben wollen wir
-in diesem Abschnitt vier asymptotische Schätzereigenschaften beleuchten. Um zu
-betonen, dass in diesem Abschnitt die Eigenschaften eines Schätzers $\hat{\tau}$
-vom Stichprobenumfang $n$ abhängen, schreiben wir in diesem Abschnitt für einen
-Schätzer $\hat{\tau}_n$. In @sec-asymptotische-erwartungstreue betrachten wir die
-*Asymptotische Erwartungstreue* eines Schätzers. Dabei heißt ein Schätzer
-$\hat{\tau}_n$ für $\tau$ *asymptotisch erwartungstreu*, wenn der Erwartungswert
-von $\hat{\tau}_n$ für große Stichprobenumfänge $n \to \infty$ mit dem wahren,
-aber unbekannten, Wert $\tau(\theta)$ identisch ist. In @sec-konsistenz
-führen wir den Begriff der *Konsistenz* eines Schätzers ein. Intuitiv heißt ein
-Schätzer $\hat{\tau}_n$ für $\tau$ *konsistent*, wenn für große Stichprobenumfänge
-$n \to \infty$ die Wahrscheinlichkeit dafür, dass $\hat{\tau}_n(y)$ vom wahren,
-aber unbekannten, Wert $\tau(\theta)$ abweicht, beliebig klein wird. Für große
-Stichprobenumfänge resultieren die Verteilungen von Schätzern oft in Normalverteilungen.
-In @sec-asymptotische-normalitaet führen wir mit dem Begriff der *Asymptotischen Normalverteilung*
-eine entsprechende Formalisierung ein. Ein Schätzer $\hat{\tau}_n$ für $\tau$
-heißt dann *asymptotisch normalverteilt*, wenn für große Stichprobenumfänge
-$n \to \infty$, die Verteilung von $\hat{\tau}_n$ durch eine Normalverteilung gegeben ist.
-In @sec-asymptotische-effizienz schließlich betrachten wir mit der *Asymptotischen Effizienz*
-ein Optimalitätskriterium für Schätzer bei gegen unendlich strebenden Stichprobenumfängen.
-Danach heißt ein Schätzer $\hat{\tau}_n$ für $\tau$ *asymptotisch effizient*, wenn
-für große Stichprobenumfänge $n \to \infty$ die Verteilung von $\hat{\tau}_n$
-durch eine Normalverteilung mit Erwartungswertparameter $\tau(\theta)$ und
-Varianzparameter gleich der Cramér-Rao-Schranke gegeben ist.
+Wie in @sec-schaetzereigenschaften-bei-endlichen-stichproben sei $\tau(\theta)$
+die zu schätzende Kenngröße. Wir betrachten nun für jeden zulässigen
+Stichprobenumfang $n$ eine Stichprobe $y=(y_1,\ldots,y_n)$ und einen Schätzer
+$\hat{\tau}_n$. Die asymptotischen Eigenschaften beziehen sich auf die Folge der
+Schätzer $(\hat{\tau}_n)$ für $n\to\infty$. Wir schreiben wieder kurz
+$\hat{\tau}_n$ für die Zufallsvariable $\hat{\tau}_n(y)$. Auch die Verteilung
+$\mathbb{P}_\theta$ der gesamten Stichprobe hängt über das Produktmaß vom
+Stichprobenumfang $n$ ab.
+
+Wir betrachten vier Fragen. Nähert sich der Erwartungswert von $\hat{\tau}_n$
+dem wahren, aber unbekannten Wert $\tau(\theta)$ an
+(@sec-asymptotische-erwartungstreue)? Wie wahrscheinlich ist eine Abweichung um
+mindestens einen vorgegebenen Betrag $\epsilon>0$ (@sec-konsistenz)? Unter
+welchen Umständen lässt sich die Verteilung des Schätzfehlers durch eine
+Normalverteilung approximieren (@sec-asymptotische-normalitaet)? Welche Rolle
+spielt dabei die erwartete Fisher-Information (@sec-asymptotische-effizienz)?
 
 ### Asymptotische Erwartungstreue {#sec-asymptotische-erwartungstreue}
 
-Die Asymptotische Erwartungstreue eines Schätzers verfeinert den Begriff des
-erwartungstreuen Schätzers wie folgt.
-
 :::{#def-asymptotische-erwartungstreue}
 ## Asymptotische Erwartungstreue
-$y = (y_1,...,y_n)$ sei die Stichprobe eines parametrischen
-Produktmodells und $\hat{\tau}_n$ sei ein Schätzer für $\tau$. $\hat{\tau}_n$
-heißt *asymptotisch erwartungstreu*, wenn gilt, dass
+Es sei $(\hat{\tau}_n)$ eine Folge von Schätzern für $\tau$. Die Folge heißt
+*asymptotisch erwartungstreu*, wenn
 \begin{equation}
-\lim_{n\to\infty} \mathbb{E}_\theta(\hat{\tau}_n(y)) = \tau(\theta) \mbox{ für alle } \theta \in \Theta.
+\lim_{n\to\infty}\mathbb{E}_\theta(\hat{\tau}_n(y))=\tau(\theta)
+\quad\text{für alle }\theta\in\Theta.
 \end{equation}
 :::
 
-Asymptotisch erwartungstreue Schätzer sind also nur erwartungstreu, wenn der
-Stichprobenumfang gegen Unendlich geht. Erwartungstreue Schätzer sind immer auch
-asymptotisch erwartungstreu, da ihre Erwartungstreue vom Stichprobenumfang
-unabhängig sind. Als Beispiel für einen nur asymptotisch erwartungstreuen Schätzer
-betrachten wir den Maximum-Likelihood-Schätzer des Varianzparameters des
-Normalverteilungsmodells.
+Asymptotische Erwartungstreue bedeutet also, dass der systematische Fehler
+$\mathrm{B}_\theta(\hat{\tau}_n)$ für jeden Parameterwert $\theta\in\Theta$
+gegen null konvergiert. Ist $\hat{\tau}_n$ für jeden zulässigen
+Stichprobenumfang erwartungstreu, so ist die Folge auch asymptotisch
+erwartungstreu. Die Umkehrung gilt im Allgemeinen nicht, wie das folgende
+Beispiel zeigt.
 
 :::{#thm-asymptotische-erwartungstreue-varianzparameterschaetzers}
 ## Asymptotische Erwartungstreue des Varianzparameterschätzers
-$y = (y_1,...,y_n)$ sei die Stichprobe eines Normalverteilungsmodells mit
-Varianzparameter $\sigma^2$. Dann ist der Maximum-Likelihood-Schätzer von $\sigma^2$,
+Es sei $y$ die Stichprobe eines Normalverteilungsmodells mit unbekanntem
+Erwartungswertparameter $\mu$ und unbekanntem Varianzparameter $\sigma^2$. Für
+$n\geq 2$ ist der Maximum-Likelihood-Schätzer von $\sigma^2$ fast sicher gegeben
+durch
 \begin{equation}
-\hat{\sigma}_n^{2^{\mbox{\tiny ML}}}
-:= \frac{1}{n}\sum_{i=1}^n \left(y_i - \bar{y}_n \right)^2,
+\hat{\sigma}_{n,\mbox{\tiny ML}}^2
+=\frac{1}{n}\sum_{i=1}^n(y_i-\bar{y}_n)^2.
 \end{equation}
-nicht erwartungstreu, aber asymptotisch erwartungstreu.
+Dieser Schätzer ist für jeden endlichen Stichprobenumfang verzerrt, aber
+asymptotisch erwartungstreu.
 :::
 
 :::{.proof}
-Mit der Erwartungstreue der Stichprobenvarianz ergibt sich zunächst
-(vgl. @thm-erwartungstreue-von-stichprobenmittel-und-stichprobenvarianz)
+Mit der Erwartungstreue der Stichprobenvarianz (vgl.
+@thm-erwartungstreue-von-stichprobenmittel-und-stichprobenvarianz) ergibt sich
 \begin{equation}
-\mathbb{E}_{\mu,\sigma^2}\left(\hat{\sigma}_n^{2^{\mbox{\tiny ML}}} \right)
-= \mathbb{E}_{\mu,\sigma^2}\left(\frac{1}{n}\sum_{i=1}^n \left(y_i - \bar{y}_n \right)^2 \right)
-= \frac{1}{n}\mathbb{E}_{\mu,\sigma^2}\left(\sum_{i=1}^n \left(y_i - \bar{y}_n \right)^2 \right)
-= \frac{n-1}{n}\sigma^2.
+\mathbb{E}_{\mu,\sigma^2}\left(\hat{\sigma}_{n,\mbox{\tiny ML}}^2\right)
+=\frac{n-1}{n}\mathbb{E}_{\mu,\sigma^2}(s_n^2)
+=\frac{n-1}{n}\sigma^2.
 \end{equation}
-Also gilt
+Der systematische Fehler beträgt somit
 \begin{equation}
-\mathbb{E}_{\mu,\sigma^2}\left(\hat{\sigma}_n^{2^{\mbox{\tiny ML}}} \right) \neq \sigma^2
+\mathrm{B}_{\mu,\sigma^2}\left(\hat{\sigma}_{n,\mbox{\tiny ML}}^2\right)
+=\frac{n-1}{n}\sigma^2-\sigma^2=-\frac{\sigma^2}{n}.
 \end{equation}
-und $\hat{\sigma}_n^{2^{\mbox{\tiny ML}}}$ kein erwartungstreuer Schätzer von $\sigma^2$.
-Allerdings gilt auch
+Er ist für jedes endliche $n\geq 2$ negativ und konvergiert für $n\to\infty$
+gegen null. Damit gilt
 \begin{equation}
-\frac{n-1}{n} \to 1 \mbox{ für } n \to \infty,
+\lim_{n\to\infty}
+\mathbb{E}_{\mu,\sigma^2}\left(\hat{\sigma}_{n,\mbox{\tiny ML}}^2\right)
+=\lim_{n\to\infty}\left(\sigma^2-\frac{\sigma^2}{n}\right)=\sigma^2.
 \end{equation}
-so dass
-\begin{equation}
-\lim_{n \to \infty} \mathbb{E}_{\mu,\sigma^2}\left(\hat{\sigma}_n^{2^{\mbox{\tiny ML}}}\right) =
-\lim_{n \to \infty}  \frac{n-1}{n}\sigma^2 =
-\sigma^2 \lim_{n \to \infty}  \frac{n-1}{n} =
-\sigma^2
-\end{equation}
-gilt und der Maximum-Likelihood-Schätzer von $\sigma^2$ damit asymptotisch erwartungstreu ist.
 :::
-
-
 
 :::{#exm-simulationsbeispiel-asymptotische-erwartungstreue}
 
 ## Simulationsbeispiel
 
-Folgender **R** Code simuliert das Verhalten des Maximum-Likelihood-Schätzers
-für den Varianzparameter eines Normalverteilungsmodells mit wahren, aber unbekannten,
-Parametern $\mu = 1$ und $\sigma^2 = 2$ in Abhängigkeit des Stichprobenumfangs.
+Folgender **R**-Code simuliert das Verhalten des Maximum-Likelihood-Schätzers
+für den Varianzparameter eines Normalverteilungsmodells mit wahren, aber
+unbekannten Parameterwerten $\mu = 1$ und $\sigma^2 = 2$ in Abhängigkeit vom
+Stichprobenumfang.
 
 \tiny
 ```{r, echo = TRUE}
 # Modellformulierung
-mu        = 1          				                        # wahrer, aber unbekannter, Erwartungswertparameter
-sigsqr    = 2                                               # wahrer, aber unbekannter, Varianzparameter
-n         = seq(1,100, by = 2)	                            # Stichprobenumfänge
-ns        = 1e3                                             # Anzahl Simulationen pro Stichprobenumfang
-sigsqr_ml = matrix(rep(NaN, length(n)*ns),ncol = length(n)) # \hat{\sigma^2}^{ML} Array
+set.seed(2)                                             # Startwert des Zufallszahlengenerators
+mu          = 1                                         # wahrer, aber unbekannter Erwartungswertparameter
+sigsqr      = 2                                         # wahrer, aber unbekannter Varianzparameter
+n           = seq(2, 100, by = 2)                       # Stichprobenumfänge
+
+# Vorbereitung der Simulation
+ns          = 1e3                                       # Anzahl der Simulationen je Stichprobenumfang
+sigsqr_ml   = matrix(NaN, nrow = ns, ncol = length(n))  # ML-Schätzwerte für den Varianzparameter
 
 # Simulation
-for(i in seq_along(n)){                                     # Stichprobenumfangsiterationen
-    for(s in 1:ns){                                         # Stichprobenrealisierungsiterationen
-        y               = rnorm(n[i], mu, sqrt(sigsqr))     # Stichprobenrealisation
-        sigsqr_ml[s,i]  = ((n[i]-1)/n[i])*var(y)            # \hat{\sigma^2}^{ML}
+for (i in seq_along(n)) {
+    for (s in 1:ns) {
+        y              = rnorm(n[i], mu, sqrt(sigsqr))  # Stichprobenrealisierung
+        sigsqr_ml[s,i] = ((n[i] - 1)/n[i])*var(y)       # ML-Schätzwert für den Varianzparameter
     }
 }
-E_sigsqr_ml = colMeans(sigsqr_ml)	                        # Schätzererwartungswertschätzung
+
+# Schätzung des Erwartungswerts und des Monte-Carlo-Standardfehlers
+E_sigsqr_ml = colMeans(sigsqr_ml)                       # geschätzte Erwartungswerte
+mc_se       = apply(sigsqr_ml, 2, sd)/sqrt(ns)          # Monte-Carlo-Standardfehler
 ```
 \normalsize
 
-Wir visualisieren den basierend auf obigen Simulationen geschätzten Erwartungswert
-des Schätzers in Abhängigkeit des Stichprobenumfangs in @fig-sigsqr-ml. Für kleine
-Stichprobenumfänge unterschätzt der Schätzer den wahren, aber unbekannten, Varianzparameter
-deutlich, für größere Stichprobenumfänge dagegen nicht.
-
+@fig-sigsqr-ml zeigt den Mittelwert der simulierten ML-Schätzwerte für jeden
+Stichprobenumfang. Für $n=2$ beträgt der theoretische Erwartungswert des
+Schätzers $1$, für $n=10$ beträgt er $1.8$ und für $n=100$ beträgt er $1.98$.
+Der Schätzer unterschätzt den wahren, aber unbekannten Varianzparameter
+$\sigma^2=2$ also bei jedem dieser Stichprobenumfänge im Erwartungswert. Die
+Unterschätzung wird mit wachsendem $n$ kleiner. Die Fehlerbalken
+veranschaulichen die Unsicherheit, mit der wir den Erwartungswert aus einer
+endlichen Anzahl von Simulationen bestimmen.
 :::
 
-```{r, eval = FALSE, echo = FALSE}
-# Visualisierung
-install.packages("GMCM")
-library(GMCM)
-pdf(file  = file.path("./_figures/402-sigsqr-ml.pdf"), width = 6, height = 4)
-fig  = par(
-family      = "sans",
-bty         = "l",
-lwd         = 1,
-las         = 1,
-mgp         = c(2,1,0),
-xaxs        = "i",
-yaxs        = "i",
-font.main   = 1,
-cex         = 1.1,
-cex.main    = 1.4)
-
-# Errorbarplot
-plot(
-n,
-colMeans(sigsqr_ml),
-type    = "b",
-ylim    = c(1.2, 2.1),
-xlim    = c(0,102),
-xlab    = "n",
-ylab    = "",
-pch     =  19,
-cex     =  .5)
-abline(sigsqr, 0, col = "gray80" , lty = 1)
-arrows(
-x0      = n,
-y0      = colMeans(sigsqr_ml) - .1*sqrt(GMCM:::colSds(sigsqr_ml)),
-x1      = n,
-y1      = colMeans(sigsqr_ml) + .1*sqrt(GMCM:::colSds(sigsqr_ml)),
-code    = 3,
-angle   = 90,
-length  = 0.01,
-lwd     = .7)
-dev.off()
+```{r, echo = FALSE, results = "hide"}
+speichere_abbildung("sigsqr-ml", 7.5, 4.6, function() {
+    plot(n, E_sigsqr_ml, type = "n", xlim = c(0, 102), ylim = c(0.85, 2.1),
+         xlab = expression("Stichprobenumfang "*n),
+         ylab = expression("Erwartungswert von "*hat(sigma)[paste(n, ",", plain(ML))]^2))
+    abline(h = sigsqr, lty = 2, lwd = 1.6, col = "grey35")
+    curve(sigsqr*(x - 1)/x, from = 2, to = 100, n = 500, add = TRUE,
+          col = farben[2], lwd = 2)
+    arrows(n, E_sigsqr_ml - mc_se, n, E_sigsqr_ml + mc_se,
+           code = 3, angle = 90, length = 0.035, col = farben[1])
+    points(n, E_sigsqr_ml, pch = 16, cex = 0.7, col = farben[1])
+})
 ```
-![Simulation des Erwartungswerts des Maximum-Likelihood-Schätzers für den Varianzparameter
-eines Normalverteilungsmodells. Bei kleinen Stichprobenumfängen unterschätzt der
-Maximum-Likelihood-Schätzer den wahren, aber unbekannten, Varianzparameter systematisch,
-bei größeren Stichprobenumfängen ist der Schätzer in etwa erwartungstreu.](./_figures/402-sigsqr-ml){#fig-sigsqr-ml fig-align="center" width=80%}
+
+![Erwartungswert des ML-Schätzers für den Varianzparameter im
+Normalverteilungsmodell. Die Punkte zeigen die Mittelwerte aus jeweils 1.000
+Simulationen, die Fehlerbalken reichen jeweils einen Monte-Carlo-Standardfehler
+nach oben und unten. Die durchgezogene Kurve zeigt den theoretischen
+Erwartungswert $(n-1)\sigma^2/n$, die gestrichelte Gerade den wahren, aber
+unbekannten Varianzparameter $\sigma^2=2$.](./_figures/402-sigsqr-ml){#fig-sigsqr-ml fig-align="center" fig-pos="H" width=80%}
 
 ### Konsistenz {#sec-konsistenz}
 
-Der Begriff der Konsistenz eines Schätzers verallgemeinert das Schwache Gesetz
-der Großen Zahlen von Stichprobenmitteln und Erwartungswerten (vgl. @thm-schwaches-gesetz-der-großen-zahlen)
-auf beliebige Schätzer und wahre, aber unbekannte, Parameterwerte.
+Das schwache Gesetz der großen Zahlen beschreibt die Konvergenz des
+Stichprobenmittels in Wahrscheinlichkeit gegen den Erwartungswert (vgl.
+@thm-schwaches-gesetz-der-großen-zahlen). Mit dem Begriff der *Konsistenz*
+übertragen wir diesen Gedanken auf die Schätzung einer Kenngröße $\tau(\theta)$.
 
 :::{#def-konsistenz}
 ## Konsistenz
-$y := (y_1,...,y_n)$ sei die Stichprobe eines parametrischen Produktmodells
-und $\hat{\tau}_n$ sei ein Schätzer von $\tau$. Dann heißt eine Folge von
-Schätzern $\hat{\tau}_1, \hat{\tau}_2, ...$ eine *konsistente Folge von Schätzern*,
-wenn für jedes noch so kleine $\epsilon > 0$ und jedes $\theta \in \Theta$ gilt, dass
+Eine Folge von Schätzern $(\hat{\tau}_n)$ für $\tau$ heißt *konsistent*, wenn
+für alle $\theta\in\Theta$ und jedes $\epsilon>0$ gilt
 \begin{equation}
-\lim_{n\to \infty}
-\mathbb{P}_\theta\left(|\hat{\tau}_n(y) - \tau(\theta)| \ge \epsilon \right) = 0.
+\lim_{n\to\infty}
+\mathbb{P}_\theta\left(|\hat{\tau}_n(y)-\tau(\theta)|\geq\epsilon\right)=0.
 \end{equation}
-Wenn $\hat{\tau}_1,\hat{\tau}_2,...$ eine konsistente Folge von Schätzern ist,
-dann heißt $\hat{\tau}_n$  ein *konsistenter Schätzer*.
+Wir bezeichnen dann auch $\hat{\tau}_n$ als *konsistenten Schätzer*.
 :::
 
-Die Intuition zu @def-konsistenz entspricht dem Gesetz der Großen Zahlen.
-Für Stichprobenumfänge mit $n \to \infty$ wird die Wahrscheinlichkeit, dass
-$\hat{\tau}_n(y)$ beliebig nah bei $\tau(\theta)$ liegt bzw. die Wahrscheinlichkeit,
-dass $\hat{\tau}_n(y)$ weit von $\tau(\theta)$ abweicht, klein. Allerdings müssen
-diese Eigenschaften für alle möglichen wahren, aber unbekannten, Parameterwerte gelten.
-Wie unten gezeigt werden soll, ist das Stichprobenmittel ein konsistenter Schätzer
-für den Erwartungswertparameter eines Normalverteilungsmodells.
+Für jedes feste $\epsilon>0$ geht die Wahrscheinlichkeit einer Abweichung vom
+wahren, aber unbekannten Wert $\tau(\theta)$ um mindestens $\epsilon$ gegen
+null. Die Wahrscheinlichkeit einer Abweichung um weniger als $\epsilon$ geht
+entsprechend gegen eins. Nach @def-konvergenz-in-wahrscheinlichkeit bedeutet
+Konsistenz also, dass $\hat{\tau}_n$ in Wahrscheinlichkeit gegen $\tau(\theta)$
+konvergiert.
 
 :::{#exm-simulationsbeispiel-konsistenz}
-
-Analog zu @sec-gesetze-der-grossen-zahlen demonstrieren wir die Bedeutung der
-Konsistenz mithilfe der Simulation für $\mu = 1$ und $\sigma^2 = 2$ anhand
-folgenden **R** Codes.
+## Simulationsbeispiel
+Analog zu @sec-gesetze-der-grossen-zahlen betrachten wir das Stichprobenmittel
+im Normalverteilungsmodell mit $\mu=1$ und $\sigma^2=2$. Für jede simulierte
+Stichprobe prüfen wir anhand desselben Stichprobenmittels, ob seine Abweichung
+von $\mu$ mindestens $0.15$, $0.10$ bzw. $0.05$ beträgt.
 
 \tiny
 ```{r, echo = TRUE}
 # Modellformulierung
-mu      = 1              							 # wahrer, aber unbekannter, Wert von \mu
-sigsqr  = 2              						     # wahrer, aber unbekannter, Wert von \sigma^2
-n       = seq(1,1e3,by = 10)        				 # Stichprobenumfang n
-eps     = c(0.15, 0.10, 0.05)      					 # \epsilon Werte
-ne      = length(eps)              					 # Anzahl \epsilon Werte
-nn      = length(n)               					 # Anzahl Stichprobenumfänge
-ns      = 1000                    					 # Anzahl Simulationen
-E       = array(rep(NaN,nn*ne*ns),dim = c(nn,ne,ns)) # Ereignisindikatorarray
+set.seed(3)                                              # Startwert des Zufallszahlengenerators
+mu     = 1                                               # wahrer, aber unbekannter Erwartungswertparameter
+sigsqr = 2                                               # wahrer, aber unbekannter Varianzparameter
+n      = c(1, seq(10, 1000, by = 10))                    # Stichprobenumfänge
+eps    = c(0.15, 0.10, 0.05)                             # Schwellenwerte
+
+# Vorbereitung der Simulation
+ns     = 1000                                            # Anzahl der Simulationen je Stichprobenumfang
+E      = array(0, dim = c(length(n), length(eps), ns))   # Ereignisindikatoren
 
 # Simulation
-for(e in seq_along(eps)){							 # \epsilon Iterationen
-	for(i in seq_along(n)){ 						 # n Iterationen
-    	for(s in 1:ns){							 	 # Simulationsiterationen
-
-    		# Stichprobenrealisationen
-            y   = rnorm(n[i], mu, sqrt(sigsqr))
-            if(abs(mean(y) - mu) >= eps[e]){ 		 # |y_bar - \mu)| \ge \epsilon
-                E[i,e,s] = 1
-            } else { 								 # |y_bar - \mu)| < \epsilon
-                E[i,e,s] = 0
-            }
-        }
+for (i in seq_along(n)) {
+    for (s in 1:ns) {
+        y        = rnorm(n[i], mu, sqrt(sigsqr))         # Stichprobenrealisierung
+        E[i, ,s] = as.integer(abs(mean(y) - mu) >= eps)  # Indikatoren für alle drei Schwellenwerte
     }
 }
 
-# Schaetzung von \mathbb{P}(|\hat{\tau}_n(y)-\tau(\theta)| \ge \epsilon)
-P_hat       = apply(E, c(1,2), mean)
+# Schätzung der Abweichungswahrscheinlichkeiten
+P_hat  = apply(E, c(1, 2), mean)                         # relative Häufigkeiten der Ereignisse
 ```
 \normalsize
 
-Wir visualisieren die Schätzung der Wahrscheinlichkeit $\mathbb{P}(|\hat{\tau}_n(y)-\tau(\theta)| \ge \epsilon)$
-für dieses Beispiel in @fig-konsistenz in Abhängigkeit des Stichprobenumfangs und
-des Kriteriumwerts $\epsilon$. Bei größeren Werten von $\epsilon$ genügen geringe
-Stichprobenumfänge für eine geringe Wahrscheinlichkeit der Abweichung des Schätzers
-vom wahren, aber unbekannten, Parameterwert, bei kleineren Werten von $\epsilon$
-sind dazu größere Stichprobenumfänge nötig.
+@fig-konsistenz zeigt die geschätzten Abweichungswahrscheinlichkeiten in
+Abhängigkeit vom Stichprobenumfang. Für ein festes $n$ ist die Abweichung um
+mindestens $0.05$ mindestens so wahrscheinlich wie die Abweichung um mindestens
+$0.10$ oder $0.15$. Je kleiner wir den Schwellenwert $\epsilon$ wählen, desto
+größer muss der Stichprobenumfang sein, um dieselbe geringe
+Abweichungswahrscheinlichkeit zu erreichen.
 :::
 
-```{r, eval = FALSE, echo = FALSE}
-# Visualisierung
-pdf(file = file.path("./_figures/402-konsistenz.pdf"), width = 6, height = 4.5)
-fig  = par(
-family      = "sans",
-bty         = "l",
-lwd         = 1,
-las         = 1,
-mgp         = c(2,1,0),
-xaxs        = "i",
-yaxs        = "i",
-font.main   = 1,
-cex         = 1.1,
-cex.main    = 1.4)
-
-matplot(
-n,
-P_hat,
-type    = "l",
-lty     = 1,
-lwd     = 1.2,
-col     = c("gray10", "gray50", "gray90"),
-ylab    = "",
-xlab    = "n",
-xlim    = c(0,1001),
-ylim    = c(0,1))
-
-legend(
-"top",
-c(TeX("$\\epsilon$ = 0.15"),
-  TeX("$\\epsilon$ = 0.10"),
-  TeX("$\\epsilon$ = 0.05")),
-col         = c("gray10", "gray50", "gray90"),
-y.intersp   = 3,
-lwd         = 1.2,
-bty         = "n",
-horiz = TRUE)
-dev.off()
+```{r, echo = FALSE, results = "hide"}
+speichere_abbildung("konsistenz", 7.5, 4.6, function() {
+    par(mar = c(4.4, 5.2, 0.6, 1.4))
+    matplot(n, P_hat, type = "l", col = farben, lty = c(1, 2, 4), lwd = 1.8,
+            xlim = c(0, 1000), ylim = c(0, 1), xlab = expression("Stichprobenumfang "*n),
+            ylab = expression(hat(P)[mu*","*sigma^2]*group("(",abs(bar(y)[n]-mu)>=epsilon,")")))
+    legend("topright", bty = "n", col = farben, lty = c(1, 2, 4), lwd = 1.8,
+           legend = expression(epsilon == 0.15, epsilon == "0.10", epsilon == 0.05))
+})
 ```
-![Simulation der Konsistenz des Stichprobenmittels als Schätzer für den Erwartungswertparameter des Normalverteilungsmodells.](./_figures/402-konsistenz){#fig-konsistenz fig-align="center" width=60%}
 
+![Konsistenz des Stichprobenmittels im Normalverteilungsmodell. Für jeden
+Stichprobenumfang wurden die Wahrscheinlichkeiten einer Abweichung um mindestens
+$\epsilon$ für drei Schwellenwerte anhand derselben 1.000 Stichproben geschätzt.](./_figures/402-konsistenz){#fig-konsistenz fig-align="center" fig-pos="H" width=80%}
 
-Die in @thm-mittlerer-quadratischer-fehler-kriterium-für-konsistenz und
-@thm-bias-varianzkriterium-für-konsistenz angegebenen Kriterien für die
-Konsistenz von Schätzern vereinfachen den Nachweis der Konsistenz eines Schätzers
-mithilfe des Mittleren Quadratischen Fehlers (@def-mittlerer-quadratischer-fehler).
+Die folgenden beiden Kriterien erleichtern den Nachweis der Konsistenz mithilfe
+des mittleren quadratischen Fehlers (@def-mittlerer-quadratischer-fehler) und
+seiner Bias-Varianz-Zerlegung.
 
 :::{#thm-mittlerer-quadratischer-fehler-kriterium-für-konsistenz}
-## Mittlerer Quadratischer Fehler Kriterium für Konsistenz
-$y := (y_1,...,y_n)$ sei die Stichprobe eines parametrischen
-Produktmodells und $\hat{\tau}_n$ sei ein Schätzer von $\tau$. Wenn gilt, dass
+## Konsistenzkriterium auf Grundlage des mittleren quadratischen Fehlers
+Es sei $(\hat{\tau}_n)$ eine Folge von Schätzern für $\tau$. Gilt
 \begin{equation}
-\lim_{n\to \infty} \mbox{MQF}(\hat{\tau}_n) = 0,
+\lim_{n\to\infty}\mathrm{MQF}_\theta(\hat{\tau}_n)=0
+\quad\text{für alle }\theta\in\Theta,
 \end{equation}
-dann ist $\hat{\tau}_n$ ein konsistenter Schätzer.
+so ist $\hat{\tau}_n$ ein konsistenter Schätzer.
 :::
 
 :::{.proof}
-Mit der Chebychev-Ungleichung gilt, dass
+Für ein beliebiges $\theta\in\Theta$ und ein beliebiges $\epsilon>0$ wenden wir
+die Markov-Ungleichung (@thm-markov-ungleichung) auf den nichtnegativen
+quadrierten Schätzfehler an. Damit gilt
 \begin{equation}
-\mathbb{P}_\theta\left(|\hat{\tau}_n(y) - \tau(\theta)| \ge \epsilon \right) \le
-\frac{\mathbb{E}_\theta\left((\hat{\tau}_n(y) -  \tau(\theta))^2\right)}{\epsilon^2}
+0\leq\mathbb{P}_\theta\left(|\hat{\tau}_n-\tau(\theta)|\geq\epsilon\right)
+=\mathbb{P}_\theta\left((\hat{\tau}_n-\tau(\theta))^2\geq\epsilon^2\right)
+\leq\frac{\mathbb{E}_\theta\left((\hat{\tau}_n-\tau(\theta))^2\right)}
+{\epsilon^2}
+=\frac{\mathrm{MQF}_\theta(\hat{\tau}_n)}{\epsilon^2}.
 \end{equation}
-Grenzwertbildung ergibt dann
-\begin{equation}
-\lim_{n\to \infty}\mathbb{P}_\theta\left(|\hat{\tau}_n(y) - \tau(\theta)| \ge \epsilon \right) \le
-\frac{1}{\epsilon^2}\lim_{n\to\infty}\mathbb{E}_\theta\left((\hat{\tau}_n(y) - \tau(\theta))^2\right).
-\end{equation}
-Wenn also $\lim_{n\to\infty}\mathbb{E}_\theta\left((\hat{\tau}_n(y) - \tau(\theta))^2\right) = 0$
-gilt, dann gilt mit $\mathbb{P}_\theta(|\hat{\tau}_n(y) - \tau(\theta)| \ge \epsilon)\ge 0$, dass
-\begin{equation}
-\lim_{n\to \infty}\mathbb{P}_\theta\left(|\hat{\tau}_n(y) - \tau(\theta)| \ge \epsilon \right) = 0.
-\end{equation}
-Also ist $\hat{\tau}_n$ ein konsistenter Schätzer.
+Die obere Schranke konvergiert nach Voraussetzung gegen null. Damit konvergiert
+auch die Abweichungswahrscheinlichkeit gegen null.
 :::
 
 :::{#thm-bias-varianzkriterium-für-konsistenz}
 ## Bias-Varianz-Kriterium für Konsistenz
-$y := (y_1,...,y_n)$ sei die Stichprobe eines parametrischen
-Produktmodells und $\hat{\tau}_n$ sei ein Schätzer von $\tau$. Wenn
+Es sei $(\hat{\tau}_n)$ eine Folge von Schätzern für $\tau$. Gelten für alle
+$\theta\in\Theta$
 \begin{equation}
-\lim_{n\to \infty} \mbox{B}(\hat{\tau}_n) = 0
-\mbox{ und }
-\lim_{n\to \infty} \mathbb{V}_\theta(\hat{\tau}_n) = 0
+\lim_{n\to\infty}\mathrm{B}_\theta(\hat{\tau}_n)=0
+\quad\text{und}\quad
+\lim_{n\to\infty}\mathbb{V}_\theta(\hat{\tau}_n)=0,
 \end{equation}
-gelten, dann ist $\hat{\tau}_n$ ein konsistenter Schätzer
+so ist $\hat{\tau}_n$ ein konsistenter Schätzer.
 :::
 
 :::{.proof}
-Wenn $n \to \infty$, dann gilt $\mbox{B}(\hat{\tau}_n) \to 0$, also auch
-$\mbox{B}(\hat{\tau}_n)^2 \to 0$. Wenn für $n \to \infty$ sowohl
-$\mbox{B}(\hat{\tau}_n)^2 \to 0$ als auch $\mathbb{V}_\theta(\hat{\tau}_n) \to 0$,
-dann gilt auch $\lim_{n\to \infty} \mbox{MQF}(\hat{\theta}_n) = 0$. Also gilt
-mit @thm-mittlerer-quadratischer-fehler-kriterium-für-konsistenz, dass $\hat{\tau}_n$
-konsistent ist.
+Mit @thm-zerlegung-des-mittleren-quadratischen-fehlers folgt für alle
+$\theta\in\Theta$
+\begin{equation}
+\lim_{n\to\infty}\mathrm{MQF}_\theta(\hat{\tau}_n)
+=\lim_{n\to\infty}\left(\mathrm{B}_\theta(\hat{\tau}_n)^2
++\mathbb{V}_\theta(\hat{\tau}_n)\right)=0.
+\end{equation}
+Damit ist $\hat{\tau}_n$ nach
+@thm-mittlerer-quadratischer-fehler-kriterium-für-konsistenz konsistent.
 :::
 
-Als Anwendung von @thm-bias-varianzkriterium-für-konsistenz wollen wir mit folgendem
-Theorem die Konsistenz des Stichprobenmittels als Schätzer für den Erwartungswert bei
-Normalverteilung nachweisen.
+Als Anwendung von @thm-bias-varianzkriterium-für-konsistenz betrachten wir
+wieder das Stichprobenmittel im Normalverteilungsmodell.
 
 :::{#thm-konsistenz-des-erwartungswertschätzers-bei-normalverteilung}
 ## Konsistenz des Erwartungswertschätzers bei Normalverteilung
-Es sei $y$ die Stichprobe eines Normalverteilungsmodells. Dann ist $\bar{y}_n$
-ein konsistenter Schätzer von $\mathbb{E}(y_1)$.
+Im Normalverteilungsmodell ist $\bar{y}_n$ ein konsistenter Schätzer für den
+Erwartungswertparameter $\mu$.
 :::
 
 :::{.proof}
-Mit der Erwartungstreue des Stichprobenmittels als Schätzer für den Erwartungswert
-gilt zunächst
+Für alle $(\mu,\sigma^2)\in\mathbb{R}\times\mathbb{R}_{>0}$ gilt wegen der
+Erwartungstreue des Stichprobenmittels und seiner Varianz
 \begin{equation}
-\lim_{n \to \infty} \mbox{B}(\bar{y}_n) =  0.
+\mathrm{B}_{\mu,\sigma^2}(\bar{y}_n)=0
+\quad\text{und}\quad
+\mathbb{V}_{\mu,\sigma^2}(\bar{y}_n)=\frac{\sigma^2}{n}.
 \end{equation}
-Weiterhin gilt mit der Varianz des Stichprobenmittels
-\begin{equation}
-\lim_{n \to \infty} \mathbb{V}_\theta(\bar{y}_n) = \lim_{n\to \infty} \frac{1}{n}\mathbb{V}(y_1) = 0.
-\end{equation}
-Mit dem Bias-Varianz-Kriterium folgt dann die Konsistenz von $\bar{y}_n$ als Schätzer von $\mathbb{E}(y_1)$
+Beide Größen konvergieren für $n\to\infty$ gegen null. Mit dem
+Bias-Varianz-Kriterium folgt die Konsistenz des Stichprobenmittels.
 :::
 
-Man beachte, dass @thm-konsistenz-des-erwartungswertschätzers-bei-normalverteilung
-natürlich auch schon im Schwachen Gesetz der Großen Zahlen impliziert ist
-(vgl. @thm-schwaches-gesetz-der-großen-zahlen).
+Die Konsistenz des Stichprobenmittels folgt auch unmittelbar aus dem schwachen
+Gesetz der großen Zahlen (vgl. @thm-schwaches-gesetz-der-großen-zahlen).
 
 ### Asymptotische Normalität {#sec-asymptotische-normalitaet}
 
-In manchen Fällen nähert sich die frequentistische Verteilung eines Schätzers
-bei großen Stichprobenumfängen einer Normalverteilung. Man nennt einen solchen
-Schätzer dann *asymptotisch normalverteilt*.
+Bei einem konsistenten Schätzer geht die Wahrscheinlichkeit, dass der Betrag des
+Schätzfehlers eine vorgegebene positive Schranke überschreitet, mit wachsendem
+Stichprobenumfang gegen null. Um die Verteilung der Schätzfehler genauer zu
+beschreiben, multiplizieren wir sie im Folgenden mit $\sqrt{n}$.
 
 :::{#def-asymptotisch-normalverteilter-schaetzer}
 ## Asymptotisch normalverteilter Schätzer
-$y = (y_1,...,y_n)$ sei die Stichprobe eines parametrischen
-Produktmodells und $\hat{\theta}_n$ sei ein Parameterschätzer für
-$\theta$. Weiterhin sei
+Es sei $(\hat{\tau}_n)$ eine Folge reellwertiger Schätzer für $\tau$.
+Wir definieren den skalierten Schätzfehler als
 \begin{equation}
-\tilde{\theta} \sim N(\mu,\sigma^2)
+Z_n := \sqrt{n}\left(\hat{\tau}_n(y)-\tau(\theta)\right).
 \end{equation}
-eine normalverteilte Zufallsvariable mit Erwartungswertparameter $\mu$ und
-Varianzparameter $\sigma^2$. Wenn $\hat{\theta}_n$ in Verteilung gegen $\tilde{\theta}$
-konvergiert, wenn also für die KVFen $P_n$ und $P$ von $\hat{\theta}_n$ und
-$\tilde{\theta}$, respektive, gilt, dass
+Konvergiert $Z_n$ für jeden Parameterwert $\theta\in\Theta$ in Verteilung
+gegen eine Zufallsvariable $Z\sim N(0,\sigma_a^2)$ mit $\sigma_a^2>0$, so heißt
+$\hat{\tau}_n$ *asymptotisch normalverteilt*. Wir schreiben dafür
 \begin{equation}
-\lim_{n\to \infty} P_n(\hat{\theta}_n) = P(\tilde{\theta}),
+Z_n \overset{a}{\sim} N(0,\sigma_a^2).
 \end{equation}
-dann heißt $\hat{\theta}_n$ *asymptotisch normalverteilt* und wir schreiben
-\begin{equation}
-\hat{\theta}_n  \stackrel{a}{\sim}  N(\mu,\sigma^2).
-\end{equation}
+Dabei steht das $a$ für *asymptotisch*. Die Varianz $\sigma_a^2$ der
+Grenzverteilung heißt *asymptotische Varianz*. Sie kann vom Parameterwert
+$\theta$ abhängen.
 :::
 
-Als Beispiel für einen asymptotisch normalverteilten Schätzer betrachten wir in
-@sec-asymptotische-effizienz den Maximum-Likelihood-Schätzer des Bernoullimodellparameters.
-Es ist bemerkenswert, dass dieser Schätzer asymptotisch normalverteilt ist, da
-die Stichprobenvariablen des Bernoullimodells lediglich die Werte null und eins annehmen.
+Bezeichnen $P_n$ und $P$ die KVFen von $Z_n$ bzw. $Z$, so bedeutet die
+Konvergenz in Verteilung nach @def-konvergenz-in-verteilung wegen der Stetigkeit
+von $P$, dass für jedes feste $z\in\mathbb{R}$ gilt
+\begin{equation}
+\lim_{n\to\infty} P_n(z)
+=\lim_{n\to\infty}\mathbb{P}_\theta(Z_n\leq z)=P(z).
+\end{equation}
+Lösen wir die Gleichung für $Z_n$ nach $\hat{\tau}_n(y)$ auf, so erhalten wir
+$\hat{\tau}_n(y)=\tau(\theta)+Z_n/\sqrt{n}$. Für große Stichprobenumfänge können
+wir die Verteilung des Schätzers also durch die Normalverteilung
+\begin{equation}
+N\left(\tau(\theta),\frac{\sigma_a^2}{n}\right)
+\end{equation}
+approximieren. Die Varianz dieser Normalverteilung beträgt $\sigma_a^2/n$. Die
+Grenzverteilung des skalierten Schätzfehlers hat dagegen die Varianz
+$\sigma_a^2$.
 
 ### Asymptotische Effizienz {#sec-asymptotische-effizienz}
 
-In manchen Fällen lassen sich neben der asymptotischen Normalität eines Schätzers
-auch in der Form des Frequentistischen Modells begründete Aussagen zum Erwartungswertparameter
-und Varianzparameter dieser asymptotischen Normalverteilung machen. Der Begriff
-des *effizienten Schätzers* formuliert einen solchen Spezialfall.
+Für die Schätzung eines reellen Parameters $\theta$ stellt sich die Frage, wie
+sich die asymptotische Varianz $\sigma_a^2$ zur erwarteten Fisher-Information
+verhält.
 
 :::{#def-asymptotische-effizienz}
-$y = (y_1,...,y_n)$ sei die Stichprobe eines parametrischen
-Produktmodells und $\hat{\theta}_n$ sei ein Parameterschätzer für
-$\theta$. Weiterhin sei $J(\theta)$ die erwartete Fisher-Information der
-Stichprobe $y$. Wenn gilt, dass
+## Asymptotische Effizienz
+Es sei $(\hat{\theta}_n)$ eine Folge von Schätzern für den reellen Parameter
+$\theta$ eines parametrischen Produktmodells. Die erwartete Fisher-Information
+$J_1$ einer einzelnen Beobachtung sei positiv und endlich. Gilt für alle
+$\theta\in\Theta$
 \begin{equation}
-\hat{\theta}_n \stackrel{a}{\sim} N\left(\theta, J(\theta)^{-1}\right),
+\sqrt{n}\left(\hat{\theta}_n(y)-\theta\right)
+\overset{a}{\sim} N\left(0,\frac{1}{J_1}\right),
 \end{equation}
-dann heißt $\hat{\theta}_n$ \textit{asymptotisch effizient}.
+so heißt $\hat{\theta}_n$ *asymptotisch effizient*.
 :::
 
-Ein asymptotisch effizienter Schätzer ist offenbar auch immer asymptotisch
-normalverteilt und erwartungstreu. Die Varianz der asymptotischen Verteilung
-eines Schätzers nennt man auch die *asymptotische Varianz*. Für einen asymptotisch
-effizienten Schätzers ist die asymptotische Varianz mit der Cramér-Rao-Schranke identisch
-und damit in der Menge der erwartungstreuen asymptotisch normalverteilten Schätzer
-minimal.
+Nach @thm-additivität-der-fisher-information ist $J_n=nJ_1$. Für große
+Stichprobenumfänge approximieren wir die Verteilung eines asymptotisch
+effizienten Schätzers also durch
+\begin{equation}
+N\left(\theta,\frac{1}{nJ_1}\right)
+=N\left(\theta,\frac{1}{J_n}\right).
+\end{equation}
+Die Varianz dieser Normalapproximation entspricht der Cramér-Rao-Schranke für
+erwartungstreue Schätzer von $\theta$. Aus der asymptotischen Effizienz folgt
+weder die Erwartungstreue des Schätzers bei endlichem Stichprobenumfang noch das
+Erreichen der Cramér-Rao-Schranke bei jedem Stichprobenumfang.
 
 :::{#exm-simulationsbeispiel-asymptotische-effizienz}
+## Asymptotische Effizienz im Bernoullimodell
+Es sei $y$ die Stichprobe eines Bernoullimodells mit $\mu\in ]0,1[$. Der
+Maximum-Likelihood-Schätzer $\hat{\mu}_{n,\mbox{\tiny ML}}=\bar{y}_n$ ist für
+jedes $n$ erwartungstreu und hat die Varianz $\mu(1-\mu)/n$. Nach dem zentralen
+Grenzwertsatz von de Moivre und Laplace
+(@thm-zentraler-grenzwertsatz-nach-de-moivre-und-laplace) gilt
+\begin{equation}
+\sqrt{n}\left(\hat{\mu}_{n,\mbox{\tiny ML}}-\mu\right)
+=\frac{\sum_{i=1}^n y_i-n\mu}{\sqrt{n}}
+\overset{a}{\sim} N(0,\mu(1-\mu)).
+\end{equation}
+Wegen $J_1=1/(\mu(1-\mu))$ gilt für die asymptotische Varianz
+$\sigma_a^2=\mu(1-\mu)=1/J_1$. Damit ist $\hat{\mu}_{n,\mbox{\tiny ML}}$
+asymptotisch effizient.
 
-Als Beispiel für einen asymptotisch effizienten Schätzer betrachten wir den
-Maximum-Likelihood-Schätzer des Bernoullimodellparameters. Folgender **R** Code simuliert die Frequentistische Verteilung dieses Schätzers und bestimmt die
-WDF seiner asymptotischen Verteilung
+Der folgende **R**-Code simuliert die Verteilung des Schätzers für den wahren,
+aber unbekannten Parameterwert $\mu=0.4$ und die Stichprobenumfänge $n=10$,
+$n=50$ und $n=100$. Für jeden Stichprobenumfang berechnen wir außerdem die WDF
+der approximierenden Normalverteilung.
 
 \tiny
 ```{r, echo = TRUE}
 # Modellformulierung
-mu          = 0.4        					    			                    # wahrer, aber unbekannter, Parameterwert
-n_all       = c(1e1,5e1,1e2)                        		                    # Stichprobenumfang
-ns          = 1e4                               	    	                    # Anzahl Stichprobenrealisierungen
-mu_hat   = matrix(rep(NaN, length(n_all)*ns), nrow = length(n_all))             # Maximum-Likelihood-Schätzerarray
-mu_hat_r = 1e3                            			                            # Maximum-Likelihood-Schätzerraumaufloesung
-mu_hat_y = seq(0,1,len = mu_hat_r)   		 		                            # Maximum-Likelihood-Schätzerraum
-mu_hat_p = matrix(rep(NaN, length(n_all)*mu_hat_r), nrow = length(n_all))       # Maximum-Likelihood-WDF-Array
+set.seed(4)                                              # Startwert des Zufallszahlengenerators
+mu       = 0.4                                           # wahrer, aber unbekannter Parameterwert
+n_all    = c(10, 50, 100)                                # Stichprobenumfänge
 
-# Stichprobenumfängeiterationen
-for(i in seq_along(n_all)){
+# Vorbereitung der Simulation
+ns       = 1e4                                           # Anzahl der Simulationen je Stichprobenumfang
+mu_hat   = matrix(NaN, nrow = length(n_all), ncol = ns)  # ML-Schätzwerte
+mu_hat_y = seq(-0.05, 1.05, length.out = 1001)           # Auswertungsstellen für die WDF
+mu_hat_p = matrix(NaN, length(n_all), length(mu_hat_y))  # WDF-Werte der Normalapproximation
 
-    # Simulationsiterationen
-    for(s in 1:ns){
-        y           = rbinom(n_all[i],1,mu)		    	                        # Stichprobenrealisation
-        mu_hat[i,s] = mean(y)          		    			                    # Maximum-Likelihood-Schätzerrealisation
+# Simulation und Auswertung der WDF
+for (i in seq_along(n_all)) {
+    for (s in 1:ns) {
+        y           = rbinom(n_all[i], 1, mu)            # Stichprobenrealisierung
+        mu_hat[i,s] = mean(y)                            # ML-Schätzwert
     }
-    mu_hat_p[i,] = dnorm(mu_hat_y, mu, sqrt(mu*(1-mu)/n_all[i]))                # WDF der asymptotischen Verteilung
+    se           = sqrt(mu*(1 - mu)/n_all[i])            # Standardfehler des ML-Schätzers
+    mu_hat_p[i,] = dnorm(mu_hat_y, mu, se)               # WDF der approximierenden Normalverteilung
 }
 ```
 \normalsize
-```{r, echo = FALSE, eval = FALSE}
-pdf(file  = file.path("./_figures/402-effizienz.pdf"), width = 12, height = 4)
-fig  = par(
-family      = "sans",
-bty         = "l",
-mfcol       = c(1,3),
-lwd         = 1,
-las         = 1,
-mgp         = c(2,1,0),
-xaxs        = "i",
-yaxs        = "i",
-font.main   = 1,
-cex         = .9,
-cex.main    = 1.4)
-for(i in seq_along(n_all)){
-    hist(
-    mu_hat[i,],
-    prob        = TRUE,
-    ylim        = c(0,10),
-    xlim        = c(0,1),
-    col         = "gray90",
-    xlab        = TeX("$\\hat{\\mu}^{ML}$"),
-    ylab        = "",
-    main        = sprintf("n = %d", n_all[i]),
-    cex         = 1.3)
-    lines(
-    mu_hat_y,
-    mu_hat_p[i,],
-    lwd         = 2,
-    col         = "darkorange")
-}
-dev.off()
-```
+
+Für jedes endliche $n$ kann $\hat{\mu}_{n,\mbox{\tiny ML}}$ nur die $n+1$ Werte
+$0,1/n,\ldots,1$ annehmen. In @fig-effizienz ist deshalb jeder Balken des
+Histogramms auf einen möglichen Schätzwert zentriert und hat die Breite $1/n$.
+Seine Fläche entspricht der relativen Häufigkeit dieses Schätzwerts. Mit
+wachsendem $n$ liegen die möglichen Schätzwerte enger beieinander.
 :::
 
-![Simulation der asymptotischen Effizienz des Maximum-Likelihood-Parameterschätzers für den
-Parameter eines Bernoullimodells. Mit steigendem Stichprobenumfang gleicht sich die durch
-ein Histogramm dargestellte Verteilung der simulierten Schätzerwerte der in @def-asymptotische-effizienz
-formulierten Normalverteilung](./_figures/402-effizienz){#fig-effizienz fig-align="center" width=90%}
+```{r, echo = FALSE, results = "hide"}
+speichere_abbildung("effizienz", 11.5, 3.9, function() {
+    zeichne_histogramme(mu_hat, n_all, mu_hat_y, mu_hat_p)
+})
+```
+
+![ML-Schätzung im Bernoullimodell mit $\mu=0.4$. Die Histogramme zeigen je
+10.000 Schätzwerte, die Kurven die WDFen der Normalapproximationen
+$N(\mu,\mu(1-\mu)/n)$.](./_figures/402-effizienz){#fig-effizienz fig-align="center" fig-pos="H" width=90%}
 
 ## Eigenschaften von Maximum-Likelihood-Schätzern {#sec-eigenschaften-von-maximum-likelihood-schaetzern}
 
-Das Maximum-Likelihood-Prinzip zur Gewinnung von Schätzern für Parameter Frequentistischer
-Inferenzmodelle ist durch folgendes Theorem zu den Eigenschaften von
-Maximum-Likelihood-Schätzern begründet.
+Auf die genaue Formulierung der mathematischen Voraussetzungen für die
+folgenden asymptotischen Aussagen verzichten wir hier.
 
 :::{#thm-eigenschaften-von-maximum-likelihood-schätzern}
 ## Eigenschaften von Maximum-Likelihood-Schätzern
-$y$ sei die Stichprobe eines parametrischen Produktmodells und
-$\hat{\theta}_n^{\mbox{\tiny{ML}}}$ sei ein Maximum-Likelihood-Schätzer für
-$\theta$. Dann gilt, dass $\hat{\theta}_n^{\mbox{\tiny{ML}}}$
+Es sei $\hat{\theta}_{\mbox{\tiny ML}}$ ein Maximum-Likelihood-Schätzer für
+den reellen Parameter $\theta$ eines parametrischen Produktmodells. Unter
+geeigneten Voraussetzungen gelten die folgenden Aussagen.
 
-(1) nicht notwendigerweise erwartungstreu, aber
-(2) asymptotisch erwartungstreu,
-(3) konsistent,
-(4) asymptotisch normalverteilt und
-(5) asymptotisch effizient
+(1) $\hat{\theta}_{\mbox{\tiny ML}}$ ist für endliches $n$ nicht
+    notwendigerweise erwartungstreu.
+(2) $\hat{\theta}_{\mbox{\tiny ML}}$ ist asymptotisch erwartungstreu.
+(3) $\hat{\theta}_{\mbox{\tiny ML}}$ ist konsistent.
+(4) $\hat{\theta}_{\mbox{\tiny ML}}$ ist asymptotisch normalverteilt.
+(5) $\hat{\theta}_{\mbox{\tiny ML}}$ ist asymptotisch effizient.
 
-ist.
 :::
 
-Für einen Beweis von @thm-eigenschaften-von-maximum-likelihood-schätzern
-verweisen wir auf @held2014, Abschnitt 3.4. Nutzt man also das Maximum-Likelihood-Prinzip
-zur Gewinnung eines Schätzers, so erfüllt der gewonnene Schätzer garantiert die in
-@thm-eigenschaften-von-maximum-likelihood-schätzern zusammengefassten Schätzergütekriterien.
+Zur Konsistenz und zur asymptotischen Verteilung von
+Maximum-Likelihood-Schätzern verweisen wir auf @held2014, Abschnitte 4.2.2 und
+4.2.3.
 
 ## Literaturhinweise
 
@@ -1923,48 +1878,63 @@ auf @fisher1922 zurück. @aldrich1997 gibt dazu eine historische Einordnung.
 ## Selbstkontrollfragen {.unnumbered .unlisted}
 \footnotesize
 
-1. Geben Sie die Definition des Begriffs eines Parameterpunktschätzers wieder.
+1. Geben Sie die Definition eines Parameterpunktschätzers wieder.
 1. Erläutern Sie den Begriff des Parameterpunktschätzers.
-1. Geben Sie die Definition der Begriffe der Likelihood-Funktion und der Log-Likelihood-Funktion wieder.
-1. Geben Sie die Definition des Begriffs des Maximum-Likelihood-Schätzers wieder.
-1. Erläutern Sie das Vorgehen zur Gewinnung von Maximum-Likelihood-Schätzern.
-1. Geben Sie das Theorem zum Maximum-Likelihood-Schätzer des Bernoullimodellparameters wieder.
-1. Geben Sie das Theorem zu den Maximum-Likelihood-Schätzern der Normalverteilungsmodellparameter wieder.
-1. Geben Sie die Definition des Begriffs der Erwartungstreue eines Schätzers wieder.
+1. Geben Sie die Definitionen der Likelihood-Funktion und der
+   Log-Likelihood-Funktion wieder.
+1. Geben Sie die Definition eines Maximum-Likelihood-Schätzers wieder.
+1. Erläutern Sie das Vorgehen zur Bestimmung von Maximum-Likelihood-Schätzern.
+1. Geben Sie das Theorem zum Maximum-Likelihood-Schätzer für den Parameter des
+   Bernoullimodells wieder.
+1. Geben Sie das Theorem zu den Maximum-Likelihood-Schätzern für die Parameter
+   des Normalverteilungsmodells wieder.
+1. Geben Sie die Definition der Erwartungstreue eines Schätzers wieder.
 1. Erläutern Sie den Begriff der Erwartungstreue eines Schätzers.
-1. Geben Sie die Definition der Begriffe der Varianz und des Standardfehlers eines Schätzers wieder.
-1. Geben Sie die Definition des Begriffs der Asymptotischen Erwartungstreue eines Schätzers wieder.
+1. Geben Sie die Definitionen der Varianz und des Standardfehlers eines
+   Schätzers wieder.
+1. Geben Sie die Definition der asymptotischen Erwartungstreue eines Schätzers
+   wieder.
 1. Erläutern Sie den Begriff der asymptotischen Erwartungstreue eines Schätzers.
-1. Geben Sie die Definition des Begriffs der Konsistenz eines Schätzers wieder.
+1. Geben Sie die Definition der Konsistenz eines Schätzers wieder.
 1. Erläutern Sie den Begriff der Konsistenz eines Schätzers.
-1. Geben Sie die ersten drei Aussagen des Theorems zu den Eigenschaften von Maximum-Likelihood-Schätzern wieder.
+1. Geben Sie die ersten drei Aussagen des Theorems zu den Eigenschaften von
+   Maximum-Likelihood-Schätzern wieder.
+
+\clearpage
 
 ## Lösungen {.unnumbered .unlisted}
 
 \footnotesize
 1. Siehe @def-parameterpunktschätzer.
-1. Ein Parameterpunktschätzer gibt basierend auf einer Stichprobe einen Tipp
-für den entsprechenden wahren, aber unbekannten, Parameter an.
+1. Ein Parameterpunktschätzer gibt basierend auf einer Stichprobe einen Tipp für
+   den entsprechenden wahren, aber unbekannten Parameterwert an.
 1. Siehe @def-likelihood-funktion-und-log-likelihood-funktion.
 1. Siehe @def-maximum-likelihood-schaetzer.
-1. Um einen Maximum-Likelihood-Schätzer zu gewinnen, formuliert man zunächst die
-Log-Likelihood-Funktion und bestimmt dann die Nullstellen ihrer Ableitung als
-potenzielle Maximumstellen. Dazu nutzt man in klassischen Beispielen meist die
-analytische, in der Anwendung auf komplexere Modelle dagegen meist die numerische Optimierung.
+1. Für die beobachtete Datenrealisierung maximiert man die Likelihood-Funktion
+   oder die Log-Likelihood-Funktion über dem Parameterraum. Im Inneren des
+   Parameterraums kommen bei Differenzierbarkeit Nullstellen der Ableitung
+   infrage. Man berücksichtigt auch Randpunkte und Stellen, an denen die
+   Funktion nicht differenzierbar ist, und prüft, ob und wo ein globales Maximum
+   angenommen wird.
 1. Siehe @thm-maximum-likelihood-schaetzer-des-bernoullimodells.
 1. Siehe @thm-maximum-likelihood-schaetzer-des-normalverteilungsmodells.
 1. Siehe @def-fehler-systematischer-fehler-und-erwartungstreue.
-1. Ein Schätzer heißt erwartungstreu, wenn sein Erwartungswert mit dem von ihm
-geschätzten wahren, aber unbekannten, Wert identisch ist.
+1. Ein Schätzer ist erwartungstreu, wenn sein Erwartungswert für jeden
+   Parameterwert $\theta\in\Theta$ mit dem zu schätzenden wahren, aber
+   unbekannten Wert $\tau(\theta)$ übereinstimmt.
 1. Siehe @def-varianz-und-standardfehler.
 1. Siehe @def-asymptotische-erwartungstreue.
-1. Ein Schätzer heißt asymptotisch erwartungstreu, wenn sein Erwartungswert für
-gegen unendlich gehende Stichprobenumfänge mit dem von ihm geschätzten wahren,
-aber unbekannten, Wert identisch ist.
+1. Ein Schätzer ist asymptotisch erwartungstreu, wenn sein Erwartungswert für
+   jeden Parameterwert $\theta\in\Theta$ mit wachsendem Stichprobenumfang gegen
+   den zu schätzenden wahren, aber unbekannten Wert $\tau(\theta)$ konvergiert.
 1. Siehe @def-konsistenz.
-1. Ein Schätzer heißt konsistent, wenn für große Stichprobenumfänge die
-Wahrscheinlichkeit dafür, dass der Schätzerwert vom wahren, aber unbekannten,
-Wert abweicht, beliebig klein wird.
-1. Siehe @thm-eigenschaften-von-maximum-likelihood-schätzern, Aussagen (1), (2) und (3).
+1. Ein Schätzer ist konsistent, wenn für jeden Parameterwert $\theta\in\Theta$
+   und jedes $\epsilon>0$ die Wahrscheinlichkeit einer Abweichung vom wahren,
+   aber unbekannten Wert $\tau(\theta)$ um mindestens $\epsilon$ mit wachsendem
+   Stichprobenumfang gegen null konvergiert.
+1. Ein Maximum-Likelihood-Schätzer ist bei endlichem Stichprobenumfang nicht
+   notwendigerweise erwartungstreu. Unter den Voraussetzungen von
+   @thm-eigenschaften-von-maximum-likelihood-schätzern ist er asymptotisch
+   erwartungstreu und konsistent.
 
 \normalsize

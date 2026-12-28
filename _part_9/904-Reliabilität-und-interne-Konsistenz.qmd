@@ -1,0 +1,1847 @@
+# Reliabilität und interne Konsistenz {#sec-reliabilitaet-und-interne-konsistenz}
+
+## Reliabilität {#sec-reliabilität}
+
+Die *Reliabilität* einer Testmessung ist das zentrale Konzept der klassischen Testtheorie.
+Wir folgen hier dem Ansatz nach @lord1968, wonach die Reliabilität
+einer Testmessung als quadrierte Korrelation von beobachtetem und wahrem Wert definiert
+ist. Basierend auf den Eigenschaften des Stichprobenmodells multipler
+Testmessungen ergeben
+sich dann verschiedene Möglichkeiten, diese Korrelation darzustellen und damit
+verschiedene Möglichkeiten, die Reliabilität einer Testmessung zu interpretieren.
+Allerdings ergibt sich dabei keine Möglichkeit, die Reliabilität von Testmessungen
+empirisch zu messen. Zentral ist dann die Übertragung des Konzepts der Reliabilität
+in das Stichprobenmodell paralleler Testmessungen. Die so definierte
+*Paralleltestreliabilität*
+ist dann empirisch schätzbar.
+
+
+Wir beginnen zunächst mit der Definition der Reliabilität einer Testmessung im
+Stichprobenmodell multipler Testmessungen.
+
+:::{#def-reliabilität-einer-testmessung}
+
+## Reliabilität einer Testmessung
+
+Gegeben sei das Stichprobenmodell multipler Testmessungen für eine beliebige
+Testmessung $j$ mit $1 \le j \le m$,
+\begin{equation}
+\mathbb{P}(\tau_{1j},y_{1j}, ..., \tau_{nj}, y_{nj})
+:= \prod_{i=1}^n \mathbb{P}(\tau_{ij},y_{ij})
+:= \prod_{i=1}^n \mathbb{P}(y_{ij}|\tau_{ij})\mathbb{P}(\tau_{ij})
+\end{equation}
+wobei nach Definition des Modells gilt, dass
+\begin{equation}
+\mathbb{P}(\tau_{1j},y_{1j}) = \cdots = \mathbb{P}(\tau_{nj},y_{nj}).
+\end{equation}
+Die *Reliabilität der Testmessung $j$* ist dann definiert als
+\begin{equation}
+\mbox{R}_j := \rho(y_{ij},\tau_{ij})^2 \mbox{ für ein beliebiges } 1 \le i \le n.
+\end{equation}
+:::
+
+Vor dem Hintergrund des Populationsmodells einer Testmessung
+@def-vereinfachtes-modell-der-klassischen-testtheorie schreibt man auch
+\begin{equation}
+\mbox{R} = \rho(y,\tau)^2.
+\end{equation}
+Per Definition ist die Reliabilität einer Testmessung also die quadrierte Korrelation
+von beobachtetem und wahrem Wert. Mit
+\begin{equation}
+-1 \le \rho(y_{ij},\tau_{ij})\le 1
+\end{equation}
+folgt direkt, dass für die Reliabilität einer Testmessung gilt, dass
+\begin{equation}
+0 \le \mbox{R}_j \le 1
+\end{equation}
+Die Aussage $\mbox{R}_j = 0$ impliziert dann $\rho(y_{ij},\tau_{ij}) = 0$, also
+die Unkorreliertheit von beobachtetem und wahrem Wert, und damit den Umstand,
+dass der beobachtete Wert hinsichtlich des wahren Werts nicht aussagekräftig ist.
+$\mbox{R}_j= 1$ dagegen impliziert $\rho(y_{ij},\tau_{ij}) = \pm 1$, also die deterministische
+linear-affine Abhängigkeit von beobachtetem und wahrem Wert und damit, dass der
+beobachtete Wert hinsichtlich des wahren Werts vollständig aussagekräftig ist.
+
+Folgendes Theorem zeigt weitere Möglichkeiten auf, die Reliabilität einer Testmessung
+äquivalent zu formulieren und damit zu interpretieren.
+
+:::{#thm-eigenschaften-der-reliabilität-einer-testmessung}
+## Eigenschaften der Reliabilität einer Testmessung
+
+Gegeben sei das Stichprobenmodell multipler Testmessungen für eine beliebige
+Testmessung $j$ mit $1 \le j \le m$,
+\begin{equation}
+\mathbb{P}(\tau_{1j},y_{1j}, ..., \tau_{nj}, y_{nj})
+:= \prod_{i=1}^n \mathbb{P}(y_{ij}|\tau_{ij})\mathbb{P}(\tau_{ij}).
+\end{equation}
+Dann gilt für die Reliabilität $\mbox{R}_j$ der Testmessung $j$, dass
+
+(1) $\mbox{R}_j = \frac{\mathbb{V}(\tau_{ij})}{\mathbb{V}(y_{ij})}$
+(2) $\mbox{R}_j = 1 - \frac{\mathbb{V}(\varepsilon_{ij})}{\mathbb{V}(y_{ij})}$
+
+für alle $1 \le i \le n$.
+
+:::
+
+:::{.proof}
+
+\noindent (1) Mit Aussage (5) von @thm-eigenschaften-bezüglich-einer-testmessung gilt
+\begin{equation}
+\mbox{R}_j
+= \rho(y_{ij},\tau_{ij})^2
+= \left(\frac{\mathbb{C}(y_{ij},\tau_{ij})}{\mathbb{S}(y_{ij})\mathbb{S}(\tau_{ij})}\right)^2
+= \frac{\mathbb{C}(y_{ij},\tau_{ij})^2}{\mathbb{V}(y_{ij})\mathbb{V}(\tau_{ij})}
+= \frac{\mathbb{V}(\tau_{ij})^2}{\mathbb{V}(y_{ij})\mathbb{V}(\tau_{ij})}
+= \frac{\mathbb{V}(\tau_{ij})}{\mathbb{V}(y_{ij})}.
+\end{equation}
+
+\noindent (2) Mit Aussage (4) von @thm-eigenschaften-bezüglich-einer-testmessung
+gilt dann weiter
+\begin{equation}
+\mbox{R}_j
+= \frac{\mathbb{V}(\tau_{ij})}{\mathbb{V}(y_{ij})}
+= \frac{\mathbb{V}(y_{ij})-\mathbb{V}(\varepsilon_{ij})}{\mathbb{V}(y_{ij})}
+= \frac{\mathbb{V}(y_{ij})}{\mathbb{V}(y_{ij})} - \frac{\mathbb{V}(\varepsilon_{ij})}{\mathbb{V}(y_{ij})}
+= 1 - \frac{\mathbb{V}(\varepsilon_{ij})}{\mathbb{V}(y_{ij})}.
+\end{equation}
+:::
+
+Die Definition der Reliabilität und die in
+@thm-eigenschaften-der-reliabilität-einer-testmessung dargestellten Äquivalenzen
+gehen auf @kelley1927, @guttman1945 sowie @lord1968 zurück. Da die wahren Werte
+$\tau_{ij}$ und die Messfehler $\varepsilon_{ij}$ latent sind, liefern diese
+Darstellungen zunächst theoretische Interpretationen der Reliabilität. Die erste
+Aussage beschreibt die Reliabilität als Anteil der Varianz der wahren Werte an
+der Varianz der beobachteten Werte:
+\begin{equation}
+\mbox{R}_j
+= \frac{\mathbb{V}(\tau_{ij})}{\mathbb{V}(y_{ij})}
+= \frac{\mathbb{V}(\tau_{ij})}
+{\mathbb{V}(\tau_{ij})+\mathbb{V}(\varepsilon_{ij})}.
+\end{equation}
+Bei $\mathbb{V}(\tau_{ij})=0$ ergibt sich $\mbox{R}_j=0$, bei
+$\mathbb{V}(\varepsilon_{ij})=0$ dagegen $\mbox{R}_j=1$. Eine Reliabilität
+$\mbox{R}_j>0$ setzt somit eine von Null verschiedene Varianz der wahren Werte
+voraus. Die diesen Darstellungen zugrunde liegende Trennung in „wahre“ Anteile
+und Messfehler ist allerdings nicht unumstritten. Cronbach
+[-@cronbach1947, S. 6–7] kritisiert diese Trennung bei der Definition der
+Reliabilität.
+
+Um das Konzept der Reliabilität nun anhand empirischer Daten von beobachteten Werten
+schätzbar zu machen, bedarf es seiner Übertragung in das Stichprobenmodell
+paralleler Testmessungen.
+Wir definieren daher zunächst explizit die Reliabilität einer Paralleltestmessung.
+
+:::{#def-reliabilität-einer-paralleltestmessung}
+
+## Reliabilität einer Paralleltestmessung
+
+Gegeben sei das Stichprobenmodell paralleler Testmessungen für eine beliebige
+Testmessung $j$ mit $1 \le j \le m$,
+\begin{equation}
+\mathbb{P}(\tau_{1},y_{1j}, ..., \tau_{n},y_{nj})
+:= \prod_{i=1}^n \mathbb{P}(\tau_i, y_{ij})
+= \prod_{i=1}^n \mathbb{P}(\tau_i)\mathbb{P}(y_{ij}|\tau_i)
+\end{equation}
+wobei nach Definition des Modells gilt, dass
+\begin{equation}
+\mathbb{P}(\tau_{1},y_{1j}) = \cdots = \mathbb{P}(\tau_{n},y_{nj}).
+\end{equation}
+Die *Reliabilität der Paralleltestmessung $j$* ist dann definiert als
+\begin{equation}
+\mbox{R}_j := \rho(y_{ij},\tau_{i})^2 \mbox{ für ein beliebiges } 1 \le i \le n.
+\end{equation}
+:::
+
+Vor dem Hintergrund des Populationsmodells einer Testmessung
+(@def-vereinfachtes-modell-der-klassischen-testtheorie) schreibt man auch hier
+\begin{equation}
+\mbox{R}=\rho(y,\tau)^2.
+\end{equation}
+Praktisch bedeutsam ist nun folgendes Theorem.
+
+:::{#thm-paralleltestreliabilität}
+## Paralleltestreliabilität
+
+Gegeben sei das Stichprobenmodell paralleler Testmessungen
+\begin{equation}
+\mathbb{P}(\tau_{1},y_{1j}, ..., \tau_{n},y_{nj})
+:= \prod_{i=1}^n \mathbb{P}(\tau_i, y_{ij})
+= \prod_{i=1}^n \mathbb{P}(\tau_i)\mathbb{P}(y_{ij}|\tau_i)
+\end{equation}
+Dann gelten
+
+(1) $\mbox{R}_j = \frac{\mathbb{V}(\tau_{i})}{\mathbb{V}(y_{ij})}$ für alle $1 \le j \le m$.
+(2) $\mbox{R}_j = 1 - \frac{\mathbb{V}(\varepsilon_{ij})}{\mathbb{V}(y_{ij})}$ für alle $1 \le j \le m$.
+(3) $\mbox{R}_j = \rho(y_{ij},y_{ik}) = \mbox{R}_k$ für alle $1 \le j,k \le m$
+    mit $j \neq k$.
+
+:::
+
+:::{.proof}
+
+\noindent (1) Mit Aussage (5) von @thm-eigenschaften-bezüglich-einer-testmessung gilt
+\begin{equation}
+\mbox{R}_j
+= \rho(y_{ij},\tau_{i})^2
+= \left(\frac{\mathbb{C}(y_{ij},\tau_{i})}{\mathbb{S}(y_{ij})\mathbb{S}(\tau_{i})}\right)^2
+= \frac{\mathbb{C}(y_{ij},\tau_{i})^2}{\mathbb{V}(y_{ij})\mathbb{V}(\tau_{i})}
+= \frac{\mathbb{V}(\tau_{i})^2}{\mathbb{V}(y_{ij})\mathbb{V}(\tau_{i})}
+= \frac{\mathbb{V}(\tau_{i})}{\mathbb{V}(y_{ij})}.
+\end{equation}
+\noindent (2) Mit Aussage (4) von @thm-eigenschaften-bezüglich-einer-testmessung gilt dann weiter
+\begin{equation}
+\mbox{R}_j
+= \frac{\mathbb{V}(\tau_{i})}{\mathbb{V}(y_{ij})}
+= \frac{\mathbb{V}(y_{ij})-\mathbb{V}(\varepsilon_{ij})}{\mathbb{V}(y_{ij})}
+= \frac{\mathbb{V}(y_{ij})}{\mathbb{V}(y_{ij})} - \frac{\mathbb{V}(\varepsilon_{ij})}{\mathbb{V}(y_{ij})}
+= 1 - \frac{\mathbb{V}(\varepsilon_{ij})}{\mathbb{V}(y_{ij})}.
+\end{equation}
+\noindent (3) Mit Aussagen (2) und (5) von
+@thm-eigenschaften-des-modells-paralleler-testmessungen-bezueglich-zweier-testmessungen
+gilt dann weiter
+\begin{equation}
+\mbox{R}_j
+= \frac{\mathbb{V}(\tau_{i})}{\mathbb{V}(y_{ij})}
+= \frac{\mathbb{C}(y_{ij},y_{ik})}{\sqrt{\mathbb{V}(y_{ij})}\sqrt{\mathbb{V}(y_{ij})}}
+= \frac{\mathbb{C}(y_{ij},y_{ik})}{\sqrt{\mathbb{V}(y_{ij})}\sqrt{\mathbb{V}(y_{ik})}}
+= \rho(y_{ij},y_{ik})
+\end{equation}
+und dass ebenso
+\begin{equation}
+\mbox{R}_k
+= \frac{\mathbb{V}(\tau_{i})}{\mathbb{V}(y_{ik})}
+= \frac{\mathbb{C}(y_{ij},y_{ik})}{\sqrt{\mathbb{V}(y_{ik})}\sqrt{\mathbb{V}(y_{ik})}}
+= \frac{\mathbb{C}(y_{ij},y_{ik})}{\sqrt{\mathbb{V}(y_{ij})}\sqrt{\mathbb{V}(y_{ik})}}
+= \rho(y_{ij},y_{ik}).
+\end{equation}
+:::
+
+Aussagen (1) und (2) von @thm-paralleltestreliabilität sind analog zu den Aussagen
+von  @thm-eigenschaften-der-reliabilität-einer-testmessung. Aussage (3) von
+@thm-paralleltestreliabilität begründet das praktische Vorgehen zur
+Reliabilitätsschätzung mithilfe von Parallel- oder Retestverfahren. Zur Bestimmung
+der Reliabilität eines Tests nutzt man entsprechend eine Schätzung der Korrelation
+zweier paralleler Testmessungen und die klassische Testtheorie begründet dieses Vorgehen
+unter der Annahme von latenten wahren Werten und Messfehlern. Vereinfacht wird
+Aussage (3)
+von @thm-paralleltestreliabilität oft dadurch ausgedrückt, dass man sagt, dass "die
+Korrelation paralleler Testmessungen gleich ihrer Reliabilität ist".
+
+
+:::{#exm-paralleltestreliabilitaet-normalverteilungsmodell}
+## Paralleltestreliabilität im Normalverteilungsmodell
+
+Wir betrachten den Fall zweier Testmessungen $j = 1,2$ im Stichprobenmodell
+paralleler Testmessungen.
+Für  alle $i = 1,...,n$ seien, wobei wir der notationellen Einfachheit halber auf das
+$i$ Subskript verzichten wollen,
+\begin{equation}
+p(t) =  N(t; 0,\sigma_\tau^2)
+\mbox{ und }
+p(\tilde{y}_1|t) :=  N(\tilde{y}_1; t,\sigma_{\varepsilon}^2) \mbox{ und } p(\tilde{y}_2|t) :=  N(\tilde{y}_2; t,\sigma_{\varepsilon}^2)
+\end{equation}
+Für Person $i$ gibt es also nur eine Zufallsvariable für den wahren Wert für alle Testmessungen
+und die Propensitätsverteilungen unterscheiden sich zwischen Testmessungen nicht.
+Dann gilt zunächst mit dem Theorem zu gemeinsamen Normalverteilungen (@thm-gemeinsame-normalverteilungen)
+mit $A := 1$ und $b := 0$
+\begin{equation}
+p(t)p(\tilde{y}_1|t)
+= p(t,\tilde{y}_1)
+= N\left(
+\begin{pmatrix} t \\ \tilde{y}_1 \end{pmatrix};
+\begin{pmatrix} 0 \\ 0 \end{pmatrix},
+\begin{pmatrix} \sigma_{\tau}^2 & \sigma_{\tau}^2  \\  \sigma_{\tau}^2  & \sigma_{\tau}^2 + \sigma_{\varepsilon}^2  \end{pmatrix}
+\right)
+\end{equation}
+und weiterhin mit $A := \begin{pmatrix} 1 & 0\end{pmatrix}$ und $b := 0$
+\begin{equation}
+p(t,\tilde{y}_1)p(\tilde{y}_2|t)
+= p(t,\tilde{y}_1,\tilde{y}_2)
+= N\left(
+\begin{pmatrix} t  \\ \tilde{y}_1 \\ \tilde{y}_2 \end{pmatrix};
+\begin{pmatrix} 0 \\ 0 \\ 0 \end{pmatrix},
+\begin{pmatrix}
+\sigma_{\tau}^2  & \sigma_{\tau}^2                      & \sigma_{\tau}^2                   \\
+\sigma_{\tau}^2  & \sigma_{\tau}^2 + \sigma_{\varepsilon}^2    & \sigma_{\tau}^2                   \\
+\sigma_{\tau}^2  & \sigma_{\tau}^2                      & \sigma_{\tau}^2 + \sigma_{\varepsilon}^2
+\end{pmatrix}
+\right)
+\end{equation}
+Damit gilt dann durch Ablesen am Kovarianzmatrixparameter von $p(t,\tilde{y}_1,\tilde{y}_2)$, dass
+\begin{equation}
+\rho(y_1, y_2)
+= \frac{\mathbb{C}(y_1, y_2)}{\sqrt{\mathbb{V}(y_1)}\sqrt{\mathbb{V}(y_2)}}
+= \frac{\sigma_{\tau}^2}{\sqrt{\sigma_{\tau}^2 + \sigma_{\varepsilon}^2}\sqrt{\sigma_{\tau}^2 + \sigma_{\varepsilon}^2}}
+= \frac{\sigma_{\tau}^2}{\sigma_{\tau}^2 + \sigma_{\varepsilon}^2}.
+\end{equation}
+Insbesondere gilt also auch für $j = 1,2$
+\begin{equation}
+\mbox{R}_j
+= \rho(y_j,\tau)^2
+= \left(\frac{\mathbb{C}(y_j,\tau)}{\mathbb{S}(y_j)\mathbb{S}(\tau)}\right)^2
+= \frac{\mathbb{C}(y_j,\tau)^2}{\mathbb{V}(y_j)\mathbb{V}(\tau)}
+= \frac{\left(\sigma_\tau^2\right)^2}{(\sigma_{\tau}^2 + \sigma_{\varepsilon}^2)\sigma_\tau^2}
+= \frac{\sigma_\tau^2}{\sigma_{\tau}^2 + \sigma_{\varepsilon}^2}
+= \rho(y_1, y_2).
+\end{equation}
+Gilt also beispielsweise $\sigma_{\tau}^2 := 1.0$ und  $\sigma_{\varepsilon}^2 := 0.2$,
+so ergibt sich für die Paralleltestreliabilität
+\begin{equation}
+\mbox{R}_j = \rho(y_j,\tau)^2 = \rho(y_1, y_2) = \frac{1.0}{1.0 + 0.2} \approx 0.83.
+\end{equation}
+Man beachte, dass es sich hierbei um eine auf Grundlage der Modellparameter
+bestimmte Größe, nicht um eine basierend auf beobachteten Daten geschätzte
+Größe handelt.
+
+:::
+
+## Praxis der Reliabilitätsschätzung {#sec-praxis-der-reliabilitätsschätzung}
+
+Zur praktischen Schätzung der Reliabilität können die beobachteten Werte zweier
+Testmessungen miteinander korreliert werden. Beim Paralleltestverfahren werden
+dazu zwei unterschiedliche Testformen eingesetzt, beim Retestverfahren wird
+derselbe Test zu zwei Zeitpunkten durchgeführt. In beiden Fällen setzt die
+Interpretation der Stichprobenkorrelation als Reliabilitätsschätzer voraus,
+dass die Messungen als parallel angenommen werden können. Die beiden Verfahren
+unterscheiden sich vor allem darin, wie diese Annahme praktisch umgesetzt wird
+und welche Einflüsse sie infrage stellen können.
+
+### Praxis der Paralleltestreliabilitätsschätzung {-}
+
+Bei der Paralleltestreliabilitätsschätzung bearbeiten dieselben Personen zwei
+Testformen, die als parallele Messungen desselben Merkmals aufgefasst werden
+sollen. Die Konstruktion einer geeigneten Parallelform stellt dabei eine
+besondere Herausforderung dar. Ihre Items müssen sich von denen des
+Originaltests unterscheiden und ihnen gleichzeitig hinreichend ähnlich sein.
+Einerseits soll die zweite Testform keine bloße Wiederholung bereits bekannter
+Aufgaben darstellen. Andererseits sollen beide Testformen dasselbe Merkmal
+unter möglichst vergleichbaren Bedingungen erfassen.
+
+Die Ähnlichkeit der Items ist auch bei der Wahl des zeitlichen Abstands zwischen
+den Testmessungen zu berücksichtigen. Je ähnlicher die Items sind, desto größer
+sollte dieser Abstand sein, um Erinnerungs- und Lerneffekte zu vermindern. Je
+unähnlicher die Items sind, desto kürzer kann der Abstand gewählt werden. Ein
+kurzer Abstand soll insbesondere systematische Einflüsse verringern, die sich
+durch Veränderungen zwischen den beiden Messzeitpunkten ergeben können. Die
+Wahl des Testabstands muss somit sowohl die Ähnlichkeit der Testformen als auch
+mögliche zeitliche Veränderungen berücksichtigen.
+
+Bei Leistungstests ist die Konstruktion von Parallelformen zum Teil möglich.
+So existieren für manche Aufmerksamkeits- und Schuleignungstests sowie für
+manche Subtests von Intelligenztests entsprechende Parallelformen. Zur
+empirischen Beurteilung werden die Stichprobenmittel und
+Stichprobenstandardabweichungen beider Testformen sowie die Korrelation ihrer
+beobachteten Werte bestimmt. Ähneln sich die Stichprobenmittel und
+Stichprobenvarianzen bei gleichzeitig hoher Korrelation, so wird dies als
+Hinweis auf die Parallelität der Testformen gewertet. Unter der Annahme
+paralleler Testmessungen dient die Stichprobenkorrelation dann als Schätzer der
+Reliabilität.
+
+Bei Persönlichkeitsfragebögen oder klinischen Tests gestaltet sich die
+Konstruktion von Parallelformen dagegen häufig schwieriger. Diese Tests sind
+meist gerade durch ihre speziellen Items und die darin angesprochenen Inhalte
+charakterisiert. Ein Austausch der Items kann deshalb auch verändern, welche
+Aspekte des Merkmals erfasst werden. Für die Konstruktion geeigneter
+Parallelformen müssten große Pools ähnlicher Items existieren, aus denen sich
+unterschiedliche, aber vergleichbare Testformen zusammenstellen lassen
+[@moosbrugger2012, Kapitel 6; @pospeschill2022, Kapitel 6].
+
+### Praxis der Retestreliabilitätsschätzung {-}
+
+Bei der Retestreliabilitätsschätzung wird derselbe Test an derselben Stichprobe
+zu zwei Zeitpunkten durchgeführt. Anschließend wird die Korrelation der
+beobachteten Werte über beide Testdurchführungen berechnet. Diese
+Stichprobenkorrelation wird häufig als $r_{tt}$ bezeichnet. Anders als beim
+Paralleltestverfahren muss hierfür keine zweite Testform konstruiert werden.
+Stattdessen wird untersucht, inwieweit die beobachteten Werte bei einer
+Wiederholung desselben Tests übereinstimmen.
+
+Damit die Retestkorrelation als Schätzer der Reliabilität interpretiert werden
+kann, werden die Annahmen des Stichprobenmodells paralleler Testmessungen
+vorausgesetzt.
+Insbesondere muss der wahre Wert einer Testperson über die beiden
+Messzeitpunkte hinweg konstant bleiben. Außerdem müssen die bedingten
+Varianzen der beobachteten Werte bei beiden Testdurchführungen übereinstimmen.
+Die bloße Wiederholung desselben Tests gewährleistet diese Voraussetzungen
+jedoch nicht. Zwischen den Messzeitpunkten können sich sowohl die Ausprägung
+des untersuchten Merkmals als auch die Bedingungen seiner Erfassung verändern.
+
+Veränderungen, die bei den Testpersonen unterschiedlich ausgeprägt sind,
+können die Retestkorrelation verringern. Dazu zählen beispielsweise
+interindividuell unterschiedliche Übungseffekte, Tagesformen, Veränderungen
+instabiler Merkmale oder Erinnerungseffekte. Die beobachteten Unterschiede
+zwischen den Messzeitpunkten können dann neben Messfehlern auch Veränderungen
+der wahren Werte widerspiegeln. Eine niedrige Retestkorrelation lässt sich
+unter diesen Umständen nicht eindeutig auf eine geringe Reliabilität der
+einzelnen Testmessungen zurückführen.
+
+Bei der Wahl des zeitlichen Abstands zwischen den Testdurchführungen sind
+deshalb unterschiedliche Einflüsse abzuwägen. Kurze Test-Retest-Intervalle
+begrenzen die Gelegenheit für Veränderungen des Merkmals, begünstigen aber
+Erinnerungen an die erste Testdurchführung. Bei längeren Intervallen sind
+solche Erinnerungseffekte weniger wahrscheinlich, dafür können sich die wahren
+Werte stärker verändern. Ein geeigneter Testabstand hängt somit auch davon ab,
+wie zeitlich stabil das untersuchte Merkmal ist und wie stark die erste
+Testdurchführung die zweite beeinflussen kann.
+
+Eine Veränderung der wahren Werte muss allerdings nicht zwangsläufig zu einer
+geringeren Retestkorrelation führen. Verschieben sich beispielsweise die
+wahren Werte aller Testpersonen um denselben Betrag, bleibt die Korrelation
+unverändert. Im Stichprobenmodell multipler Testmessungen lässt sich eine solche
+Verschiebung durch wesentlich $\tau$-äquivalente Testmessungen beschreiben.
+Eine hohe Retestkorrelation allein belegt daher nicht, dass die wahren Werte
+über die Messzeitpunkte hinweg konstant geblieben sind
+[@moosbrugger2012, Kapitel 6; @pospeschill2022, Kapitel 6].
+@fig-test-retest-dynamiken veranschaulicht anhand von fünf Testpersonen,
+wie unterschiedliche zeitliche Veränderungen der wahren Werte die
+Retestkorrelation beeinflussen können.
+
+```{r, include = FALSE, eval = FALSE, cache = FALSE}
+cairo_pdf("C:/Home/Home/pdwp-online/dirk-ostwald.github.io/_part_9/_figures/904-test-retest-dynamiken.pdf", width = 8, height = 8)
+par(
+family      = "sans",
+mfrow       = c(2,2),
+mar         = c(4,4,3,1),
+pty         = "s",
+bty         = "l",
+lwd         = 1,
+las         = 1,
+mgp         = c(2,1,0),
+xaxs        = "i",
+yaxs        = "i",
+font.main   = 1,
+cex         = 1,
+cex.main    = 1)
+x           = 1:2
+Tau         = list(
+              cbind(c(1.2, 2.3, 3.4, 4.5, 5.6),
+                    c(1.2, 2.3, 3.4, 4.5, 5.6)),
+              cbind(c(5.4, 4.3, 3.5, 2.4, 1.3),
+                    c(4.7, 5.8, 3.5, 4.1, 2.0)),
+              cbind(c(1.2, 2.2, 3.2, 4.2, 5.2),
+                    c(2.0, 3.0, 4.0, 5.0, 6.0)),
+              cbind(c(5.0, 4.0, 3.0, 2.0, 1.0),
+                    c(5.2, 4.8, 4.1, 3.7, 2.8)))
+Titel       = c("A. Zeitlich stabiles Merkmal",
+                "B. Zeitlich instabiles Merkmal",
+                "C. Systematischer Effekt",
+                "D. Unsystematischer Effekt")
+for(p in 1:4){
+  matplot(
+  x,
+  t(Tau[[p]]),
+  type        = "l",
+  lty         = 1,
+  col         = "black",
+  xaxt        = "n",
+  xlab        = ifelse(p %in% c(3,4), "Zeitpunkt", ""),
+  ylab        = ifelse(p %in% c(1,3), "Wahrer Wert", ""),
+  xlim        = c(.8, 2.2),
+  ylim        = c(.5, 6.5),
+  main        = Titel[p])
+  axis(1, at = x, labels = c("Test", "Retest"))
+  for(i in 1:5){
+    points(
+    x,
+    Tau[[p]][i, ],
+    pch         = 21,
+    col         = "white",
+    bg          = "black",
+    cex         = 1.1)
+  }
+}
+invisible(dev.off())
+```
+
+![Potentielle Dynamiken wahrer Werte von fünf Testpersonen zwischen Test
+und Retest, nach @pospeschill2022 [Kapitel 6]. Jede Linie verbindet die
+wahren Werte einer Person. **A** Identische wahre Werte bei einem stabilen
+Merkmal sind mit einer hohen Retestkorrelation vereinbar.
+**B** Variierende wahre Werte bei einem instabilen Merkmal können die
+Retestkorrelation verringern. **C** Eine für alle Personen identische
+Verschiebung der wahren Werte lässt deren Korrelation unverändert.
+**D** Personenabhängige Veränderungen der wahren Werte können die
+Retestkorrelation auch bei erhaltener Rangfolge verringern.](./_figures/904-test-retest-dynamiken.pdf){#fig-test-retest-dynamiken fig-align="center" width=65%}
+
+
+
+
+Wie üblich wird die Korrelation zweier paralleler Testmessungen in der Anwendung
+durch eine Stichprobenkorrelation geschätzt. Wir formulieren dies für das vorliegende
+Szenario mithilfe folgender Definition.
+
+
+
+:::{#def-paralleltestreliabilitätsschätzer}
+## Reliabilitätsschätzer bei parallelen Testmessungen
+
+Gegeben sei das Stichprobenmodell paralleler Testmessungen für $n$ Personen und
+zwei Testmessungen $j = 1,2$,
+\begin{equation}
+\mathbb{P}(\tau_1,y_{11},y_{12},...,\tau_n,y_{n1},y_{n2}) =
+\prod_{i=1}^n\mathbb{P}(\tau_i)\mathbb{P}(y_{i1}|\tau_i)\mathbb{P}(y_{i2}|\tau_i).
+\end{equation}
+Dann wird der  mit den Stichprobenmitteln
+\begin{equation}
+\bar{y}_1 := \frac{1}{n}\sum_{i=1}^n y_{i1}
+\mbox{ und }
+\bar{y}_2 := \frac{1}{n}\sum_{i=1}^n y_{i2}
+\end{equation}
+definierte Stichprobenkorrelationskoeffizient
+\begin{equation}
+r_{12}:= \frac{\frac{1}{n-1}\sum_{i=1}^n(y_{i1} - \bar{y}_1)(y_{i2} - \bar{y}_2)}{\sqrt{\frac{1}{n-1}\sum_{i=1}^n (y_{i1} - \bar{y}_1)^2}\sqrt{\frac{1}{n-1}\sum_{i=1}^n (y_{i2} - \bar{y}_2)^2}}
+\end{equation}
+*Reliabilitätsschätzer* genannt.
+:::
+
+Der Schätzer wird sowohl bei Paralleltest- als auch bei Retestverfahren
+verwendet, sofern die jeweiligen Messungen als parallel angenommen werden
+können.
+
+:::{#exm-schaetzung-paralleltestreliabilitaet}
+## Schätzung der Paralleltestreliabilität
+
+Bekanntlich bietet **R**  mit der `cor()`-Funktion eine Möglichkeit,
+Stichprobenkorrelationskoeffizienten zu berechnen. Wir demonstrieren dies an
+einem Simulationsbeispiel. Dazu seien
+\begin{equation}
+p(t_i) =  N(t_i; 0,\sigma_\tau^2)
+\mbox{ und }
+p(y_{ij}|t_i) :=  N(y_{ij}; t_i,\sigma_{\varepsilon}^2)
+\end{equation}
+für $j = 1,2$ mit $\sigma_\tau^2 := 1.0$ und $\sigma_{\varepsilon}^2 := 0.2$  für $i = 1,...,30$.
+Die wahre, aber unbekannte, Paralleltestreliabilität ergibt sich hier zu
+\begin{equation}
+R_{12} = \frac{1.0}{1.0 + 0.2} \approx 0.833.
+\end{equation}
+Anhand von $n = 30$ simulierten Datenpunkten wird diese in folgender Simulation
+als $r_{12} = 0.857$ geschätzt.
+
+\tiny
+```{r, echo = TRUE}
+set.seed(1)
+# Modellformulierung
+n               = 30                                      # Personenanzahl
+m               = 2                                       # Testmessungsanzahl
+sigsqr_tau      = 1                                       # Varianz der wahren Werte
+sigsqr_eps      = .2                                      # Varianz der Messfehler
+R_12            = sigsqr_tau/(sigsqr_tau+sigsqr_eps)      # Paralleltestreliabilität
+
+# Modellsimulation
+T               = matrix(rep(NaN, n)  , nrow = n)         # Array der wahren Werte
+Y               = matrix(rep(NaN, n*m), nrow = n)         # Array der beobachteten Werte
+E               = matrix(rep(NaN, n*m), nrow = n)         # Messfehler-Array
+for(i in 1:n){                                            # Personeniterationen
+    T[i]        = rnorm(1,1,sqrt(sigsqr_tau))             # Realisierung des wahren Werts für j = 1,2
+    for(j in 1:m){                                        # Testmessungsiterationen
+        Y[i,j]  = rnorm(1,T[i],sqrt(sigsqr_eps))          # Realisierung des beobachteten Werts
+        E[i,j]  = Y[i,j] - T[i]}}                         # Messfehler-Realisierung
+
+# Modelleigenschaftsschätzung
+r_12            = cor(Y[,1],Y[,2])                        # Reliabilitätsschätzer
+cat("Paralleltestreliabilität R_12 : ", round(R_12,4),    # Ausgabe w.a.u. Paralleltestreliabilität
+    "\nReliabilitätsschätzer r_12    : ", round(r_12,4))  # Ausgabe geschätzte Paralleltestreliabilität
+```
+\normalsize
+
+:::
+
+Um neben einem Punktschätzer auch ein Konfidenzintervall für die Paralleltestreliabilität anzugeben,
+ist eine Annahme zur empirischen Verteilung des Reliabilitätsschätzers erforderlich. Dazu
+nutzt man üblicherweise folgende Aussage zur asymptotischen Verteilung einer Stichprobenkorrelation.
+
+:::{#thm-approximative-verteilung-der-fishertransformation-einer-stichprobenkorrelation}
+
+## Approximative Verteilung der Fishertransformation einer Stichprobenkorrelation
+Gegeben sei eine Stichprobe $(y_{11},y_{12}),...,(y_{n1},y_{n2}) \sim \mathbb{P}(y_1,y_2)$
+von Beobachtungen zweier Zufallsvariablen $y_1$ und $y_2$ mit Korrelation
+$\rho := \rho(y_1,y_2)$ und Stichprobenkorrelation $r$. Weiterhin bezeichne
+\begin{equation}
+\tilde{r} := \frac{1}{2} \ln \left(\frac{1 + r}{1 - r} \right)
+\end{equation}
+die *Fishertransformation* von $r$. Dann ist $\tilde{r}$
+asymptotisch normalverteilt mit
+\begin{equation}
+\tilde{r} \stackrel{a}{\sim}  N\left(\frac{1}{2}\ln\left(\frac{1+\rho}{1-\rho}\right), (n-3)^{-1} \right).
+\end{equation}
+:::
+
+Wir verzichten auf einen Beweis von @thm-approximative-verteilung-der-fishertransformation-einer-stichprobenkorrelation
+und verweisen für eine ausführliche Darstellung auf Kapitel 32 in @johnson1994.
+@thm-approximative-verteilung-der-fishertransformation-einer-stichprobenkorrelation
+bildet die Grundlage zur Konstruktion des in folgendem Theorem angegebenen approximativen
+Konfidenzintervalls für eine Korrelation.
+
+:::{#thm-approximatives-konfidenzintervall-einer-korrelation}
+## Approximatives Konfidenzintervall einer Korrelation
+Gegeben sei eine Stichprobe $(y_{11},y_{12}),...,(y_{n1},y_{n2}) \sim \mathbb{P}(y_1,y_2)$
+von Beobachtungen zweier Zufallsvariablen $y_1$ und $y_2$ mit Korrelation $\rho$,
+Stichprobenkorrelation $r$ und Fishertransformation $\tilde{r}$. Ferner sei
+$\delta \in ]0,1[$ ein Konfidenzlevel und es sei
+\begin{equation}
+z_\delta := \phi^{-1}\left(\frac{1+\delta}{2}\right)
+\end{equation}
+mit der inversen KVF $\phi^{-1}$ einer standardnormalverteilten Zufallsvariablen.
+Schließlich seien
+\begin{equation}
+\tilde{r}_u := \tilde{r} - z_\delta\left(\sqrt{n - 3}\right)^{-1}
+\mbox{ und }
+\tilde{r}_o := \tilde{r} + z_\delta\left(\sqrt{n - 3}\right)^{-1}.
+\end{equation}
+Dann gilt für $n \to \infty$ für das Intervall
+\begin{equation}
+\kappa(r) :=
+\left[
+\frac{\exp(2\tilde{r}_u)- 1}{\exp(2\tilde{r}_u) + 1},
+\frac{\exp(2\tilde{r}_o)- 1}{\exp(2\tilde{r}_o) + 1}
+\right],
+\end{equation}
+dass
+\begin{equation}
+\mathbb{P}_{\rho}\left(\kappa(r) \ni \rho \right) = \delta.
+\end{equation}
+:::
+
+:::{.proof}
+Mit @thm-approximative-verteilung-der-fishertransformation-einer-stichprobenkorrelation
+gilt durch $Z$-Transformation von $\tilde{r}$ zunächst für $n \to \infty$, dass
+\begin{equation}
+\tilde{r}_z := \left(\tilde{r} - \frac{1}{2}\ln\left(\frac{1+\rho}{1-\rho}\right)\right)\sqrt{(n-3)} \stackrel{a}{\sim} N(0,1)
+\end{equation}
+und damit asymptotisch, dass
+\begin{equation}
+\mathbb{P}(-z_\delta \le \tilde{r}_z \le z_\delta) = \delta.
+\end{equation}
+Also gilt asymptotisch auch, dass
+\begin{align}
+\begin{split}
+\delta
+& =\mathbb{P}\left(-z_\delta \le \tilde{r}_z \le z_\delta\right) \\
+& = \mathbb{P}\left(-z_\delta \le \left(\tilde{r} - \frac{1}{2}\ln\left(\frac{1+\rho}{1-\rho}\right)\right)\sqrt{(n-3)} \le z_\delta\right)                                                 \\
+& = \mathbb{P}\left(-z_\delta\left(\sqrt{(n-3)}\right)^{-1} \le  \tilde{r} - \frac{1}{2}\ln\left(\frac{1+\rho}{1-\rho}\right)  \le z_\delta\left(\sqrt{(n-3)}\right)^{-1}\right)            \\
+& = \mathbb{P}\left(-z_\delta\left(\sqrt{(n-3)}\right)^{-1}-\tilde{r} \le - \frac{1}{2}\ln\left(\frac{1+\rho}{1-\rho}\right)   \le z_\delta\left(\sqrt{(n-3)}\right)^{-1} - \tilde{r}\right) \\
+& = \mathbb{P}\left(\tilde{r} + z_\delta\left(\sqrt{(n-3)}\right)^{-1} \ge  \frac{1}{2}\ln\left(\frac{1+\rho}{1-\rho}\right) \ge \tilde{r} - z_\delta\left(\sqrt{(n-3)}\right)^{-1}\right)    \\
+& = \mathbb{P}\left(2\left(\tilde{r} + z_\delta\left(\sqrt{(n-3)}\right)^{-1}\right) \ge \ln\left(\frac{1+\rho}{1-\rho}\right) \ge 2\left(\tilde{r} - z_\delta\left(\sqrt{(n-3)}\right)^{-1}\right)\right)    \\
+& = \mathbb{P}\left(2\left(\tilde{r} - z_\delta\left(\sqrt{(n-3)}\right)^{-1}\right) \le \ln\left(\frac{1+\rho}{1-\rho}\right) \le 2\left(z_\delta\left(\sqrt{(n-3)}\right)^{-1}+\tilde{r}\right) \right)    \\
+& = \mathbb{P}\left(2\tilde{r}_u \le \ln\left(\frac{1+\rho}{1-\rho}\right) \le 2\tilde{r}_o  \right)    \\
+& = \mathbb{P}\left(\exp\left(2\tilde{r}_u\right) \le \frac{1+\rho}{1-\rho} \le \exp\left(2\tilde{r}_o\right)  \right)    \\
+& = \mathbb{P}\left(\exp\left(2\tilde{r}_u\right)(1-\rho) \le 1+\rho \le \exp\left(2\tilde{r}_o\right)(1-\rho)  \right)    \\
+& = \mathbb{P}\left(\exp\left(2\tilde{r}_u\right) - \exp\left(2\tilde{r}_u\right)\rho \le 1+\rho \le \exp\left(2\tilde{r}_o\right)-\exp\left(2\tilde{r}_o\right)\rho  \right)    \\
+& = \mathbb{P}\left(\exp\left(2\tilde{r}_u\right) - \exp\left(2\tilde{r}_u\right)\rho - 1 \le \rho \le \exp\left(2\tilde{r}_o\right)-\exp\left(2\tilde{r}_o\right)\rho - 1  \right).    \\
+\end{split}
+\end{align}
+Weiterhin gilt aber
+\begin{align}
+\begin{split}
+\exp\left(2\tilde{r}_u\right) - \exp\left(2\tilde{r}_u\right)\rho - 1 & \le \rho
+\\\Leftrightarrow
+\exp\left(2\tilde{r}_u\right) - 1 & \le \exp\left(2\tilde{r}_u\right)\rho  + \rho
+\\\Leftrightarrow
+\exp\left(2\tilde{r}_u\right) - 1 & \le \left(\exp\left(2\tilde{r}_u\right) +1 \right)\rho
+\\\Leftrightarrow
+\frac{\exp\left(2\tilde{r}_u\right) - 1}{\exp\left(2\tilde{r}_u\right) +1} & \le \rho,
+\end{split}
+\end{align}
+also
+\begin{equation}
+\delta = \mathbb{P}\left(\frac{\exp\left(2\tilde{r}_u\right) - 1}{\exp\left(2\tilde{r}_u\right) +1}  \le \rho \le \exp\left(2\tilde{r}_o\right)-\exp\left(2\tilde{r}_o\right)\rho - 1\right).
+\end{equation}
+
+Analog gilt
+\begin{align}
+\begin{split}
+\rho & \le \exp\left(2\tilde{r}_o\right)-\exp\left(2\tilde{r}_o\right)\rho - 1
+\\\Leftrightarrow
+\exp\left(2\tilde{r}_o\right)\rho + \rho & \le \exp\left(2\tilde{r}_o\right) - 1
+\\\Leftrightarrow
+\left(\exp\left(2\tilde{r}_o\right) + 1\right)\rho  & \le  \exp\left(2\tilde{r}_o\right) - 1
+\\\Leftrightarrow
+\rho & \le \frac{\exp\left(2\tilde{r}_o\right) - 1}{\exp\left(2\tilde{r}_o\right) +1}
+\end{split}
+\end{align}
+und damit schließlich
+\begin{align}
+\begin{split}
+\delta & =
+\mathbb{P}\left(\frac{\exp\left(2\tilde{r}_u\right) - 1}{\exp\left(2\tilde{r}_u\right) +1 }
+\le \rho \le
+\frac{\exp\left(2\tilde{r}_o\right) - 1}{\exp\left(2\tilde{r}_o\right) +1} \right)
+\\
+& = \mathbb{P}
+\left(
+\left[
+\frac{\exp(2\tilde{r}_u)- 1}{\exp(2\tilde{r}_u) + 1},
+\frac{\exp(2\tilde{r}_o)- 1}{\exp(2\tilde{r}_o) + 1}
+\right] \ni \rho
+\right)
+\\
+& = \mathbb{P}_\rho\left(\kappa(r) \ni \rho \right).
+\end{split}
+\end{align}
+:::
+
+:::{#exm-konfidenzintervall-korrelation}
+## Konfidenzintervall einer Korrelation
+
+Wir demonstrieren @thm-approximative-verteilung-der-fishertransformation-einer-stichprobenkorrelation
+und @thm-approximatives-konfidenzintervall-einer-korrelation mithilfe eines Simulationsbeispiels.
+Dazu seien wie oben für  $i = 1,...,30$
+\begin{equation}
+p(t_i) :=  N(t_i; 0,\sigma_\tau^2)
+\mbox{ und }
+p(y_{ij}|t_i) :=  N(y_{ij}; t_i,\sigma_{\varepsilon}^2)
+\end{equation}
+für $j = 1,2$ mit $\sigma_\tau^2 := 1.0$ und $\sigma_{\varepsilon}^2 := 0.2$. Folgender
+**R**-Code generiert $10^5$ Datensätze dieses Modells und evaluiert die entsprechenden
+Fisher-transformierten Stichprobenkorrelationen und Konfidenzintervalle für ein Konfidenzlevel
+von $\delta = 0.95$. @fig-fisher-transformation-verteilung-konfidenzintervalle A zeigt den Vergleich
+zwischen der so empirisch generierten frequentistischen Verteilung der
+Fisher-transformierten Stichprobenkorrelationen und ihrer analytischen
+Approximation. @fig-fisher-transformation-verteilung-konfidenzintervalle B
+zeigt die ersten 100 simulierten Konfidenzintervalle der Korrelation. In der vorliegenden
+Simulation zeigt sich im Vergleich zu ihrer analytischen Approximation
+empirisch eine leichte Verschiebung der Fisher-transformierten Stichprobenkorrelationen zu höheren Werten.
+Die betrachteten Konfidenzintervalle überdecken die wahre, aber unbekannte, Korrelation
+in zwei von 100 Fällen nicht.
+
+\tiny
+```{r, echo = TRUE}
+set.seed(0)                                                        # Reproduzierbarkeit
+nsim                = 1e5                                          # Realisierungsanzahl
+n                   = 30                                           # Personenanzahl
+m                   = 2                                            # Testmessungsanzahl
+sigsqr_tau          = 1                                            # Varianz der wahren Werte
+sigsqr_eps          = .2                                           # Varianz der Messfehler
+R                   = sigsqr_tau/(sigsqr_tau+sigsqr_eps)           # Paralleltestreliabilität
+delta               = 0.95                                         # Konfidenzlevel
+z_delta             = qnorm((1+delta)/2)                           # Konfidenzintervallskalierungsparameter
+r                   = rep(NaN, nsim)                               # Reliabilitätsschätzer-Array
+r_til               = rep(NaN, nsim)                               # Fisher-Transformation von r
+r_til_u             = rep(NaN, nsim)                               # Unterer Konfidenzintervallparameter
+r_til_o             = rep(NaN, nsim)                               # Oberer  Konfidenzintervallparameter
+kappa               = matrix(rep(NaN,2*nsim), ncol= 2)             # Konfidenzintervallarray
+for(s in 1:nsim){                                                  # Simulationsiterationen
+    T               = matrix(rep(NaN, n)  , nrow = n)              # Array der wahren Werte
+    Y               = matrix(rep(NaN, n*m), nrow = n)              # Array der beobachteten Werte
+    E               = matrix(rep(NaN, n*m), nrow = n)              # Messfehler-Array
+    for(i in 1:n){                                                 # Personeniterationen
+        T[i]        = rnorm(1,1,sqrt(sigsqr_tau))                  # Realisierung des wahren Werts für j = 1,2
+        for(j in 1:m){                                             # Testmessungsiterationen
+            Y[i,j]  = rnorm(1,T[i],sqrt(sigsqr_eps))               # Realisierung des beobachteten Werts
+            E[i,j]  = Y[i,j] - T[i]}}                              # Messfehler-Realisierung
+    r[s]            = cor(Y[,1],Y[,2])                             # Reliabilitätsschätzer
+    r_til[s]        = 1/2*log((1+r[s])/(1-r[s]))                   # Fisher-Transformation von r
+    r_til_u[s]      = r_til[s] - z_delta*(1/sqrt(n-3))             # unterer Konfidenzintervallparameter
+    r_til_o[s]      = r_til[s] + z_delta*(1/sqrt(n-3))             # oberer  Konfidenzintervallparameter
+    kappa[s,1]      = (exp(2*r_til_u[s])-1)/(exp(2*r_til_u[s])+1)  # untere Konfidenzintervallgrenze
+    kappa[s,2]      = (exp(2*r_til_o[s])-1)/(exp(2*r_til_o[s])+1)  # obere Konfidenzintervallgrenze
+}
+```
+\normalsize
+
+```{r, echo = FALSE, eval = FALSE}
+library(latex2exp)
+pdf(file    = "./_figures/904-fisher-transformation-verteilung-konfidenzintervalle.pdf",
+width       = 12,
+height      = 4)
+layout(matrix(c(1, 1,  2, 2, 2), nrow = 1, byrow = TRUE))
+par(
+family      = "sans",
+pty         = "m",
+bty         = "l",
+lwd         = 1,
+las         = 1,
+mgp         = c(2,1,0),
+xaxs        = "i",
+yaxs        = "i",
+font.main   = 1,
+cex         = 1,
+cex.main    = 1)
+
+# Histogramm und WDF
+hist(
+r_til,
+breaks      = 100,
+col         = "gray90",
+prob        = TRUE,
+xlim        = c(0.5,2.0),
+xlab        = TeX("$\\tilde{r}_{12}$"),
+ylab        = "",
+main        = "Approximative Fishertransformationsverteilung")
+r_min       = -4
+r_max       = 4
+r_res       = 1e3
+r_space     = seq(r_min, r_max, len = r_res)
+p_r         = dnorm(r_space, 1/2*log((1+R)/(1-R)),sqrt(1/(n-3)))
+lines(
+r_space,
+p_r,
+lwd         = 2,
+col         = "darkorange")
+mtext(LETTERS[1], adj=1, line=2, cex = 1.5, at = .3)
+
+# Errorbarplot
+ns      = 100
+P_idx   = rep(NaN,ns)
+P_idx[R < kappa[1:ns,1] | R > kappa[1:ns,2]] = .99
+plot(
+1:ns,
+r[1:ns],
+type    = "p",
+ylim    = c(0.2,1.1),
+xlim    = c(0,102),
+xlab    = "Stichprobenrealisierungen",
+ylab    = "",
+pch     =  19,
+cex     =  .5,
+main    = TeX("Konfidenzintervallüberdeckung bei $R = 0.83$ und $\\delta = 0.95$"))
+arrows(
+x0      = 1:ns,
+y0      = kappa[1:ns,1],
+x1      = 1:ns,
+y1      = kappa[1:ns,2],
+code    = 3,
+angle   = 90,
+length  = 0.01,
+lwd     = .7)
+lines(
+1:ns,
+rep(R,ns),
+col      = "gray80",
+lty      = 1)
+lines(
+1:ns,
+P_idx,
+type    = "p",
+pch     = 13,
+col     = "darkorange")
+mtext(LETTERS[2], adj=1, line=2, cex = 1.5, at = -8)
+dev.off()
+```
+
+![**A** Simulation der Verteilung der Fisher-transformierten Stichprobenkorrelation
+und ihre analytische Approximation **B** Simulation der Überdeckungswahrscheinlichkeit
+des Konfidenzintervalls für die Stichprobenkorrelation bei einer wahren, aber unbekannten,
+Korrelation von $R = 0.833$ und einer gewünschten Überdeckungswahrscheinlichkeit von
+$\delta := 0.95$. Die Abbildung zeigt für jede Stichprobenrealisierung das Konfidenzintervall
+und die entsprechende Stichprobenkorrelation. In der vorliegenden Simulation überdecken die
+Konfidenzintervalle die durch eine graue Linie eingezeichnete immer gleiche
+wahre, aber unbekannte Korrelation $R := 0.833$ in 98 von 100 Fällen.
+Die Stichprobenrealisierungen, für die dies nicht der Fall ist, sind mit einem orangen
+Kreis markiert.](./_figures/904-fisher-transformation-verteilung-konfidenzintervalle){#fig-fisher-transformation-verteilung-konfidenzintervalle fig-align="center" width=100%}
+
+:::
+
+
+## Interne Konsistenz {#sec-interne-konsistenz}
+
+Bei der Bestimmung der internen Konsistenz geht es darum, die Reliabilität eines
+Tests anhand seiner Itemwerte aus einer einzigen Testdurchführung abzuschätzen.
+Wir betrachten dazu drei Ansätze und ihre jeweiligen Modellvoraussetzungen.
+Cronbach's $\alpha$ ist im $m$-Komponententestmodell mit multiplen Testmessungen
+eine untere Grenze der Gesamtreliabilität und stimmt bei parallelen Items mit
+dieser überein. Der Koeffizient wird aus den Itemvarianzen und der Varianz des
+Summenscores bestimmt. Die Spearman-Brown-Formel ermöglicht im
+$m$-Komponententestmodell mit parallelen Testmessungen die Bestimmung der
+Gesamtreliabilität aus der Anzahl der Items und ihrer gemeinsamen Reliabilität.
+McDonald's $\omega$ entspricht der Gesamtreliabilität im einfaktoriellen
+Faktorenanalysemodell essentiell kongenerischer Items und wird aus den
+Faktorladungen, der Faktorvarianz und den Fehlervarianzen bestimmt. Zur
+praktischen Schätzung werden die jeweils benötigten Varianzen beziehungsweise
+Modellparameter anhand der beobachteten Itemwerte geschätzt.
+
+### Cronbach's $\alpha$ {#sec-cronbachs-alpha}
+
+In den vorherigen Abschnitten bezeichnete $y_{ij}$ die Zufallsvariable zur
+Modellierung des beobachteten Werts der $j$ten Testmessung der $i$ten Person,
+wobei wir das Vorliegen von $m$ Testmessungen von $n$ Personen angenommen haben.
+Wir haben dabei aber zunächst offen gelassen, ob mit der *$j$ten Testmessung* das
+summative Ergebnis eines Tests oder das Ergebnis eines einzelnen Testitems gemeint
+ist, um die Theorie für beide Anwendungsfälle zu entwickeln. Als Grundlage
+der Bestimmung der internen Konsistenz eines Tests identifizieren wir in diesem
+Abschnitt nun die $j$te Testmessung mit dem $j$ten Item eines Tests. $y_{ij}$
+bezeichnet also im Folgenden die Zufallsvariable zur Modellierung des beobachteten
+Werts des $j$ten Items der $i$ten Person in einem Test, wobei wir weiterhin $m$
+Items und $n$ Personen annehmen. Weiterhin gehen wir in diesem Zusammenhang davon aus,
+dass für jede Person ein *Gesamt-Beobachteter-Wert* durch Summation über die Items
+eines Tests gebildet wird. Die Zufallsvariable zur Modellierung dieses
+Gesamt-Beobachteten-Werts bezeichnen wir mit
+\begin{equation}
+y_i := \sum_{j=1}^m y_{ij}.
+\end{equation}
+Wir fassen diese Vorüberlegungen in folgender Definition des *$m$-\hspace{0pt}Komponententestmodells*
+zusammen.
+
+:::{#def-m-komponententestmodell}
+## $m$-\hspace{0pt}Komponententestmodell
+
+Gegeben sei das Stichprobenmodell multipler Testmessungen für $i = 1,...,n$
+Personen und
+$j = 1,...,m$ Testmessungen. Für $i = 1,...,n$ seien
+
+* $y_i      := \sum_{j=1}^m y_{ij}$ die *Summe der beobachteten Werte* und
+* $\tau_i   := \sum_{j=1}^m \tau_{ij}$ die *Summe der wahren Werte*.
+
+Dann heißt die gemeinsame Verteilung der $y_i$ und $\tau_i$ für $i = 1,...,n$
+mit der Faktorisierungseigenschaft
+\begin{equation}
+\mathbb{P}(\tau_1,...,\tau_n,y_1,...,y_n)
+:= \prod_{i=1}^n \mathbb{P}(\tau_i,y_i)
+= \prod_{i=1}^n \mathbb{P}(y_i|\tau_i)\mathbb{P}(\tau_i)
+\end{equation}
+*das $m$-\hspace{0pt}Komponententestmodell*, wenn gilt, dass
+\begin{equation}
+\mathbb{P}(\tau_1,y_1) = \cdots = \mathbb{P}(\tau_n,y_n).
+\end{equation}
+:::
+
+Zum Verständnis dazu, wie Cronbach's $\alpha$ die interne Konsistenz eines Tests
+misst, bietet es sich zunächst an, für das $m$-\hspace{0pt}Komponententestmodell die Reliabilität
+im Sinne der Formulierung von Aussage (1) in @thm-eigenschaften-der-reliabilität-einer-testmessung
+zu definieren.
+
+:::{#def-reliabilität-von-m-komponententestmodellen}
+
+## Reliabilitäten von $m$-\hspace{0pt}Komponententestmodellen
+
+Gegeben sei ein $m$-\hspace{0pt}Komponententestmodell. Für $j = 1,...,m$
+ist die Reliabilität der $j$ten Testmessung definiert als
+\begin{equation}
+\mbox{R}_j := \frac{\mathbb{V}(\tau_{ij})}{\mathbb{V}(y_{ij})} \mbox{ für ein beliebiges } 1 \le i \le n.
+\end{equation}
+Die Gesamtreliabilität des $m$-Komponententestmodells ist definiert als
+\begin{equation}
+\mbox{R} := \frac{\mathbb{V}(\tau_i)}{\mathbb{V}(y_i)} \mbox{ für ein beliebiges } 1 \le i \le n.
+\end{equation}
+:::
+
+Modellieren die Komponenten die Items eines Tests, so bezeichnet $\mbox{R}_j$
+die *Itemreliabilität* des $j$ten Items und $\mbox{R}$ die *Reliabilität des
+Tests*. In die Itemreliabilität gehen die Varianzen des jeweiligen wahren und
+beobachteten Werts ein, in die Gesamtreliabilität die Varianzen ihrer Summen.
+
+Eine Grundlage für das Verständnis von Cronbach's $\alpha$ ist die Idee der
+*Testhalbierungsreliabilität*. Dazu werden zwei Testhälften gebildet, die als
+parallele Testmessungen angenommen werden. Ihre Korrelation entspricht dann der
+Reliabilität einer Testhälfte. Für die Reliabilität des gesamten Tests muss
+jedoch die volle Testlänge berücksichtigt werden. Bei parallelen Items sind
+die wahren Werte identisch, sodass die Varianz ihrer Summe quadratisch mit der
+Anzahl der Items wächst:
+\begin{equation}
+\mbb{V}\left(\sum_{j=1}^{m}\tau_{ij}\right)
+= \mbb{V}(m\tau_{i1})
+= m^2\mbb{V}(\tau_{i1}).
+\end{equation}
+Die Messfehler sind unabhängig und haben dieselbe Varianz. Die Varianz ihrer
+Summe wächst deshalb nur linear:
+\begin{equation}
+\mbb{V}\left(\sum_{j=1}^{m}\eps_{ij}\right)
+= \sum_{j=1}^{m}\mbb{V}(\eps_{ij})
+= m\mbb{V}(\eps_{i1}).
+\end{equation}
+Bei parallelen Items nimmt die Gesamtreliabilität daher mit zunehmender
+Testlänge zu. Die auf @spearman1910 und @brown1910 zurückgehende
+Spearman-Brown-Formel rechnet die Korrelation paralleler Testhälften auf die
+volle Testlänge um. Ein Test kann auch in mehr als zwei Komponenten aufgeteilt
+werden. Cronbach's $\alpha$ ist auch ohne Parallelität definiert und entspricht
+bei parallelen Items der Gesamtreliabilität. Die Spearman-Brown-Formel und ihre
+Eigenschaften betrachten wir im Folgenden als Spezialfall von Cronbach's
+$\alpha$.
+
+Vor dem Hintergrund des $m$-Komponentenmodells definieren wir *Cronbach's $\alpha$* wie folgt.
+
+:::{#def-cronbachs-alpha}
+## Cronbach's $\alpha$
+
+Gegeben sei ein $m$-\hspace{0pt}Komponententestmodell. Dann heißt
+\begin{equation}
+\alpha := \frac{m}{m-1}\left(1 - \frac{\sum_{j=1}^m \mathbb{V}(y_{ij})}{\mathbb{V}(y_i)}\right) \mbox{ für ein beliebiges } 1 \le i \le n
+\end{equation}
+*Cronbach's $\alpha$* oder *Koeffizient $\alpha$*.
+:::
+
+Die Formel wurde durch Cronbach [-@cronbach1951] als *Coefficient $\alpha$*
+popularisiert, wobei sich frühere Anwendungen bereits bei @hoyt1941 und
+@guttman1945 finden.
+
+Man beachte, dass in @def-cronbachs-alpha $\mathbb{V}(y_{ij})$ die Varianzen
+der beobachteten Werte für Personen und Items und $\mathbb{V}(y_i)$ die Varianzen der
+Summen der beobachteten Werte für Personen bezeichnen. Da nach Annahme des
+$m$-\hspace{0pt}Komponententestmodells die Verteilungen der $y_i$ identisch sind, wird
+Cronbach's $\alpha$ auch häufig in der Form
+\begin{equation}
+\alpha = \frac{m}{m-1}\left(1 - \frac{\sum_{j=1}^m \mathbb{V}(y_{j})}{\mathbb{V}(y)}\right)
+\end{equation}
+geschrieben, wobei $\mathbb{V}(y_{j})$ die Varianzen der Items und $\mathbb{V}(y)$ die
+Varianz der Summen der beobachteten Werte bezeichnen.
+
+Zum Verständnis von Cronbach's $\alpha$ betrachten wir mit
+@thm-varianz-einer-linearkombination-von-zufallsvariablen im Anhang die Zerlegung
+\begin{equation}
+\mbb{V}(y) = \sum_{j=1}^m \mbb{V}(y_j)
++ 2\sum_{j=1}^{m-1}\sum_{k=j+1}^m \mbb{C}(y_j,y_k).
+\end{equation}
+Sind die beobachteten Itemwerte marginal unabhängig, so gilt
+\begin{equation}
+\mbb{C}(y_j,y_k)=0 \mbox{ für alle } 1 \le j,k \le m \mbox{ mit } j \neq k.
+\end{equation}
+Bei Unabhängigkeit der beobachteten Werte gilt also exakt
+\begin{equation}
+\alpha = \frac{m}{m-1}\left(1-
+\frac{\sum_{j=1}^m\mbb{V}(y_j)}{\sum_{j=1}^m\mbb{V}(y_j)}\right)=0.
+\end{equation}
+Ist dagegen die Summe der Kovarianzbeiträge wesentlich größer als die Summe der
+Itemvarianzen, so ist die Summenscorevarianz wesentlich größer als die Summe
+der Itemvarianzen. Für eine hohe Itemanzahl und damit $m/(m-1)\approx 1$ folgt
+\begin{equation}
+\mbb{V}(y)\gg\sum_{j=1}^m\mbb{V}(y_j)
+\Rightarrow \frac{\sum_{j=1}^m\mbb{V}(y_j)}{\mbb{V}(y)}\approx 0
+\Rightarrow \alpha\approx 1.
+\end{equation}
+
+Für die Interpretation von Cronbach's $\alpha$ ist somit die Summe der
+vorzeichenbehafteten Kovarianzen entscheidend. Wir setzen im Folgenden eine
+positive Summenscorevarianz $\mbb{V}(y)>0$ voraus. Verschwindet die Summe der
+Kovarianzen, so gilt exakt
+\begin{equation}
+\sum_{j=1}^{m-1}\sum_{k=j+1}^{m}\mbb{C}(y_j,y_k)=0
+\quad\Rightarrow\quad
+\alpha=\frac{m}{m-1}\left(1-
+\frac{\sum_{j=1}^{m}\mbb{V}(y_j)}{\sum_{j=1}^{m}\mbb{V}(y_j)}\right)=0.
+\end{equation}
+Dabei müssen die einzelnen Kovarianzen nicht verschwinden, denn positive und
+negative Kovarianzen können sich gegenseitig aufheben. Aus $\alpha=0$ folgt
+daher weder die paarweise Unkorreliertheit noch die Unabhängigkeit der Items.
+
+Ist die Summe der Kovarianzen dagegen negativ, so ist die Varianz des
+Summenscores kleiner als die Summe der Itemvarianzen. Mit der obigen
+Varianzzerlegung ergibt sich
+\begin{equation}
+\begin{aligned}
+\sum_{j=1}^{m-1}\sum_{k=j+1}^{m}\mbb{C}(y_j,y_k)<0
+\quad\Rightarrow\quad
+0<\mbb{V}(y)
+&=\sum_{j=1}^{m}\mbb{V}(y_j)
++2\sum_{j=1}^{m-1}\sum_{k=j+1}^{m}\mbb{C}(y_j,y_k)\\
+&<\sum_{j=1}^{m}\mbb{V}(y_j).
+\end{aligned}
+\end{equation}
+Der Quotient aus der Summe der Itemvarianzen und der Summenscorevarianz
+übersteigt dann den Wert $1$, sodass Cronbach's $\alpha$ negativ wird:
+\begin{equation}
+\frac{\sum_{j=1}^{m}\mbb{V}(y_j)}{\mbb{V}(y)}>1
+\quad\Rightarrow\quad
+\alpha=\frac{m}{m-1}\left(1-
+\frac{\sum_{j=1}^{m}\mbb{V}(y_j)}{\mbb{V}(y)}\right)<0.
+\end{equation}
+Ein negatives $\alpha$ widerspricht nicht seiner im folgenden Theorem gezeigten
+Eigenschaft als untere Grenze der Reliabilität. Da die Reliabilität selbst
+nichtnegativ ist, liefert ein negatives $\alpha$ allerdings keine informative
+untere Grenze.
+
+In der praktischen Testauswertung werden inhaltlich gegenläufig gepolte Items
+vor der Bildung des Summenscores umkodiert, sodass höhere Itemwerte dieselbe
+Merkmalsrichtung ausdrücken. Für ein Item mit Antwortbereich von $a$ bis $b$
+setzt man dazu $y_j^*:=a+b-y_j$. Für ein unverändert kodiertes Item $y_k$ gilt
+dann
+\begin{equation}
+\mbb{V}(y_j^*)=\mbb{V}(y_j)
+\quad\mbox{und}\quad
+\mbb{C}(y_j^*,y_k)=-\mbb{C}(y_j,y_k).
+\end{equation}
+Die Umkodierung erhält also die Itemvarianz und kehrt die Vorzeichen der
+Kovarianzen mit unveränderten Items um. Dies betrifft auch zuvor positive
+Kovarianzen. Negative Itemkovarianzen allein rechtfertigen deshalb keine
+Umkodierung, vielmehr muss diese zur inhaltlich vorgesehenen Auswertung
+passen. Beliebige Muster negativer Itemkovarianzen lassen sich durch Umpolung
+nicht notwendigerweise beseitigen.
+
+Seine zentrale Bedeutung in der klassischen Testtheorie erhält Cronbach's
+$\alpha$ durch seinen Zusammenhang mit der Gesamtreliabilität eines
+$m$-Komponententests. Diesen stellen wir im folgenden Theorem dar. Der Beweis
+geht unter anderem auf @novick1967 zurück.
+
+:::{#thm-cronbachs-alpha-und-reliabilität}
+## Cronbach's $\alpha$ und Gesamtreliabilität
+
+Gegeben sei ein $m$-\hspace{0pt}Komponententestmodell mit Gesamtreliabilität $\mbox{R}$. Dann gilt
+für Cronbach's $\alpha$, dass
+\begin{equation}
+\alpha \le  \mbox{R}
+\end{equation}
+und Gleichheit tritt insbesondere dann ein, wenn die Testmessungen des $m$-\hspace{0pt}Komponententestmodells
+parallel sind.
+:::
+
+:::{.proof}
+Zur Vereinfachung der Notation verzichten wir auf die explizite Auszeichnung der
+Personen $i = 1,...,n$ und setzen
+\begin{equation}
+y_{j} := y_{ij},
+\tau_{j} := \tau_{ij},
+y := \sum_{j=1}^m y_{j}
+\mbox{ und }
+\tau := \sum_{j=1}^m \tau_{j},
+\end{equation}
+sowie
+\begin{equation}
+\mbox{R} := \frac{\mathbb{V}(\tau)}{\mathbb{V}(y)} \mbox{ und }
+\alpha := \frac{m}{m-1}\left(1 - \frac{\sum_{j=1}^m \mathbb{V}(y_{j})}{\mathbb{V}(y)}\right).
+\end{equation}
+Wir gehen in vier Schritten vor.
+
+\noindent (1) (*Summendarstellung*) Wir halten zunächst folgende Darstellung
+der Summe von $m$ Zahlen fest: für Zahlen $x_1,...,x_m$ gilt, dass
+\begin{equation}
+\sum_{j=1}^m x_j = \frac{1}{m-1}\sum_{j=1}^{m-1}\sum_{k = j + 1}^m (x_j + x_k).
+\end{equation}
+Anstelle eines Beweises betrachten wir den Fall $m := 4$. Dann gilt
+\begin{align}
+\begin{split}
+\frac{1}{3}\sum_{j=1}^{3}\sum_{k = j + 1}^4 (x_j + x_k)
+& = \frac{1}{3}\left(\sum_{k = 1 + 1}^4 (x_1 + x_k)  + \sum_{k = 2 + 1}^4 (x_2 + x_k) + \sum_{k = 3 + 1}^4 (x_3 + x_k)\right) \\
+& = \frac{1}{3}\left(\sum_{k = 2}^4 (x_1 + x_k) + \sum_{k = 3}^4 (x_2 + x_k) +\sum_{k = 4}^4 (x_3 + x_k)\right) \\
+& = \frac{1}{3}\left((x_1 + x_2) + (x_1 + x_3) + (x_1 + x_4) + (x_2 + x_3) + (x_2 + x_4) + (x_3 + x_4) \right) \\
+& = \frac{1}{3}\left((x_1 + x_1 + x_1) + (x_2 + x_2 + x_2) + (x_3 + x_3 + x_3) + (x_4 + x_4 + x_4)  \right) \\
+& = \frac{1}{3}\left(3x_1+ 3x_2+ 3x_3 + 3x_4 \right) \\
+& = x_1 + x_2 + x_3 + x_4   \\
+& = \sum_{j = 1}^4 x_j      \\
+\end{split}
+\end{align}
+
+\noindent (2) (*True-Score-Kovarianzungleichung*) Wir leiten nun im Stichprobenmodell multipler Testmessungen eine Ungleichung her. Dazu betrachten wir in diesem Modell die Varianz
+der Differenz zweier wahrer Werte $\tau_j$ und $\tau_k$. Mit der Nicht-Negativität
+der Varianz (@thm-nichtnegativitaet-der-varianz) und dem Theorem zur
+Varianz spezieller Linearkombinationen von Zufallsvariablen  (@thm-varianzen-spezieller-linearkombinationen-von-zufallsvariablen)
+ergibt sich
+\begin{align}
+\begin{split}
+\mathbb{V}(\tau_j - \tau_k)                                            \ge 0
+\Leftrightarrow
+\mathbb{V}(\tau_j) + \mathbb{V}(\tau_k) - 2\mathbb{C}(\tau_j,\tau_k)   \ge 0
+\Leftrightarrow
+\mathbb{V}(\tau_j) + \mathbb{V}(\tau_k)                                \ge 2\mathbb{C}(\tau_j,\tau_k)
+\end{split}
+\end{align}
+Weiterhin ergibt sich für beliebige $1 \le j,k \le m$ bei parallelen Testmessungen, dass
+\begin{equation}
+\mathbb{V}(\tau_j - \tau_k) = \mathbb{V}(f_j(\tau_1) - f_k(\tau_1)) =  \mathbb{V}(\tau_1 - \tau_1) = \mathbb{V}(0) = 0.
+\end{equation}
+Im Fall paralleler Testmessungen ergibt sich in obiger Ungleichung und ihrer Anwendung im Folgenden also Gleichheit.
+
+\noindent(3) (*Summen-True-Score-Varianzungleichung*) Wir betrachten nun die
+Varianz der True-Score-Summe im $m$-\hspace{0pt}Komponententestmodell. Mit dem Theorem zur Varianz
+einer Linearkombination von Zufallsvariablen (@thm-varianz-einer-linearkombination-von-zufallsvariablen),
+der Summendarstellung aus (1) und der True-Score-Kovarianzungleichung aus (2) ergibt sich zunächst
+\begin{align}
+\begin{split}
+\mathbb{V}(\tau)
+& = \mathbb{V}\left(\sum_{j=1}^m \tau_j\right) \\
+& = \sum_{j=1}^m \mathbb{V}(\tau_j) + 2\sum_{j=1}^{m-1}\sum_{k = j + 1 }^m \mathbb{C}(\tau_j, \tau_k) \\
+& = \frac{1}{m-1}\sum_{j=1}^{m-1}\sum_{k = j + 1 }^m \left(\mathbb{V}(\tau_j) + \mathbb{V}(\tau_k)\right) + 2\sum_{j=1}^{m-1}\sum_{k = j + 1 }^m \mathbb{C}(\tau_j, \tau_k) \\
+& \ge \frac{1}{m-1}\sum_{j=1}^{m-1}\sum_{k = j + 1 }^m 2 \mathbb{C}(\tau_j, \tau_k) + \sum_{j=1}^{m-1}\sum_{k = j + 1 }^m 2\mathbb{C}(\tau_j, \tau_k) \\
+& = \left(\frac{1}{m-1} + 1 \right) \sum_{j=1}^{m-1}\sum_{k = j + 1 }^m 2\mathbb{C}(\tau_j, \tau_k) \\
+& = \left(\frac{1}{m-1} + \frac{m-1}{m-1} \right) \sum_{j=1}^{m-1}\sum_{k = j + 1 }^m 2\mathbb{C}(\tau_j, \tau_k) \\
+& = \frac{1 + m - 1}{m-1} \sum_{j=1}^{m-1}\sum_{k = j + 1 }^m 2\mathbb{C}(\tau_j, \tau_k) \\
+& = \frac{m}{m-1} \sum_{j=1}^{m-1}\sum_{k = j + 1 }^m 2\mathbb{C}(\tau_j, \tau_k) \\
+\end{split}
+\end{align}
+Mit Aussage (5) von @thm-eigenschaften-bezüglich-zweier-testmessungen und wiederum
+mit @thm-varianz-einer-linearkombination-von-zufallsvariablen gilt dann
+\begin{align}
+\begin{split}
+\mathbb{V}(\tau)
+& \ge \frac{m}{m-1} \sum_{j=1}^{m-1}\sum_{k = j + 1 }^m 2\mathbb{C}(\tau_j, \tau_k) \\
+&  =  \frac{m}{m-1} \sum_{j=1}^{m-1}\sum_{k = j + 1 }^m 2\mathbb{C}(y_j, y_k) \\
+& = \frac{m}{m-1} \left(\mathbb{V}\left(\sum_{j=1}^m y_j\right) - \sum_{j=1}^m \mathbb{V}\left(y_j\right) \right)\\
+& = \frac{m}{m-1} \left(\mathbb{V}(y) - \sum_{j=1}^m \mathbb{V}\left(y_j\right) \right).\\
+\end{split}
+\end{align}
+\noindent (4) (*Reliabilität*) Wir betrachten schließlich die Reliabilität im $m$-\hspace{0pt}Komponententestmodell. Es ergibt sich
+\begin{align}
+\begin{split}
+\mbox{R}
+& = \frac{\mathbb{V}(\tau)}{\mathbb{V}(y)} \\
+& \ge \frac{\frac{m}{m-1} \left(\mathbb{V}(y) - \sum_{j=1}^m \mathbb{V}\left(y_j\right)\right)}{\mathbb{V}(y)} \\
+& = \frac{m}{m-1} \left(\frac{\mathbb{V}(y)}{\mathbb{V}(y)} - \frac{\sum_{j=1}^m \mathbb{V}\left(y_j\right)}{\mathbb{V}(y)}\right) \\
+& = \frac{m}{m-1} \left(1 - \frac{\sum_{j=1}^m \mathbb{V}\left(y_j\right)}{\mathbb{V}(y)}\right) \\
+& =: \alpha.
+\end{split}
+\end{align}
+:::
+
+Cronbach's $\alpha$ ist also eine untere Grenze für die Reliabilität eines
+$m$-\hspace{0pt}Komponententestmodells, die Reliabilität eines $m$-\hspace{0pt}Komponententestmodells
+ist also mindestens so groß wie Cronbach's $\alpha$, kann aber größer sein.
+Für parallele Testmessungen, also parallele Items, ist die Reliabilität eines
+$m$-\hspace{0pt}Komponententestmodells sogar gleich $\alpha$.
+
+Zur Schätzung von Cronbach's $\alpha$ ersetzen wir die Itemvarianzen und die
+Summenscorevarianz durch ihre Stichprobenschätzer.
+
+:::{#def-cronbachs-alpha-schaetzer}
+## Cronbach's $\alpha$-Schätzer
+
+Gegeben sei das $m$-Komponententestmodell mit beobachteten Werten $y_{ij}$
+für $i = 1,...,n$ Testpersonen und $j = 1,...,m$ Testkomponenten (Items). Dann
+ist ein Schätzer für die Varianz des $j$ten Items gegeben durch
+\begin{equation}
+s_j^2 := \frac{1}{n-1}\sum_{i=1}^n \left(y_{ij} - \bar{y}_j\right)^2 \mbox{ mit } \bar{y}_j := \frac{1}{n}\sum_{i=1}^n y_{ij}
+\end{equation}
+und ein Schätzer für die Varianz der Testsummenscores ist gegeben durch
+\begin{equation}
+s^2 := \frac{1}{n-1}\sum_{i=1}^n \left(y_i - \bar{y}\right)^2 \mbox{ mit }
+y_i := \sum_{j=1}^m y_{ij}
+\mbox{ und }
+\bar{y} := \frac{1}{n}\sum_{i=1}^n y_i
+\end{equation}
+Ein Schätzer für $\alpha$ ergibt sich entsprechend zu
+\begin{equation}
+\hat{\alpha} = \frac{m}{m-1}\left(1 - \frac{\sum_{j=1}^m s_j^2}{s^2}\right).
+\end{equation}
+:::
+
+Die frequentistische Verteilungs- und Inferenztheorie zu diesem Schätzer ist von
+@kristof1963, @feldt1965, @feldt1987, @vanzyl2000 und @yuan2002 ausgearbeitet worden.
+
+:::{#exm-cronbachs-alpha-schaetzung-normalverteilungsbeispiel}
+## Schätzung von Cronbach's $\alpha$ im Normalverteilungsbeispiel
+
+Wir demonstrieren die Evaluation dieses Schätzers untenstehend anhand einer
+Simulation im Stichprobenmodell paralleler Testmessungen für $n := 30$ und $m :=
+21$ mit
+\begin{equation}
+\mathbb{P}(\tau_{i}) := N(1,1) \mbox{ und } \mathbb{P}(y_{ij}|\tau_{i}) := N(\tau_{i},4)
+\mbox{ für } i = 1,...,n, j = 1,...,m.
+\end{equation}
+
+\tiny
+```{r, echo = TRUE, warning = FALSE, message = FALSE}
+library(psych)                         # R-Paket zur Testanalyse
+set.seed(0)                            # Reproduzierbarkeit
+n   = 30                               # Personenanzahl
+m   = 21                               # Itemanzahl
+mu  = 1                                # Erwartungswertparameter der wahren Werte
+T   = matrix(rep(NaN, n)  , nrow = n)  # Array der wahren Werte
+Y   = matrix(rep(NaN, n*m), nrow = n)  # Array der beobachteten Werte
+for(i in 1:n){                         # Iteration über Personen
+  T[i]  = rnorm(1,mu,sqrt(1))          # Realisierung des wahren Werts
+  for(j in 1:m){                       # Iteration über Items
+    Y[i,j]  = rnorm(1,T[i],sqrt(4))}}  # Realisierung des beobachteten Werts
+vsi  = var(apply(Y,1,sum))             # Stichprobenvarianz der beobachteten Wertsummen
+siv  = sum(apply(Y,2,var))             # Summe der Item-Stichprobenvarianzen
+a    = (m/(m-1))*(1-(siv/vsi))         # Direkte Berechnung von Cronbach's alpha
+ap   = alpha(Y,warnings = FALSE)       # Berechnung von Cronbach's alpha mit psych
+```
+
+```{r, echo = FALSE}
+cat("Cronbach's alpha (manuell) : ", round(a,3),
+    "\nCronbach's alpha (psych)   : ", round(ap$total$raw_alpha,3))
+```
+\normalsize
+:::
+
+### Spearman-Brown-Formel {#sec-spearman-brown-formel}
+
+Die Spearman-Brown-Formel beschreibt, wie die Gesamtreliabilität eines Tests
+von der Anzahl seiner parallelen Komponenten und deren gemeinsamer Reliabilität
+abhängt. Sie ermöglicht insbesondere, aus der Korrelation zweier paralleler
+Testhälften die Reliabilität des gesamten Tests zu bestimmen.
+
+:::{#thm-spearman-brown-formel}
+## Spearman-Brown-Formel
+
+Gegeben sei ein $m$-\hspace{0pt}Komponententestmodell mit parallelen Testmessungen,
+Reliabilität $\mbox{R}$ und Komponentenreliabilitäten $\mbox{R}_1, ..., \mbox{R}_m$. Dann gilt
+\begin{equation}
+\mbox{R} = \frac{m\mbox{R}_1}{1 + (m-1)\mbox{R}_1}
+\end{equation}
+:::
+
+Die Anwendung der Spearman-Brown-Formel auf zwei parallele Testhälften ergibt
+sich als Spezialfall $m=2$. Die Korrelation $\rho(y_{i1},y_{i2})$ entspricht dann
+der gemeinsamen Reliabilität $\mbox{R}_1$ der beiden Testhälften. Für die
+Reliabilität des gesamten Tests folgt
+\begin{equation}
+\mbox{R}
+= \frac{2\mbox{R}_1}{1+\mbox{R}_1}
+= \frac{2\rho(y_{i1},y_{i2})}{1+\rho(y_{i1},y_{i2})}.
+\end{equation}
+Bei einer Korrelation der Testhälften von $\mbox{R}_1=0.7$ ergibt sich
+beispielsweise eine Gesamttestreliabilität von
+\begin{equation}
+\mbox{R}=\frac{2\cdot 0.7}{1+0.7}\approx 0.82.
+\end{equation}
+
+Zur Bildung der Testhälften werden in der Praxis unterschiedliche Verfahren
+verwendet. Beim *Odd-Even-Verfahren* werden die ungerade nummerierten Items der
+einen und die gerade nummerierten Items der anderen Testhälfte zugeordnet. Bei
+der *Zeitpartitionierung* wird der Test in zwei Abschnitte geteilt, deren
+Bearbeitung die gleiche Zeit beansprucht. Beim Verfahren der *Itemzwillinge*
+werden Paare möglichst gleichartiger Items konstruiert und die beiden Items
+jedes Paares zufällig auf die zwei Testhälften verteilt. Für die Anwendung der
+Spearman-Brown-Formel wird jeweils vorausgesetzt, dass die so gebildeten
+Testhälften als parallele Testmessungen angenommen werden können.
+
+:::{.proof}
+
+Wir halten zunächst fest, dass nach @thm-cronbachs-alpha-und-reliabilität und durch Annahme
+paralleler Testmessungen gilt, dass
+\begin{equation}
+\mbox{R} = \frac{m}{m-1}\left(1-\frac{\sum_{j=1}^m \mbb{V}(y_{j})}{\mbb{V}(y)}\right)
+\end{equation}
+
+\noindent (1) *(Summe der Varianzen der beobachteten Werte bei Parallelität)*
+Nach @thm-eigenschaften-des-modells-paralleler-testmessungen-bezueglich-zweier-testmessungen sind die Varianzen aller
+beobachteten Werte über Testmessungen bei parallelen Testmessungen identisch.
+Es gilt also
+\begin{equation}
+\sum_{j=1}^m \mbb{V}(y_{j}) = \sum_{j=1}^m \mbb{V}(y_1) = m\mbb{V}(y_1)
+\end{equation}
+
+\noindent (2) *(Varianz der Summe der beobachteten Werte bei Parallelität)*
+
+Mit @thm-varianz-einer-linearkombination-von-zufallsvariablen gilt
+\begin{align}
+\begin{split}
+\mbb{V}(y)
+& =                 \mbb{V}\left(\sum_{j=1}^m y_j\right) \\
+& =                 \sum_{j=1}^m \mbb{V}(y_j) + 2 \sum_{j=1}^{m-1}\sum_{k=j+1}^m \mbb{C}(y_j, y_k) \\
+& \stackrel{(a)}{=} \sum_{j=1}^m \mbb{V}(y_1) + 2 \sum_{j=1}^{m-1}\sum_{k=j+1}^m  \mbb{C}(y_1, y_2) \\
+& =                  m\mbb{V}(y_1) + 2 \mbb{C}(y_1, y_2) \sum_{j=1}^{m-1}\sum_{k=j+1}^m 1 \\
+& \stackrel{(b)}{=}  m\mbb{V}(y_1) + 2 \mbb{C}(y_1, y_2) \frac{m(m-1)}{2} \\
+& =                  m\mbb{V}(y_1) + m(m-1)\rho(y_1, y_2)\sqrt{\mbb{V}(y_1)}\sqrt{\mbb{V}(y_2)}  \\
+& \stackrel{(c)}{=}  m\mbb{V}(y_1) + m(m-1)\rho(y_1, y_2)\sqrt{\mbb{V}(y_1)}\sqrt{\mbb{V}(y_1)} \\
+& \stackrel{(d)}{=}  m\mbb{V}(y_1) + m(m-1)\mbox{R}_1 \mbb{V}(y_1) \\
+& =                  m\mbb{V}(y_1)\left(1 + (m-1)\mbox{R}_1\right) \\
+\end{split}
+\end{align}
+
+Dabei gilt
+
+* $\stackrel{(a)}{=}$ mit Aussage (5) von @thm-eigenschaften-des-modells-paralleler-testmessungen-bezueglich-zweier-testmessungen, dass
+\begin{equation}
+\mbb{C}(y_j, y_k) = \mbb{V}(\tau_1) \mbox{ für } 1 \le j,k \le m \mbox{ mit } j \neq k
+\end{equation}
+also, dass die Kovarianzen der beobachteten Werte beliebiger Paare paralleler
+Testmessungen identisch und damit insbesondere identisch zu $\mbb{C}(y_1, y_2)$ sind,
+* $\stackrel{(b)}{=}$ mit der unter (4) per Induktionsbeweis gezeigten Identität
+\begin{equation}
+\sum_{j=1}^{m-1}\sum_{k=j+1}^m 1 = \frac{m(m-1)}{2}
+\end{equation}
+* $\stackrel{(c)}{=}$  mit Aussage (2) von @thm-eigenschaften-des-modells-paralleler-testmessungen-bezueglich-zweier-testmessungen,
+* $\stackrel{(d)}{=}$  mit Aussage (3) von @thm-paralleltestreliabilität
+
+\noindent (3) *(Einsetzen in Cronbach's $\alpha$)*
+
+Einsetzen ergibt dann
+\begin{align}
+\begin{split}
+\mbox{R}
+& = \frac{m}{m-1}\left(1-\frac{\sum_{j=1}^m \mbb{V}(y_{j})}{\mbb{V}(y)}\right) \\
+& = \frac{m}{m-1}\left(1-\frac{m\mbb{V}(y_1)}{m\mbb{V}(y_1)\left(1 + (m-1)\mbox{R}_1\right)}\right) \\
+& = \frac{m}{m-1}\left(1-\frac{1}{1 + (m-1)\mbox{R}_1}\right) \\
+& = \frac{m}{m-1}\left(\frac{1 + (m-1)\mbox{R}_1}{1 + (m-1)\mbox{R}_1}-\frac{1}{1 + (m-1)\mbox{R}_1}\right) \\
+& = \frac{m}{m-1}\left(\frac{1 + (m-1)\mbox{R}_1-1}{1 + (m-1)\mbox{R}_1}\right) \\
+& = \frac{m}{m-1} \cdot \frac{(m-1)\mbox{R}_1}{1 + (m-1)\mbox{R}_1} \\
+& = \frac{m\mbox{R}_1}{1 + (m-1)\mbox{R}_1}. \\
+\end{split}
+\end{align}
+
+\noindent (4) *(Induktionsbeweis der Doppelsummenform)*
+
+Es bleibt zu zeigen, dass
+\begin{equation}
+S_m := \sum_{j=1}^{m-1}\sum_{k=j+1}^m 1 = \frac{m(m-1)}{2} =: P_m
+\end{equation}
+(1) Induktionsanfang: Für $m := 2$ gilt
+\begin{equation}
+S_2
+= \sum_{j=1}^{2-1}\sum_{k=j+1}^2 1
+= \sum_{j=1}^1 \sum_{k=j+1}^2 1
+= \sum_{k=1+1}^2 1
+= \sum_{k=2}^2 1
+= 1
+= \frac{2(2-1)}{2}
+= P_2
+\end{equation}
+Zu Demonstrationszwecken betrachten wir auch $m := 3$. Hier gilt
+\begin{equation}
+S_3
+= \sum_{j=1}^{3-1}\sum_{k=j+1}^3 1
+= \sum_{j=1}^2 \sum_{k=j+1}^3 1
+= \sum_{k=1+1}^3 1 +  \sum_{k=2+1}^3 1
+= \sum_{k=2}^3 1 +  \sum_{k=3}^3 1
+= 3
+= \frac{3(3-1)}{2}
+= P_3
+\end{equation}
+
+\noindent (2) Induktionsschritt: Es gelte nun für ein $m \ge 2$
+\begin{equation}
+S_m = \sum_{j=1}^{m-1}\sum_{k=j+1}^m 1 = \frac{m(m-1)}{2} = P_m
+\end{equation}
+
+Dann gilt nach Definition für $m + 1$
+\begin{align}
+\begin{split}
+S_{m+1}
+& =  \sum_{j=1}^{m+1-1}\sum_{k=j+1}^{m+1} 1 \\
+& =  \sum_{j=1}^{m}\sum_{k=j+1}^{m+1} 1     \\
+& =  \sum_{j=1}^{m-1}\sum_{k=j+1}^{m+1} 1 + \sum_{k=m+1}^{m+1} 1    \\
+& =  \left(\sum_{j=1}^{m-1}\sum_{k=j+1}^{m+1} 1\right) + 1   \\
+& =  \left(\sum_{j=1}^{m-1}\left(\sum_{k=j+1}^{m} 1  + 1 \right) \right) + 1   \\
+& =  \left(\sum_{j=1}^{m-1} \sum_{k=j+1}^{m} 1 \right) + \left(\sum_{j=1}^{m-1} 1\right) + 1   \\
+& =  \left(\sum_{j=1}^{m-1} \sum_{k=j+1}^{m} 1 \right) + (m-1) + 1   \\
+& =   S_m  + m   \\
+\end{split}
+\end{align}
+
+Dann aber gilt nach der Induktionsschrittannahme
+\begin{align}
+\begin{split}
+S_{m+1}
+& =  S_m  + m   \\
+& =  P_m  + m   \\
+& = \frac{m(m-1)}{2}  + m   \\
+& = \frac{m(m-1)}{2}  + \frac{2m}{2}  \\
+& = \frac{m(m-1) + 2m}{2}   \\
+& = \frac{m^2 - m  + 2m}{2}   \\
+& = \frac{m^2 + m}{2}   \\
+& = \frac{m(m+1)}{2}   \\
+& = \frac{(m+1)((m+1)-1)}{2}   \\
+& = P_{m+1}
+\end{split}
+\end{align}
+
+:::
+
+:::{#exm-normalverteilungsbeispiel-spearman-brown-formel}
+## Normalverteilungsbeispiel zur Spearman-Brown-Formel
+
+Wir betrachten ein $m$-\hspace{0pt}Komponententestmodell mit $m$ parallelen
+Testmessungen. Für alle $i = 1,...,n$ gelte die folgende Darstellung durch
+Wahrscheinlichkeitsdichten. Dabei verzichten wir wiederum auf das Subskript
+$i$:
+\begin{equation}
+p(t_1) := N(t_1;1,\sigma_\tau^2), t_2 := t_1,...,t_m := t_1
+\end{equation}
+sowie
+\begin{equation}
+p(y_1|t_1) := N(y_1;t_1,\sigma_\eps^2), ...,
+p(y_m|t_1) := N(y_m;t_1,\sigma_\eps^2)
+\end{equation}
+
+Per Definition gilt im $m$-Komponententest mit parallelen Testmessungen für die
+Gesamtreliabilität
+\begin{equation}
+\mbox{R}
+:= \frac{\mbb{V}(\tau)}{\mbb{V}(y)}
+= \frac{\mbb{V}\left(\sum_{j=1}^m \tau_j\right)}{\mbb{V}\left(\sum_{j=1}^m y_j \right)}
+\end{equation}
+Für den Zähler halten wir fest, dass mit der Identität der wahren Werte im
+Stichprobenmodell paralleler Testmessungen gilt
+\begin{equation}
+\mbb{V}\left(\sum_{j=1}^m \tau_j\right)
+= \mbb{V}\left(\sum_{j=1}^m \tau_1\right)
+= \mbb{V}\left(m\tau_1\right)
+= m^2\mbb{V}\left(\tau_1\right)
+= m^2\sigma_\tau^2
+\end{equation}
+
+Für den Nenner betrachten wir die Wahrscheinlichkeitsdichtefunktion der gemeinsamen
+Verteilung von $\tau_1, y_1,...,y_m$, die in Generalisierung des im Abschnitt Reliabilität
+betrachteten Normalverteilungsbeispiels die folgende Form hat:
+
+\begin{equation}
+p\left(t_1,y_1,...,y_m\right)
+=
+N\left(
+\begin{pmatrix}
+t_1     \\
+y_1     \\
+\vdots  \\
+y_m
+\end{pmatrix};
+\begin{pmatrix}
+1       \\
+1       \\
+\vdots  \\
+1
+\end{pmatrix},
+\begin{pmatrix}
+\sigma_\tau^2 &  \sigma_\tau^2                        & \cdots & \sigma_\tau^2                        \\
+\sigma_\tau^2 &  \sigma_\tau^2 + \sigma_\eps^2 & \cdots & \sigma_\tau^2                        \\
+\vdots        &  \vdots                               & \ddots & \vdots                               \\
+\sigma_\tau^2 &  \sigma_\tau^2                        & \cdots & \sigma_\tau^2 + \sigma_\eps^2 \\
+\end{pmatrix}
+\right)
+\end{equation}
+
+Um die Varianz der Summe der beobachteten Werte zu bestimmen, bestimmen wir
+mithilfe von @thm-linear-affine-transformation im Anhang die Kovarianzmatrix
+des durch die Matrix $A := \begin{pmatrix} 0 & 1 & ... & 1\end{pmatrix} \in \mbb{R}^{1\times(m+1)}$
+transformierten Zufallsvektors $(\tau_1,y_1,...,y_m)^T$, also die Kovarianzmatrix von
+\begin{equation}
+\sum_{j=1}^m y_j
+=
+\begin{pmatrix} 0 & 1 & ... & 1 \end{pmatrix}
+\begin{pmatrix}
+\tau_1  \\
+y_1     \\
+\vdots  \\
+y_m
+\end{pmatrix}
+\end{equation}
+
+Es ergibt sich
+```{=latex}
+\begingroup\small
+```
+
+\begin{align*}
+\begin{split}
+\begin{pmatrix} 0 & 1 & ... & 1 \end{pmatrix}
+\begin{pmatrix}
+\sigma_\tau^2 &  \sigma_\tau^2                        & \cdots & \sigma_\tau^2                        \\
+\sigma_\tau^2 &  \sigma_\tau^2 + \sigma_\eps^2 & \cdots & \sigma_\tau^2                        \\
+\vdots        &  \vdots                               & \ddots & \vdots                               \\
+\sigma_\tau^2 &  \sigma_\tau^2                        & \cdots & \sigma_\tau^2 + \sigma_\eps^2 \\
+\end{pmatrix}
+\begin{pmatrix} 0 \\ 1 \\ \vdots \\ 1 \end{pmatrix}
+& =
+\begin{pmatrix}
+m\sigma_\tau^2
+& m\sigma_\tau^2 + \sigma_\eps^2
+& ...
+& m\sigma_\tau^2 + \sigma_\eps^2
+\end{pmatrix}
+\begin{pmatrix} 0 \\ 1 \\ \vdots \\ 1 \end{pmatrix}
+\\
+& = m\left(m\sigma_\tau^2 + \sigma_\eps^2 \right)
+\\
+& = m^2\sigma_\tau^2 + m\sigma_\eps^2
+\end{split}
+\end{align*}
+
+```{=latex}
+\endgroup
+```
+Für die Gesamtreliabilität ergibt sich folglich
+\begin{equation}
+\mbox{R}
+= \frac{\mbb{V}(\tau)}{\mbb{V}(y)}
+= \frac{\mbb{V}\left(\sum_{j=1}^m \tau_j\right)}{\mbb{V}\left(\sum_{j=1}^m y_j \right)}
+= \frac{m^2 \sigma_\tau^2}{m^2\sigma_\tau^2 + m\sigma_\eps^2}
+\end{equation}
+Gilt also beispielsweise $\sigma^2_\tau := 1.0$ und $\sigma_\eps^2 := 0.2$,
+so ergibt sich für $\mbox{R}$ bei $m := 21$ parallelen Testmessungen
+\begin{equation}
+\mbox{R}
+= \frac{(21)^2 \cdot 1.0}{(21)^2\cdot 1.0 + 21\cdot 0.2}
+= \frac{441}{441 + 4.2}
+\approx 0.990566
+\end{equation}
+Basierend auf der im Abschnitt Reliabilität bestimmten Itemreliabilität $\mbox{R}_1 = \frac{1.0}{1.2}$ ergibt sich mithilfe der
+Spearman-Brown-Formel dasselbe Ergebnis
+\begin{equation}
+\mbox{R} = \frac{m\mbox{R}_1}{1 + (m-1)\mbox{R}_1} = \frac{21\cdot \frac{1.0}{1.2}}{1 + 20 \cdot \frac{1.0}{1.2}} \approx 0.990566.
+\end{equation}
+
+Die folgende Simulation veranschaulicht die Ergebnisse des Beispiels.
+
+\tiny
+```{r, echo = TRUE}
+n                       = 1e1                                                     # Anzahl Testpersonen
+m                       = 21                                                      # Anzahl Testmessungen
+k                       = 2                                                       # Anzahl Testwiederholungen
+sigsqr_tau              = 1                                                       # Varianz der wahren Werte
+sigsqr_eps              = 0.2                                                     # Varianz der Messfehler
+R_1                     = sigsqr_tau/(sigsqr_tau + sigsqr_eps)                    # Itemreliabilität
+R                       = ((m^2)*sigsqr_tau)/(((m^2)*sigsqr_tau + m*sigsqr_eps))  # Gesamtreliabilität nach Beispiel
+SBF                     = (m*R_1)/(1 + (m-1)*R_1)                                 # Gesamtreliabilität nach SB-Formel
+Tau                     = matrix(rep(NaN,n)  , nrow = n)                          # Initialisierung wahre Werte
+Y_sb                    = array(NaN, dim = c(n, m, k))                            # Initialisierung beobachtete Werte
+for(i in 1:n){                                                                    # Iteration über Testpersonen
+    Tau[i]              = rnorm(1,1,sqrt(sigsqr_tau))                             # Realisierung wahrer Werte pro Testperson
+    for(t in 1:k){                                                                # Iteration über parallele Testwiederholungen
+        for(j in 1:m){                                                            # Iteration über parallele Testmessungen
+            Y_sb[i,j,t] = rnorm(1,Tau[i], sqrt(sigsqr_eps))}}}                    # Realisierung beobachteter Werte
+R_tt                    = cor(apply(Y_sb, c(1, 3), sum))[1,2]                     # Korrelation der Summenscores
+```
+
+```{r, echo = FALSE}
+cat("Itemreliabilität                                  : ", R_1,
+    "\nGesamtreliabilität nach Normalverteilungsbeispiel : ", R,
+    "\nGesamtreliabilität nach Spearman-Brown-Formel     : ", SBF,
+    "\nKorrelation der Summenscores über Paralleltests   : ", R_tt)
+```
+\normalsize
+:::
+
+### McDonald's $\omega$ {#sec-mcdonalds-omega}
+
+Unter der Bezeichnung McDonald's $\omega$ werden unterschiedliche Koeffizienten
+zur Beschreibung der Reliabilität eines Summenscores auf Grundlage von
+Faktorenanalysemodellen betrachtet. Während $\omega_t$ die Varianzbeiträge aller
+gemeinsamen Faktoren berücksichtigt, erfasst $\omega_h$ nur den Beitrag eines
+Generalfaktors. Wir beschränken uns hier auf das einfaktorielle essentiell
+kongenerische $\omega$, einen Spezialfall von $\omega_t$. Das zugrunde liegende
+Faktorenanalysemodell erlaubt unterschiedliche Faktorladungen und
+Fehlervarianzen der Items. Die Gesamtreliabilität lässt sich dabei durch die
+Faktorladungen, die Faktorvarianz und die Fehlervarianzen ausdrücken. Zur
+Schätzung von $\omega$ werden diese Modellparameter aus den beobachteten
+Itemwerten geschätzt und in die im folgenden Theorem angegebene Formel
+eingesetzt. Unterschiedliche Schätzverfahren für die Modellparameter können
+daher zu unterschiedlichen Schätzwerten für $\omega$ führen.
+
+:::{#thm-mcdonalds-einfaktorielles-essentiell-kongenerisches-omega}
+## McDonald's einfaktorielles essentiell kongenerisches $\omega$
+
+Gegeben sei das essentiell kongenerische Testmodell. Dann gilt für die
+Gesamtreliabilität $\mbox{R}$, dass
+\begin{equation}
+\mbox{R}
+= \frac{\left(\sum_{j=1}^m l_j\right)^2\Phi}{\left(\sum_{j=1}^m l_j\right)^2\Phi + \sum_{j=1}^m \psi_j}.
+\end{equation}
+Diese Größe wird als \textit{McDonald's einfaktorielles essentiell kongenerisches $\omega$}
+bezeichnet.
+:::
+
+:::{.proof}
+
+Zur Vereinfachung der Notation verzichten wir wie im Abschnitt Modelle
+kongenerischer
+Testmessungen auf die Auszeichnung der Testpersonen durch Subskripte $i =
+1,...,n$.
+Es gilt dann für die Gesamtreliabilität
+\begin{equation}
+\mbox{R}
+= \frac{\mbb{V}(\tau)}{\mbb{V}(y)}
+= \frac{\mbb{V}\left(\sum_{j=1}^m \tau_j\right)}{\mbb{V}\left(\sum_{j=1}^m y_j\right)}
+\end{equation}
+Wir betrachten zunächst die Varianz der Summe der wahren Werte. Mit der
+Definition der wahren Werte im essentiell kongenerischen Testmodell und
+@thm-kovarianz-von-linearkombinationen-von-zufallsvariablen gilt,
+dass
+\begin{align}
+\begin{split}
+\mbb{V}\left(\sum_{j=1}^m \tau_j\right)
+& = \mbb{V}\left(\sum_{j=1}^m \left( \mu_j + l_jx \right)\right) \\
+& = \mbb{V}\left(\sum_{j=1}^m \mu_j + \sum_{j=1}^m l_jx \right)  \\
+& = \mbb{C}\left(\sum_{j=1}^m \mu_j + \sum_{j=1}^m l_jx, \sum_{j=1}^m \mu_j +
+\sum_{j=1}^m l_jx\right)  \\
+& = \mbb{C}\left(\sum_{j=1}^m \mu_j + \sum_{j=1}^m l_jx, \sum_{k=1}^m \mu_k +
+\sum_{k=1}^m l_kx\right)  \\
+& = \mbb{C}\left(\sum_{j=1}^m l_jx, \sum_{k=1}^m l_kx\right)  \\
+& = \sum_{j=1}^m \sum_{k=1}^m l_jl_k \mbb{C}(x,x)
+\end{split}
+\end{align}
+
+Weiter gilt dann
+\begin{align}
+\begin{split}
+\mbb{V}\left(\sum_{j=1}^m \tau_j\right)
+& = \sum_{j=1}^m \left(\sum_{k=1}^m \left(l_jl_k \mbb{C}(x,x)\right)\right) \\
+& = \sum_{j=1}^m  \left(\sum_{k=1}^m \left(l_jl_k \mbb{V}(x) \right)\right)\\
+& = \sum_{j=1}^m  \left(\sum_{k=1}^m \left(l_jl_k \Phi \right)\right)\\
+& = \Phi\sum_{j=1}^m \left(\sum_{k=1}^m \left(l_jl_k\right)\right)  \\
+& = \Phi\sum_{j=1}^m \left(l_j \left(\sum_{k=1}^m l_k\right)\right)  \\
+& = \Phi\left(\sum_{k=1}^m l_k\right)\left(\sum_{j=1}^m l_j\right)  \\
+& = \left(\sum_{j=1}^m l_j\right)^2 \Phi                     \\
+\end{split}
+\end{align}
+
+Weiterhin gilt für die Varianz der Summe der beobachteten Werte mit
+@thm-kovarianz-von-linearkombinationen-von-zufallsvariablen und
+wiederholter Anwendung von
+@thm-kovarianz-bei-paarweiser-addition-von-zufallsvariablen
+\begin{align}
+\begin{split}
+\mbb{V}\left(\sum_{j=1}^m y_j\right)
+& = \mbb{C}\left(\sum_{j=1}^m y_j, \sum_{j=1}^m y_j\right) \\
+& = \mbb{C}\left(\sum_{j=1}^m y_j, \sum_{k=1}^m y_k\right) \\
+& = \sum_{j=1}^m\sum_{k=1}^m \mbb{C}\left(y_j,y_k\right) \\
+& = \sum_{j=1}^m\sum_{k=1}^m \mbb{C}\left(\tau_j + \eps_j,\tau_k + \eps_k\right)
+\\
+& = \sum_{j=1}^m\sum_{k=1}^m \left(\mbb{C}(\tau_j, \tau_k) + \mbb{C}(\tau_j,
+\eps_k) + \mbb{C}(\eps_j,\tau_k) + \mbb{C}(\eps_j, \eps_k)\right). \\
+\end{split}
+\end{align}
+Für die verbleibenden Kovarianzen gilt mit der Definition der wahren Werte im
+essentiell kongenerischen Testmodell, wiederum unter Anwendung von
+@thm-kovarianz-von-linearkombinationen-von-zufallsvariablen, dass
+
+```{=latex}
+\begingroup\small
+```
+
+\begin{equation}
+\mbb{C}(\tau_j, \tau_k)
+= \mbb{C}(\mu_j + l_jx, \mu_k + l_kx)
+= l_jl_k \mbb{C}(x,x)
+= l_jl_k \mbb{V}(x)
+= l_jl_k \Phi \mbox{ für alle } j,k \mbox{ mit } 1 \le j,k \le m
+\end{equation}
+
+```{=latex}
+\endgroup
+```
+\begin{equation}
+\mbb{C}(\tau_j, \eps_k)
+= \mbb{C}(\mu_j + l_jx, \eps_k)
+= l_j \mbb{C}(x, \eps_k)
+= 0
+\mbox{ für alle } j,k \mbox{ mit } 1 \le j,k \le m
+\end{equation}
+\begin{equation}
+\mbb{C}(\eps_j, \tau_k)
+= \mbb{C}(\eps_j, \mu_k + l_kx)
+= l_k \mbb{C}(\eps_j, x)
+= 0
+\mbox{ für alle } j,k \mbox{ mit } 1 \le j,k \le m
+\end{equation}
+sowie
+\begin{equation}
+\mbb{C}(\eps_j, \eps_k)
+= \mbb{C}(\eps_j, \eps_k)
+=
+\begin{cases}
+0       & \mbox{für } j \neq k \\
+\psi_j  & \mbox{für } j = k
+\end{cases}
+\end{equation}
+
+Entsprechend folgt
+
+\begin{align}
+\begin{split}
+\mbb{V}\left(\sum_{j=1}^m y_j\right)
+& =
+\sum_{j=1}^m
+\sum_{k=1}^m
+\left(
+\mbb{C}(\tau_j, \tau_k) +
+\mbb{C}(\tau_j, \eps_k) +
+\mbb{C}(\eps_j,\tau_k)  +
+\mbb{C}(\eps_j, \eps_k)
+\right)
+\\
+& =
+\sum_{j=1}^m
+\sum_{k=1}^m
+\left(
+l_jl_k \Phi +
+0 +
+0 +
+\mbb{C}(\eps_j, \eps_k)
+\right)
+\\
+& =
+\sum_{j=1}^m\sum_{k=1}^m\left(l_jl_k \Phi\right) + \sum_{j=1}^m\sum_{k=1}^m \mbb{C}(\eps_j, \eps_k) \\
+& =
+\left(\sum_{j=1}^ml_j\right)^2\Phi + \sum_{j=1}^m\psi_j. \\
+\end{split}
+\end{align}
+Durch Einsetzen von Zähler und Nenner in die Definition der Gesamtreliabilität ergibt sich schließlich
+\begin{equation}
+\mbox{R}
+= \frac{\mbb{V}\left(\sum_{j=1}^m \tau_j\right)}{\mbb{V}\left(\sum_{j=1}^m y_j\right)}
+= \frac{\left(\sum_{j=1}^m l_j\right)^2\Phi}{\left(\sum_{j=1}^m l_j\right)^2\Phi + \sum_{j=1}^m \psi_j}.
+\end{equation}
+
+:::
+
+:::{#exm-mcdonalds-omega-schaetzung-normalverteilungsbeispiel}
+## Schätzung von McDonald's $\omega$ im Normalverteilungsbeispiel
+
+Wir demonstrieren die Schätzung von McDonald's $\omega$ anhand des
+Normalverteilungsmodells aus dem Beispiel zur Schätzung von Cronbach's
+$\alpha$. Dazu schätzen wir die Parameter eines einfaktoriellen
+Faktorenanalysemodells mit den R-Paketen `psych` und `lavaan` und berechnen
+anschließend die entsprechenden Schätzwerte für $\omega$.
+
+\tiny
+```{r, echo = TRUE, message = FALSE, warning = FALSE}
+# McDonald's einfaktorielles kongenerisches Omega mit psych
+library(psych)                                                       # psych
+psycho      = omega(Y, nfactors = 1, plot = FALSE, covar = TRUE)     # Omega auf ursprünglicher Itemskalierung
+L_p         = as.numeric(psycho$schmid$sl[, 1])                      # Faktorladungsmatrixschätzer
+Psi_p       = as.numeric(psycho$schmid$sl[, "u2"])                   # Fehlervarianzschätzer
+Phi_p       = 1                                                      # Standardisierte Faktorvarianz
+omega_f     = ((sum(L_p)^2)*Phi_p)/((sum(L_p)^2)*Phi_p+ sum(Psi_p))  # Omega für \Phi := 1 und die obigen Schätzer
+omega_p     = psycho$omega.tot                                       # Omega mit empirischer Summenscorevarianz
+
+# McDonald's einfaktorielles kongenerisches Omega mit lavaan
+library(lavaan)                                                      # lavaan
+colnames(Y) = paste0("y", 1:m)                                       # Itemnamen für lavaan
+model       = paste0("y =~ ",paste(colnames(Y), collapse = " + "))   # Einfaktorielle CFA-Spezifikation für lavaan
+fam         = cfa(model, data = as.data.frame(Y))                    # Schätzung der CFA mit lavaan
+theta_l     = lavInspect(fam, what = "est")                          # Extraktion geschätzter Parameter
+L_l         = theta_l$lambda                                         # Faktorladungsmatrixschätzer
+Phi_l       = theta_l$psi                                            # Faktorvarianzschätzer
+Psi_l       = theta_l$theta                                          # Fehlerkovarianzmatrixschätzer
+omega_l     = (sum(L_l)^2*Phi_l)/(sum(L_l)^2*Phi_l+sum(Psi_l))       # Omega für die obigen Schätzer
+```
+
+```{r, echo = FALSE}
+cat("Omega (psych, empirische Summenscorevarianz)       : ", round(omega_p, 3),
+  "\nOmega (psych-Parameter, modellimplizierte Varianz) : ", round(omega_f, 3),
+  "\nOmega (lavaan, modellimplizierte Varianz)          : ", round(omega_l, 3))
+```
+\normalsize
+
+Alle Berechnungen beziehen sich auf die ursprüngliche Itemskalierung.
+Die direkte `psych`-Ausgabe nutzt die empirische Summenscorevarianz, während
+die Formel mit den geschätzten Parametern die modellimplizierte
+Summenscorevarianz verwendet. Deshalb können beide Ergebnisse voneinander
+abweichen. Unterschiedliche Schätzverfahren für die Modellparameter können
+zudem unterschiedliche Ergebnisse für `psych` und `lavaan` liefern.
+
+:::
+
+## Selbstkontrollfragen {#sec-selbstkontrollfragen-reliabilitaet}
+
+\footnotesize
+
+1. Geben Sie die Definition der Reliabilität einer Testmessung wieder.
+1. Geben Sie das Theorem zu den Eigenschaften der Reliabilität einer Testmessung
+   wieder.
+1. Erläutern Sie die drei äquivalenten Reliabilitätsdarstellungen im
+   Stichprobenmodell multipler Testmessungen.
+1. Geben Sie die Definition der Reliabilität einer Paralleltestmessung wieder.
+1. Geben Sie das Theorem zur Paralleltestreliabilität wieder.
+1. Warum ist die Annahme paralleler Testmessungen für die empirische Messung der
+   Reliabilität zentral?
+1. Geben Sie die Definition des Reliabilitätsschätzers bei parallelen
+   Testmessungen wieder.
+1. Erläutern Sie das praktische Vorgehen zur Durchführung einer
+   Paralleltestreliabilitätsschätzung.
+1. Erläutern Sie das praktische Vorgehen zur Durchführung einer
+   Retestreliabilitätsschätzung.
+1. Diskutieren Sie mögliche Probleme der Validität einer
+   Retestreliabilitätsschätzung.
+1. Geben Sie die Definition eines $m$-Komponententestmodells wieder.
+1. Erläutern Sie Gemeinsamkeiten von Stichprobenmodell multipler
+   Testmessungen und $m$-Komponententestmodell.
+1. Erläutern Sie Unterschiede zwischen Stichprobenmodell multipler
+   Testmessungen und $m$-Komponententestmodell.
+1. Geben Sie die Definition der Reliabilitäten von $m$-Komponententestmodellen
+   wieder.
+1. Skizzieren Sie den intuitiven Zusammenhang zwischen einer
+   Testhalbierungsreliabilität und Cronbach's $\alpha$.
+1. Geben Sie die Definition von Cronbach's $\alpha$ wieder.
+1. Erläutern Sie die Intuition zu Cronbach's $\alpha$ basierend auf dem Theorem
+   zur Varianz einer Linearkombination.
+1. Geben Sie das Theorem zu Cronbach's $\alpha$ und der Gesamtreliabilität eines
+   $m$-Komponententestmodells wieder.
+1. Wann ist die Gesamtreliabilität eines $m$-Komponententestmodells mit
+   Cronbach's $\alpha$ identisch?
+1. Geben Sie die Definition des Cronbach's $\alpha$-Schätzers wieder.
+1. Geben Sie das Theorem zur Spearman-Brown-Formel wieder.
+1. Erläutern Sie die Spearman-Brown-Formel mit Bezugnahme auf die
+   Testhalbierungsreliabilität.
+1. Geben Sie die Definition von McDonald's $\omega$ wieder.
+1. Erläutern Sie das McDonald's $\omega$ zugrundeliegende Testmodell.
+
+\normalsize

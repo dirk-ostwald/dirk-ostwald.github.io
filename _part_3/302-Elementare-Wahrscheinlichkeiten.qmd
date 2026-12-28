@@ -9,8 +9,9 @@ Eintretens zweier Ereignisse $A$ und $B$ und der Begriff der bedingten Wahrschei
 die Wahrscheinlichkeit des Eintretens eines Ereignisses $A$, "wenn man um das Eintreten
 eines anderen Ereignisses $B$ weiß". Ist es für die Wahrscheinlichkeit eines Ereignisses
 $A$ unerheblich, ob ein Ereignis $B$ eingetreten ist oder nicht, so nennt man 
-$A$ und $B$ *unabhängige Ereignisse*. Intuitiv modellieren unabhängige
-Ereignisse die Abwesenheit gegenseitiger Einflüsse. 
+$A$ und $B$ *unabhängige Ereignisse*. Intuitiv bedeutet die Unabhängigkeit zweier Ereignisse, dass das Wissen um
+das Eintreten eines Ereignisses die Wahrscheinlichkeit des anderen Ereignisses
+nicht verändert. 
 
 ## Gemeinsame Wahrscheinlichkeiten {#sec-gemeinsame-wahrscheinlichkeiten}
 
@@ -62,9 +63,13 @@ leicht berechnen. Es ergibt sich
 
 Beim Nachdenken über gemeinsame Wahrscheinlichkeiten ist es natürlich wichtig,
 die gemeinsame Wahrscheinlichkeit $\mathbb{P}(A \cap B)$ nicht mit der 
-Wahrscheinlichkeit $\mathbb{P}(A \cup B)$ des Ereignisses $A \cup B$ zur verwechseln.
+Wahrscheinlichkeit $\mathbb{P}(A \cup B)$ des Ereignisses $A \cup B$ zu
+verwechseln.
 Es sei daran erinnert, dass die Vereinigung zweier Mengen $\cup$ dem *inklusiven oder*, 
-also einem *und/oder* entspricht (vgl. @sec-aussagenlogik und @sec-verknuepfungen). 
+also einem *und/oder* entspricht (vgl. @sec-aussagenlogik und @sec-verknuepfungen).
+Die symmetrische Differenz $A\mathbin{\Delta}B$ entspricht dagegen dem
+*exklusiven Oder*, also „entweder $A$ oder $B$, aber nicht beide“.
+
 Das Ereignis $A \cup B$ entspricht also dem Ereignis, dass das Ereignis
 $A$ und/oder das Ereignis $B$ eintritt. Insbesondere ist $\omega \in A \cup B$ 
 also auch schon dann erfüllt, wenn für das Ergebnis eines Durchgangs eines Zufallsvorgangs 
@@ -85,11 +90,9 @@ sodass in diesem Fall offenbar $\mathbb{P}(A \cap B) \neq \mathbb{P}(A \cup B)$ 
 Mithilfe folgenden Theorems wollen wir in diesem Abschnitt schließlich noch 
 einige nützliche Eigenschaften zum Rechnen mit Wahrscheinlichkeiten festhalten, 
 die sich direkt aus der Verbindung von Mengenverknüpfungen und der 
-$\sigma$-Additivität von Wahrscheinlichkeitsmaßen ergeben. Wir visualisieren
-die entsprechenden Aussagen in @fig-rechenregeln mithilfe von Venn-Diagrammen.
+$\sigma$-Additivität von Wahrscheinlichkeitsmaßen ergeben. Die benötigten
+mengentheoretischen Aussagen wurden in @sec-mengen bewiesen und visualisiert.
 
-![Venn-Diagramme zu @thm-weitere-eigenschaften-von-wahrscheinlichkeiten. Die hellblau
-unterlegten Flächen entsprechen jeweils den Wahrscheinlichkeiten von Interesse](./_figures/302-rechenregeln){#fig-rechenregeln fig-align="center" width=85%}
 
 
 :::{#thm-weitere-eigenschaften-von-wahrscheinlichkeiten}
@@ -104,14 +107,15 @@ $A,B \in \mathcal{A}$ Ereignisse. Dann gelten
 :::
 
 :::{.proof}
-Die zweite, dritte, und vierte Aussage dieses Theorems basieren auf elementaren
-mengentheoretischen Aussagen und der $\sigma$-Additivität von $\mathbb{P}$.
-Wir wollen diese elementaren mengentheoretischen Aussagen hier nicht beweisen,
-sondern verweisen jeweils auf die Intuition, die durch die Venn-Diagramme in 
-@fig-venn-diagramme vermittelt wird.
+Wir verwenden die in @thm-eigenschaften-von-komplementen und
+@thm-disjunkte-zerlegungen-von-mengen bewiesenen Aussagen sowie die
+Normiertheit und $\sigma$-Additivität von $\mathbb{P}$.
+Die Grundmenge ist hier $O=\Omega$; für die Mengen $M$ und $N$ setzen wir
+die Ereignisse $A$ und $B$ ein.
 
-Zu 1.: Wir halten zunächst fest, dass aus $A^c := \Omega \setminus A$
-folgt, dass $A^c \cup A = \Omega$ und dass $A^c \cap A = \emptyset$. Mit der Nomiertheit
+Zu 1.: Nach @thm-eigenschaften-von-komplementen, Aussagen 1. und 2.,
+gelten $A^c \cup A = \Omega$ und $A^c \cap A = \emptyset$. Mit der
+Normiertheit
 und der $\sigma$-Additivität von $\mathbb{P}$ folgt dann
 \begin{equation}
 \mathbb{P}(\Omega) = 1
@@ -123,33 +127,45 @@ und der $\sigma$-Additivität von $\mathbb{P}$ folgt dann
 \mathbb{P}(A^c) = 1 - \mathbb{P}(A).
 \end{equation}
 
-Zu 2.: Zunächst gilt (vgl. Abbildung A)
+Zu 2.: Nach @thm-disjunkte-zerlegungen-von-mengen, Aussage 1., gilt
 \begin{equation}
 A \subset B \Rightarrow B = A \cup (B \cap A^c)
 \mbox{ mit } A \cap (B \cap A^c) = \emptyset.
 \end{equation}
-Mit der $\sigma$-Additivät von $\mathbb{P}$ folgt dann aber
+Mit der $\sigma$-Additivität von $\mathbb{P}$ folgt dann aber
 \begin{equation}
 \mathbb{P}(B) = \mathbb{P}(A) + \mathbb{P}(B \cap A^c).
 \end{equation}
 Mit $\mathbb{P}(B \cap A^c) \ge 0$ folgt dann $\mathbb{P}(A) \le \mathbb{P}(B)$.
 
-Zu 3.: Zunächst gilt (vgl. Abbildung B)
+Auch bei einer echten Teilmengenbeziehung können zwei Ereignisse dieselbe
+Wahrscheinlichkeit haben. Betrachten wir beispielsweise einen
+Wahrscheinlichkeitsraum mit $\Omega=\mathbb{R}$, in dem die Ereignisse
+$A=[0,1[$ und $B=[0,1]$ die Bedingungen $\mathbb{P}(B)>0$ und
+$\mathbb{P}(\{1\})=0$ erfüllen. Dann ist $A$ eine echte Teilmenge von $B$,
+aber es gilt
+\begin{equation}
+\mathbb{P}(B)=\mathbb{P}(A)+\mathbb{P}(\{1\})=\mathbb{P}(A).
+\end{equation}
+Ein konkretes Beispiel liefert die Standardnormalverteilung, die wir später
+kennenlernen werden.
+
+Zu 3.: Nach @thm-disjunkte-zerlegungen-von-mengen, Aussage 2., gilt
 \begin{equation}
 (A \cap B) \cap (A \cap B^c)  = \emptyset
 \mbox{ und } A  = (A \cap B) \cup (A \cap B^c).
 \end{equation}
 Mit der $\sigma$-Additivität von $\mathbb{P}$ folgt dann
-\begin{align}
+\begin{equation}
 \begin{split}
 \mathbb{P}(A) = \mathbb{P}(A \cap B) + \mathbb{P}(A \cap B^c)
 \Leftrightarrow
-\mathbb{P}(A \cap B)
-= \mathbb{P}(A) - \mathbb{P}(A \cap B^c)
+\mathbb{P}(A \cap B^c)
+= \mathbb{P}(A) - \mathbb{P}(A \cap B)
 \end{split}
-\end{align}
+\end{equation}
 
-Zu 4.: Zunächst gilt (vgl. Abbildung C)
+Zu 4.: Nach @thm-disjunkte-zerlegungen-von-mengen, Aussage 3., gilt
 \begin{equation}
 B \cap (A \cap B^c)  = \emptyset
 \mbox{ und } A \cup B = B \cup (A \cap B^c).
@@ -165,7 +181,6 @@ Mit 3. folgt dann
 
 :::
 
-![Venn-Diagramme zum Beweis von @thm-weitere-eigenschaften-von-wahrscheinlichkeiten](./_figures/302-venn-diagramme){#fig-venn-diagramme fig-align="center" width=85%}
 
 ## Bedingte Wahrscheinlichkeiten {#sec-bedingte-wahrscheinlichkeiten}
 
@@ -186,141 +201,110 @@ gemeinsame Wahrscheinlichkeit $\mathbb{P}(A \cap B)$ der Ereignisse $A$ und $B$.
 Legt man in der Formulierung eines probabilistischen Modells also die gemeinsame
 Wahrscheinlichkeit $\mathbb{P}(A \cap B)$ sowie die Wahrscheinlichkeit $\mathbb{P}(B) > 0$ 
 des Ereignisses $B$ fest, so legt man insbesondere auch die bedingte Wahrscheinlichkeit 
-$\mathbb{P}(A|B)$ des Ereignisses $A$ gegeben das Ereignis $B$ fest. Wir weisen 
-ferner darauf hin, dass es keinen Grund gibt, die bedingten Wahrscheinlichkeiten 
+$\mathbb{P}(A|B)$ des Ereignisses $A$ gegeben das Ereignis $B$ fest.
+Für $\mathbb{P}(A)>0$ und $\mathbb{P}(B)>0$ haben die beiden bedingten
+Wahrscheinlichkeiten denselben Zähler, aber möglicherweise unterschiedliche
+Nenner (vgl. @herzog2013):
 \begin{equation}
-\mathbb{P}(A|B) = \frac{\mathbb{P}(A \cap B)}{\mathbb{P}(B)}
-\mbox{ und }
-\mathbb{P}(B|A) = \frac{\mathbb{P}(B \cap A)}{\mathbb{P}(A)} = \frac{\mathbb{P}(A \cap B)}{\mathbb{P}(A)}
+\mathbb{P}(A|B)=\frac{\mathbb{P}(A\cap B)}{\mathbb{P}(B)}
+\qquad\text{und}\qquad
+\mathbb{P}(B|A)=\frac{\mathbb{P}(A\cap B)}{\mathbb{P}(A)}.
 \end{equation}
-zu verwechseln (vgl. @herzog2013). Insbesondere folgt aus $\mathbb{P}(A) \neq \mathbb{P}(B)$ 
-immer direkt $\mathbb{P}(A|B) \neq \mathbb{P}(B|A)$. Schließlich sei angemerkt, 
+Ist $\mathbb{P}(A\cap B)>0$, so folgt aus
+$\mathbb{P}(A)\neq\mathbb{P}(B)$, dass
+$\mathbb{P}(A|B)\neq\mathbb{P}(B|A)$. Ist dagegen
+$\mathbb{P}(A\cap B)=0$, sind beide bedingten Wahrscheinlichkeiten gleich null.
+Schließlich sei angemerkt, 
 dass eine Verallgemeinerung der bedingten Wahrscheinlichkeit in @def-bedingte-wahrscheinlichkeit 
 auf den Fall $\mathbb{P}(B) = 0$ möglich, aber technisch aufwändig ist. Wir verweisen
 dafür auf die weiterführende Literatur, z.B. @meintrup2005 und @schmidt2009.
 
 ### Beispiele {-}
 
-**Würfeln mit einem Würfel**
+#### Bedingte Wahrscheinlichkeit beim fairen Würfel - Formale Berechnung {-}
 
-Als erstes Beispiel für eine bedingte Wahrscheinlichkeit betrachten wir erneut
-das Modell $(\Omega, \mathcal{A}, \mathbb{P})$ des fairen Würfels. Wir wollen 
-die bedingte Wahrscheinlichkeit für das Ereignis "Es fällt eine gerade Augenzahl"
-gegeben das Ereignis "Es fällt eine Zahl größer als drei" berechnen. Wir haben oben
-bereits gesehen, dass das Ereignis "Es fällt eine gerade Augenzahl" der Teilmenge 
-$A := \{2,4,6\}$ von $\Omega$ entspricht, und dass das Ereignis "Es fällt eine 
-Zahl größer als drei" der Teilmenge $B := \{4,5,6\}$ von $\Omega$ entspricht. 
-Weiterhin haben wir gesehen, dass unter der Annahme, dass der modellierte Würfel 
-fair ist, gilt, dass
-\begin{align}
-\begin{split}
-\mathbb{P}(\{2,4,6\})
-= \mathbb{P}(\{2\}) + \mathbb{P}(\{4\}) + \mathbb{P}(\{6\}) 
-= \frac{1}{6} + \frac{1}{6} + \frac{1}{6} 
-= \frac{3}{6}   
-\end{split}
-\end{align}
-und dass
-\begin{align}
-\begin{split}
-\mathbb{P}(\{4,5,6\})
-= \mathbb{P}(\{4\}) + \mathbb{P}(\{5\}) + \mathbb{P}(\{6\})    
-= \frac{1}{6} + \frac{1}{6} + \frac{1}{6}                                             
-= \frac{3}{6}.        
-\end{split}
-\end{align}
-Schließlich hatten wir auch gesehen, dass das Ereignis $A \cap B$, also das Ereignis
-"Es fällt eine gerade Augenzahl, die größer als drei ist", die Wahrscheinlichkeit
-\begin{align}
-\begin{split}
-\mathbb{P}(A \cap B) 
-= \mathbb{P}(\{2,4,6\} \cap \{4,5,6\})     
-= \mathbb{P}(\{4,6\})                      
-= \mathbb{P}(\{4\}) + \mathbb{P}(\{6\})     
-= \frac{1}{6} + \frac{1}{6}                                 
-= \frac{2}{6}
-\end{split}
-\end{align}
-hat. Nach Definition der bedingten Wahrscheinlichkeit ergibt sich dann direkt
-\begin{align}
-\begin{split}
-\mathbb{P}(A|B)
-= \frac{\mathbb{P}(A \cap B)}{\mathbb{P}(B)}                   
-= \frac{\mathbb{P}(\{4,6\})}{\mathbb{P}(\{4,5,6\})}            
-= \frac{2}{6}\cdot\frac{6}{3}                                       
-= \frac{2}{3}.    
-\end{split}
-\end{align}
-
-In diesem Zusammenhang bietet sich eine Interpretation der bedingten 
-Wahrscheinlichkeit $\mathbb{P}(A|B)$ als eine Abnahme subjektiver Unsicherheit
-bzw. als Zugewinn an subjektiver Information gegenüber der unbedingten 
-Wahrscheinlichkeit $\mathbb{P}(A)$ an: Wenn man weiß, dass eine Augenzahl 
-größer als drei gefallen ist, dass also das Ereignis $\omega \in B$ vorliegt
-ist, ist die Wahrscheinlichkeit, dass es sich bei $\omega$ um eine gerade Augenzahl 
-handelt $2/3$. Wenn man dagegen nicht weiß, dass das Ereignis $\omega \in B$ 
-vorliegt (und auch sonst keine Information über $\omega$ hat) 
-ist die Wahrscheinlichkeit für das Fallen einer geraden Augenzahl nur $1/2$. 
-Bedingen auf dem Vorliegen eines Ereignisses entspricht also der Einbeziehung 
-von Information und damit der Abnahme von Unsicherheit in wahrscheinlichkeitstheoretische 
-Modellen. Dies ist die Grundlage der Bayesianischen Statistik. Eine ähnliche
-Interpretation bietet sich auch im Rahmen folgenden, vielleicht lebensnäheren 
-Beispiels an.
-
-**Wert eines BDI-II Items**
-
-Wir betrachten erneut das Beispiel für den Wert einer Patient:in für das Item 
-"Traurigkeit" der deutschen Version des BDI-II. Wir haben oben den möglichen
-Itemantworten (0), (1), (2), (3) die Wahrscheinlichkeiten
+Wir betrachten erneut das Wahrscheinlichkeitsraummodell $(\Omega,\mathcal A,\mathbb P)$ des Werfens eines fairen Würfels mit $\Omega=\{1,2,3,4,5,6\}$, $\mathcal A=\mathcal P(\Omega)$ und $\mathbb P(\{\omega\})=1/6$ für jedes $\omega\in\Omega$. Wir wollen die bedingte Wahrscheinlichkeit des Ereignisses „Es fällt eine gerade Augenzahl“ gegeben das Ereignis „Es fällt eine Augenzahl größer als drei“ berechnen. Dazu bezeichnen wir die beiden Ereignisse mit
 \begin{equation}
-\mathbb{P}(\{0\}) := \frac{2}{10}, \quad
-\mathbb{P}(\{1\}) := \frac{3}{10}, \quad
-\mathbb{P}(\{2\}) := \frac{4}{10}, \quad
-\mathbb{P}(\{3\}) := \frac{1}{10}, \quad
+A:=\{2,4,6\}
+\qquad\text{und}\qquad
+B:=\{4,5,6\}.
 \end{equation}
-zugeordnet. Wir nehmen nun an, dass wir von einer Patient:in wissen, dass sie 
-einen Wert größer als (1) gewählt hat und fragen nach den Wahrscheinlichkeiten,
-dass die Patient:in den Wert (2) oder (3) gewählt hat. Dazu betrachten wir zunächst
-die Wahrscheinlichkeit des Ereignisses "Die Patient:in hat einen Wert größer als (1) gewählt".
-Offenbar entspricht dies der Teilmenge $B := \{2,3\}$ von $\Omega$. Mit der $\sigma$-Additivität
-ergibt sich für die Wahrscheinlichkeit für dieses Ereignis wie oben gesehen $\mathbb{P}(\{2,3\}) = 1/2$. 
-Wir betrachten also die in @tbl-ereignisse-bei-bearbeitung-eines-bdi-ii-items aufgeführten Ereignisse. 
- 
-\footnotesize
-
-| Beschreibung                                              | Mengenform                  |
-|:----------------------------------------------------------|:----------------------------|
-| Die Patient:in hat einen Wert größer als (1) gewählt      | $\omega \in B := \{2,3\}$   |
-| Die Patient:in hat Antwort (2) gewählt                    | $\omega \in A_1 := \{2\}$   |
-| Die Patient:in hat Antwort (3) gewählt                    | $\omega \in A_2 := \{3\}$   |
-
-
-: Ereignisse bei Bearbeitung eines BDI-II Items {#tbl-ereignisse-bei-bearbeitung-eines-bdi-ii-items}
-
-\normalsize
-
-Es ergeben sich
+Da jedes dieser Ereignisse drei Ergebnisse umfasst, ergibt sich mit der Additivität des Wahrscheinlichkeitsmaßes
 \begin{equation}
-\mathbb{P}(A_1|B)
-= \frac{\mathbb{P}(A_1 \cap B)}{\mathbb{P}(B)}
-= \frac{\mathbb{P}(\{2\} \cap \{2,3\})}{\mathbb{P}(\{2,3\})}
-= \frac{\mathbb{P}(\{2\})}{\mathbb{P}(\{2,3\})} 
-= \frac{4}{10} \cdot \frac{2}{1} = \frac{8}{10}
-\end{equation}
-und
-\begin{equation}
-\mathbb{P}(A_2|B)
-= \frac{\mathbb{P}(A_2 \cap B)}{\mathbb{P}(B)}
-= \frac{\mathbb{P}(\{3\} \cap \{2,3\})}{\mathbb{P}(\{2,3\})}
-= \frac{\mathbb{P}(\{3\})}{\mathbb{P}(\{2,3\})} 
-= \frac{1}{10} \cdot \frac{2}{1} = \frac{2}{10}.
-\end{equation}
-Man beachte, dass
-\begin{equation}
-\mathbb{P}(A_1|B) + \mathbb{P}(A_2|B) = \frac{8}{10} + \frac{2}{10} = 1.
+\mathbb P(A)=\frac16+\frac16+\frac16=\frac12
+\qquad\text{und}\qquad
+\mathbb P(B)=\frac16+\frac16+\frac16=\frac12.
 \end{equation}
 
-Basierend auf der Defintion der bedingten Wahrscheinlichkeit eines Ereignisses
+Der Durchschnitt $A\cap B=\{4,6\}$ entspricht dem Ereignis „Es fällt eine gerade Augenzahl, die größer als drei ist“. Für seine Wahrscheinlichkeit gilt
+\begin{equation}
+\mathbb P(A\cap B)
+=\mathbb P(\{4,6\})
+=\mathbb P(\{4\})+\mathbb P(\{6\})
+=\frac16+\frac16
+=\frac13.
+\end{equation}
+Wegen $\mathbb P(B)=1/2>0$ ist die bedingte Wahrscheinlichkeit von $A$ gegeben $B$ definiert. Durch Einsetzen in die Definitionsgleichung erhalten wir
+\begin{equation}
+\mathbb P(A\mid B)
+:=\frac{\mathbb P(A\cap B)}{\mathbb P(B)}
+=\frac{1/3}{1/2}
+=\frac23.
+\end{equation}
+
+Die bedingte Wahrscheinlichkeit ist damit durch das Wahrscheinlichkeitsraummodell und die beiden Ereignisse festgelegt. Im Folgenden betrachten wir zwei unterschiedliche Lesarten des berechneten Wertes.
+
+#### Bayesianische Lesart - Aktualisierung durch Information {-}
+
+Eine Person wirft einen fairen Würfel unter einem Becher und sieht sich die gefallene Augenzahl an. Ich selbst kann die Zahl nicht sehen. Die Person fragt mich, wie wahrscheinlich es meiner Einschätzung nach ist, dass eine gerade Zahl gefallen ist. Auf Grundlage des Modells des fairen Würfels ordne ich den sechs möglichen Ergebnissen jeweils die Wahrscheinlichkeit $1/6$ zu. Für das Ereignis $A=\{2,4,6\}$ ergibt sich deshalb
+\begin{equation}
+\mathbb P(A)=\frac12.
+\end{equation}
+Meine Antwort lautet entsprechend: „Die Wahrscheinlichkeit beträgt $1/2$.“ Die Augenzahl steht zu diesem Zeitpunkt bereits fest. Die Wahrscheinlichkeit beschreibt hier meine Unsicherheit darüber, welches Ergebnis realisiert wurde.
+
+Vereinbarungsgemäß teilt mir die Person anschließend wahrheitsgemäß mit, dass die gefallene Zahl größer als drei ist. Ich weiß nun also, dass das Ergebnis im Ereignis $B=\{4,5,6\}$ liegt. Meine Einschätzung, dass eine gerade Zahl gefallen ist, beschreibe ich angesichts dieser Information durch die bedingte Wahrscheinlichkeit $\mathbb P(A\mid B)$. Wie zuvor berechnet, gilt im Modell des fairen Würfels $\mathbb P(A\cap B)=1/3$ und $\mathbb P(B)=1/2$. Damit ergibt sich
+\begin{equation}
+\mathbb P(A\mid B)
+=\frac{\mathbb P(A\cap B)}{\mathbb P(B)}
+=\frac{1/3}{1/2}
+=\frac23.
+\end{equation}
+Meine aktualisierte Antwort lautet deshalb: „Die Wahrscheinlichkeit beträgt $2/3$.“
+
+Die Augenzahl unter dem Becher hat sich durch die Mitteilung nicht verändert. Verändert hat sich mein Informationsstand und damit meine Einschätzung, dass eine gerade Zahl gefallen ist. In dieser Bayesianischen Lesart beschreibt die Wahrscheinlichkeit den Grad meiner Überzeugung, dass ein Ereignis eingetreten ist. Die bedingte Wahrscheinlichkeit $\mathbb P(A\mid B)$ beschreibt diese Überzeugung nach Erhalt der Information, dass $B$ eingetreten ist.
+
+#### Frequentistische Lesart - Relative Häufigkeit in einer Teilfolge {-}
+
+Für die frequentistische Lesart betrachten wir wiederholte Würfe eines fairen Würfels. Wir interessieren uns dafür, wie häufig eine gerade Augenzahl unter denjenigen Würfen auftritt, bei denen die Augenzahl größer als drei ist. Dazu simulieren wir 120 unabhängige Würfe. In unserem Simulationsbeispiel erhalten wir die folgenden Augenzahlen, die zeilenweise gelesen werden:
+
+<!-- Reproduzierbarkeit: Python 3, rng = random.Random(20261030),
+     rolls = [rng.randint(1, 6) for _ in range(120)]. -->
+
+$$
+{\small\color{gray}
+\begin{array}{cccccccccccccccccccc}
+{\color{black}\mathbf{5}} & 2 & {\color{black}\mathbf{5}} & 3 & {\color{blue}\mathbf{4}} & 1 & {\color{blue}\mathbf{6}} & {\color{black}\mathbf{5}} & {\color{black}\mathbf{5}} & 3 & {\color{blue}\mathbf{6}} & 3 & 1 & 3 & 3 & {\color{blue}\mathbf{4}} & 2 & {\color{blue}\mathbf{6}} & 2 & 2 \\
+1 & 1 & 3 & 2 & {\color{blue}\mathbf{6}} & 3 & {\color{blue}\mathbf{6}} & {\color{blue}\mathbf{4}} & {\color{black}\mathbf{5}} & {\color{blue}\mathbf{4}} & 3 & 1 & 1 & {\color{blue}\mathbf{4}} & 3 & {\color{blue}\mathbf{4}} & {\color{blue}\mathbf{4}} & 2 & {\color{black}\mathbf{5}} & 2 \\
+3 & {\color{blue}\mathbf{6}} & {\color{blue}\mathbf{4}} & {\color{black}\mathbf{5}} & {\color{black}\mathbf{5}} & {\color{blue}\mathbf{6}} & 2 & {\color{blue}\mathbf{6}} & 2 & 1 & {\color{blue}\mathbf{4}} & 1 & 2 & {\color{blue}\mathbf{6}} & 3 & {\color{blue}\mathbf{4}} & {\color{black}\mathbf{5}} & 2 & {\color{blue}\mathbf{6}} & 2 \\
+{\color{black}\mathbf{5}} & {\color{blue}\mathbf{6}} & 1 & 1 & {\color{blue}\mathbf{4}} & 2 & 1 & {\color{blue}\mathbf{4}} & {\color{blue}\mathbf{4}} & {\color{blue}\mathbf{4}} & {\color{black}\mathbf{5}} & 1 & 2 & 2 & 1 & 1 & {\color{blue}\mathbf{4}} & {\color{blue}\mathbf{6}} & {\color{blue}\mathbf{6}} & 3 \\
+1 & {\color{blue}\mathbf{6}} & {\color{blue}\mathbf{6}} & 1 & 2 & {\color{blue}\mathbf{4}} & {\color{black}\mathbf{5}} & 3 & 2 & 3 & 1 & 3 & {\color{black}\mathbf{5}} & 3 & {\color{black}\mathbf{5}} & 3 & 2 & {\color{black}\mathbf{5}} & {\color{black}\mathbf{5}} & 1 \\
+3 & 3 & {\color{blue}\mathbf{6}} & 2 & {\color{blue}\mathbf{6}} & {\color{blue}\mathbf{6}} & 1 & 1 & {\color{blue}\mathbf{6}} & {\color{blue}\mathbf{6}} & {\color{black}\mathbf{5}} & 3 & {\color{blue}\mathbf{4}} & {\color{blue}\mathbf{4}} & 2 & 3 & 1 & 1 & {\color{blue}\mathbf{4}} & 3 \\
+\end{array}}
+$$
+
+Aus dieser Folge wählen wir diejenigen Würfe aus, deren Ergebnisse zum Ereignis $B=\{4,5,6\}$ gehören. Diese sind fett hervorgehoben. Die ausgeschlossenen Würfe mit den Augenzahlen $1$, $2$ und $3$ sind grau dargestellt. Insgesamt erfüllen 56 der 120 Würfe die Bedingung $B$.
+
+Unter diesen 56 Würfen zählen wir nun diejenigen, bei denen zusätzlich das Ereignis $A=\{2,4,6\}$ eingetreten ist. Dies sind die blau hervorgehobenen Würfe mit einer $4$ oder einer $6$, also mit einem Ergebnis in $A\cap B=\{4,6\}$. In unserem Beispiel sind dies 39 Würfe. Die bedingte relative Häufigkeit ergibt sich damit zu
+\begin{equation}
+\widehat{\mathbb P}_{120}(A\mid B)
+:=\frac{\text{Anzahl der Würfe mit }A\cap B}
+        {\text{Anzahl der Würfe mit }B}
+=\frac{39}{56}
+\approx0{,}696.
+\end{equation}
+Der Nenner ist hier die Anzahl der ausgewählten Würfe. Wir bestimmen also den Anteil gerader Augenzahlen innerhalb der durch $B$ festgelegten Teilfolge.
+
+Basierend auf der Definition der bedingten Wahrscheinlichkeit eines Ereignisses
 unter der Bedingung des Eintretens eines festen Ereignisses $B$ kann
 man ein Wahrscheinlichkeitsmaß definieren, das die Wahrscheinlichkeiten *aller* 
 Ereignisse des Ereignissystems unter der Bedingung des Eintretens eines festen 
@@ -342,56 +326,70 @@ Dann ist $\mathbb{P}(\cdot|B)$ ein Wahrscheinlichkeitsmaß und heißt die
 
 Wir weisen die definierenden Eigenschaften eines Wahrscheinlichkeitsmaßes nach.
 
-\noindent (1) $\mathbb{P}(A|B) \ge 0$ für alle $A \in \mathcal{A}$
+\noindent 1. *Nicht-Negativität.* $\mathbb{P}(A|B) \ge 0$ für alle
+$A \in \mathcal{A}$.
 
-Nach Definition der bedingten Wahrscheinlichkeit gilt $\mathbb{P}(A|B) = \mathbb{P}(A \cap B)/\mathbb{P}(B)$ 
-mit $\mathbb{P}(B)>0$. Mit dem Theorem zur Abgeschlossenheit von $\sigma$-Algebren bezüglich Durchschnitten 
-und der Definition von $\mathbb{P}$ gilt $\mathbb{P}(A \cap B) \ge 0$ und damit folgt die Aussage.
+Nach Definition der bedingten Wahrscheinlichkeit gilt $\mathbb{P}(A|B) =
+\mathbb{P}(A \cap B)/\mathbb{P}(B)$
+mit $\mathbb{P}(B)>0$. Mit
+@thm-abgeschlossenheit-von-sigma-algebren-bezüglich-durchschnitten
+und der Definition von $\mathbb{P}$ gilt $\mathbb{P}(A \cap B) \ge 0$ und damit
+folgt die Aussage.
 
-\noindent (2) $\mathbb{P}(\Omega|B) =  1$.  
+\noindent 2. *Normiertheit.* $\mathbb{P}(\Omega|B) =  1$.  
 
 Es gilt
 \begin{equation}
 \mathbb{P}(\Omega|B) = \frac{\mathbb{P}(\Omega \cap B)}{\mathbb{P}(B)} = \frac{\mathbb{P}(B)}{\mathbb{P}(B)} = 1.
 \end{equation}
 
-\noindent (3) $\mathbb{P}\left(\cup_{i=1}^\infty A_i|B \right) = \sum_{i=1}^\infty \mathbb{P}(A_i|B)$ für paarweise disjunkte $A_1,A_2,... \in \mathcal{A}$.
 
-Mit den Assoziativ- und Distributivgesetzen von Vereinigung und Durchschnitt gilt zunächst, dass 
+\noindent 3. *$\sigma$-Additivität.*
+$\mathbb{P}\left(\cup_{i=1}^\infty A_i|B \right) = \sum_{i=1}^\infty \mathbb{P}(A_i|B)$ für paarweise
+disjunkte $A_1,A_2,... \in \mathcal{A}$.
+
+Mit @thm-abzaehlbare-distributivitaet gilt zunächst
 \begin{equation}
-\left(\cup_{i=1}^\infty A_i\right) \cap B 
-= \left(A_1 \cup A_2 \cup \cdots \right) \cap B 
-= \left(A_1 \cap B\right) \cup \left(A_2 \cap B\right) \cup \cdots
-= \cup_{i=1}^\infty \left(A_i \cap B\right).
+\left(\bigcup_{i=1}^{\infty}A_i\right)\cap B
+=\bigcup_{i=1}^{\infty}(A_i\cap B).
 \end{equation}
-Weiterhin gilt mit $A_i \cap A_j = \emptyset$ und den Assoziativ- und Distributivgesetzen 
-von Vereinigung und Durchschnitt, dass auch die $A_i \cap B$ für
-$i = 1,2,...$ paarweise disjunkt sind, denn
+Für $i\neq j$ gilt $A_i\cap A_j=\emptyset$. Nach
+@thm-durchschnitte-disjunkter-mengen
+folgt daraus
 \begin{equation}
-\left(A_i \cap B\right) \cap \left(A_j \cap B\right) = \left(A_i \cap A_j\right) \cap (B \cap B) = \emptyset \cap B = \emptyset.
+(A_i\cap B)\cap(A_j\cap B)=\emptyset.
 \end{equation}
+Die Mengen $A_i\cap B$ sind also ebenfalls paarweise disjunkt.
 Mit der $\sigma$-Additivität von $\mathbb{P}$ folgt damit dann, dass
-\begin{align}
+\begin{equation}
 \begin{split}
 \mathbb{P}\left(\cup_{i=1}^\infty A_i|B \right)
 & = \frac{\mathbb{P}\left(\left(\cup_{i=1}^\infty A_i\right) \cap B\right)}{\mathbb{P}(B)} \\
-& = \frac{\mathbb{P}\left(\cup_{i=1}^\infty \left(A_i \cap B\right) \right)}{\mathbb{P}(B)} \\ 
+& = \frac{\mathbb{P}\left(\cup_{i=1}^\infty \left(A_i \cap B\right) \right)}{\mathbb{P}(B)}  \\
 & = \frac{\sum_{i=1}^\infty \mathbb{P}\left(A_i \cap B\right)}{\mathbb{P}(B)} \\
 & = \sum_{i=1}^\infty \frac{\mathbb{P}\left(A_i \cap B\right)}{\mathbb{P}(B)} \\
 & = \sum_{i=1}^\infty \mathbb{P}(A_i|B).
 \end{split}
-\end{align}
+\end{equation}
 
 :::
 
-Man beachte, dass bei der bedingten Wahrscheinlichkeit $\mathbb{P}(\cdot|B)$ 
-die Rechenregeln der Wahrscheinlichkeitstheorie für die Ereignisse links 
-des Strichs gelten. Insbesondere definiert $\mathbb{P}(\cdot \vert B)$ im Gegensatz 
-zu $\mathbb{P}(\cdot \cap B)$ ein Wahrscheinlichkeitsmaß für alle
-$A \in \mathcal{A}$. So gelten beispielsweise für $0 < \mathbb{P}(B) < 1$, 
-dass $\mathbb{P}(\Omega|B) =  1$ ist, aber dass $\mathbb{P}(\Omega \cap B) = \mathbb{P}(B) < 1$ 
-ist. Man sagt deshalb auch, dass $\mathbb{P}(\cdot \vert B)$ *normalisiert* ist, 
-$\mathbb{P}(\cdot \cap B)$ dagegen nicht.
+Man beachte, dass bei der bedingten Wahrscheinlichkeit $\mathbb{P}(\cdot|B)$
+die Rechenregeln der Wahrscheinlichkeitstheorie für die Ereignisse links des
+Strichs gelten.
+
+Für $\mathbb{P}(B)>0$ ist $\mathbb{P}(\cdot|B)$ ein Wahrscheinlichkeitsmaß.
+Insbesondere gilt
+\begin{equation}
+\mathbb{P}(\Omega|B)=1.
+\end{equation}
+Dagegen gilt
+\begin{equation}
+\mathbb{P}(\Omega\cap B)=\mathbb{P}(B).
+\end{equation}
+Für $0<\mathbb{P}(B)<1$ ist die Abbildung $\mathbb{P}(\cdot\cap B)$ daher
+nicht normiert und somit kein Wahrscheinlichkeitsmaß. Für $\mathbb{P}(B)=1$
+stimmen beide Abbildungen überein.
 
 Zum Schluss dieses Abschnittes wollen wir noch drei technische Konsequenzen der
 Definition der bedingten Wahrscheinlichkeit betrachten, die wir als Theoreme formulieren.
@@ -458,11 +456,20 @@ Also gilt mit der Definition der bedingten Wahrscheinlichkeit für $\mathbb{P}(A
 = \sum_{i=1}^k \mathbb{P}(B|A_i)\mathbb{P}(A_i).
 \end{equation}
 :::
-Intuitiv entspricht $\mathbb{P}(B)$ also der gewichteten Summe der bedingten 
-Wahrscheinlichkeiten $\mathbb{P}(B|A_i)$ wobei die Wichtungsfaktoren gerade die 
-unbedingten Wahrscheinlichkeiten $\mathbb{P}(A_i)$ für $i = 1,..,k$ sind. Die Forderung
-$\mathbb{P}(A_i) > 0$ für alle $i = 1,...,k$ ist hier notwendig, um die Darstellung
-von $\mathbb{P}(B \cap A_i)$ mithilfe von @def-bedingte-wahrscheinlichkeit zu gewährleisten.
+Intuitiv entspricht $\mathbb{P}(B)$ also der gewichteten Summe der bedingten
+Wahrscheinlichkeiten $\mathbb{P}(B|A_i)$, wobei die Gewichtungsfaktoren gerade
+die unbedingten Wahrscheinlichkeiten $\mathbb{P}(A_i)$ sind.
+
+Die Berechnung einer unbedingten Wahrscheinlichkeit durch Summation gemeinsamer
+Wahrscheinlichkeiten,
+\begin{equation}
+\mathbb{P}(B)=\sum_{i=1}^{k}\mathbb{P}(B\cap A_i),
+\end{equation}
+wird im Kontext von Zufallsvariablen auch als *Marginalisierung* bezeichnet.
+
+Die Forderung $\mathbb{P}(A_i)>0$ für alle $i=1,\ldots,k$ ist notwendig, um die
+gemeinsamen Wahrscheinlichkeiten mithilfe bedingter Wahrscheinlichkeiten
+(@def-bedingte-wahrscheinlichkeit) darzustellen.
 
 :::{#exm-gesetz-totale-wahrscheinlichkeit-fairer-wuerfel}
 ## Gesetz der totalen Wahrscheinlichkeit beim fairen Würfel
@@ -496,7 +503,8 @@ und somit
 \begin{equation}
 \mathbb{P}(B) = \sum_{i=1}^4 \mathbb{P}(B \cap A_i).
 \end{equation}
-Man beachte, dass die Partitionseigenschaft von $A_1,A_2,A_3,A_4$ esseztiell für die 
+Man beachte, dass die Partitionseigenschaft von $A_1,A_2,A_3,A_4$ essenziell für
+die
 Validität des Theorems in diesem Beispiel ist. Wäre beispielsweise $A_4 = \{4,6\}$ und
 damit $A_3$ und $A_4$ nicht disjunkt, so ergäbe die rechte Seite des Gesetzes 
 von der totalen Wahrscheinlichkeit einen Wert größer $\mathbb{P}(B)$. Ergäbe die 
@@ -515,7 +523,7 @@ $(\Omega,\mathcal{A},\mathbb{P})$ sei ein Wahrscheinlichkeitsraum und $A_1, ...,
 sei eine Partition von $\Omega$ mit $\mathbb{P}(A_i) > 0$ für alle $i = 1,...,k$.
 Wenn $\mathbb{P}(B) > 0$ gilt, dann gilt für jedes $i = 1,...,k$, dass
 \begin{equation}
-\mathbb{P}(A_i|B) = \frac{\mathbb{P}(B|A_i)\mathbb{P}(A_i)}{\sum_{i=1}^k \mathbb{P}(B|A_i)\mathbb{P}(A_i)}.
+\mathbb{P}(A_i|B) = \frac{\mathbb{P}(B|A_i)\mathbb{P}(A_i)}{\sum_{j=1}^k \mathbb{P}(B|A_j)\mathbb{P}(A_j)}.
 \end{equation}
 :::
 
@@ -526,7 +534,7 @@ Wahrscheinlichkeit gilt
 \mathbb{P}(A_i|B)
 = \frac{\mathbb{P}(A_i \cap B)}{\mathbb{P}(B)}
 = \frac{\mathbb{P}(B|A_i)\mathbb{P}(A_i)}{\mathbb{P}(B)}
-= \frac{\mathbb{P}(B|A_i)\mathbb{P}(A_i)}{\sum_{i=1}^k \mathbb{P}(B|A_i)\mathbb{P}(A_i)}.
+= \frac{\mathbb{P}(B|A_i)\mathbb{P}(A_i)}{\sum_{j=1}^k \mathbb{P}(B|A_j)\mathbb{P}(A_j)}.
 \end{equation}
 :::
 Man beachte, dass das Theorem von Bayes unabhängig von der Frequentistischen oder 
@@ -542,7 +550,8 @@ der Wahrscheinlichkeit von $A_i$, wenn man um das Eintreten von $B$ weiß.
 In der Anwendung werden die hier als *Gesetz der totalen Wahrscheinlichkeit* (@thm-gesetz-der-totalen-wahrscheinlichkeit), 
 *Theorem zu Gemeinsamen und bedingten Wahrscheinlichkeiten* (@thm-gemeinsame-und-bedingte-wahrscheinlichkeiten) 
 und *Bayessches Theorem* (@thm-bayessches-theorem) formulierten Resultate oft als die
-zentrale Rechenregeln der Wahrscheinlichkeitstheorie genutzt. In der Praxis werden
+zentralen Rechenregeln der Wahrscheinlichkeitstheorie genutzt. In der Praxis
+werden
 sie dabei meist als *Summationsregel*, *Multiplikationsregel* und *Bayesregel* bezeichnet
 (vgl. @tbl-rechenregeln-der-wahrscheinlichkeitstheorie).
 
@@ -550,9 +559,9 @@ sie dabei meist als *Summationsregel*, *Multiplikationsregel* und *Bayesregel* b
 
 | Rechenregel           | Wahrscheinlichkeitsraumform                                                                                            |
 |:----------------------|:-----------------------------------------------------------------------------------------------------------------------|
-| Multiplikationsregel  | $\mathbb{P}(A \cap B) = \mathbb{P}(B|A) \, \mathbb{P}(A)$                                                              |
-| Summenregel           | $\mathbb{P}(B) = \sum_{i=1}^k \mathbb{P}(B \cap A_i)$, wenn $\Omega = \cup_{i=1}^k A_i$ und $A_i \cap A_j = \emptyset$ |
-| Bayesregel            | $\mathbb{P}(A|B) = \frac{\mathbb{P}(B|A)\mathbb{P}(A)}{\mathbb{P}(B)}$, wenn $\mathbb{P}(B)>0$                         |
+| Multiplikationsregel  | $\mathbb{P}(A \cap B) = \mathbb{P}(B|A) \, \mathbb{P}(A)$, wenn $\mathbb{P}(A)>0$ |
+| Summenregel           | $\mathbb{P}(B) = \sum_{i=1}^k \mathbb{P}(B \cap A_i)$, wenn $\Omega = \cup_{i=1}^k A_i$ und $A_i \cap A_j = \emptyset$ für $i\neq j$ |
+| Bayesregel            | $\mathbb{P}(A|B) = \frac{\mathbb{P}(B|A)\mathbb{P}(A)}{\mathbb{P}(B)}$, wenn $\mathbb{P}(A)>0$ und $\mathbb{P}(B)>0$                         |
 
 : Zentrale Rechenregeln der Wahrscheinlichkeitstheorie {#tbl-rechenregeln-der-wahrscheinlichkeitstheorie}
 
@@ -560,8 +569,9 @@ sie dabei meist als *Summationsregel*, *Multiplikationsregel* und *Bayesregel* b
 
 ## Unabhängige Ereignisse {#sec-unabhängige-ereignisse}
 
-Die Unabhängigkeit von Ereignissen dient der Modellierung der Abwesenheit von
-gegenseitigen Einflüssen von Ereignissen. Ihre Definition
+Intuitiv bedeutet die Unabhängigkeit zweier Ereignisse, dass das Wissen um
+das Eintreten eines Ereignisses die Wahrscheinlichkeit des anderen Ereignisses
+nicht verändert. Ihre Definition
 besagt, dass sich die gemeinsame Wahrscheinlichkeit zweier Ereignisse aus dem 
 Produkt der Wahrscheinlichkeiten der einzelnen Ereignisse ergeben soll. Man spricht in diesem
 Kontext auch von der *Faktorisierung der gemeinsamen Wahrscheinlichkeit* der Ereignisse. 
@@ -582,11 +592,11 @@ gilt, dass
 \mathbb{P}\left(\cap_{j \in J} A_j \right) = \prod_{j \in J}\mathbb{P}(A_j).
 \end{equation}
 :::
-Man beachte, dass die Unabhängigkeit bestimmter Ereignissen in der Definition 
+Man beachte, dass die Unabhängigkeit bestimmter Ereignisse in der Definition
 eines probabilistischen Modells vorausgesetzt werden kann oder auch aus der 
 Definition eines probabilistischen Modells folgen kann. Sind zwei Ereignisse nicht 
 unabhängig, so sagt man auch, dass diese Ereignisse *abhängig* sind. Der Sinn der 
-Produkteigenschaft bei Unabhängkeit erschließt sich, wie wir unten zeigen,
+Produkteigenschaft bei Unabhängigkeit erschließt sich, wie wir unten zeigen,
 im Kontext bedingter Wahrscheinlichkeiten. Zunächst geben wir ein Beispiel, das 
 den Zusammenhang zwischen Unabhängigkeit und paarweiser Unabhängigkeit von Ereignissen
 verdeutlicht.
@@ -603,7 +613,7 @@ von $I = \{1,2,3\}$, dass die Definitionsbedingung der Unabhängigkeit von $A_1,
 \mathbb{P}\left(A_1 \cap A_2\right)             & = \mathbb{P}\left(A_1\right)\mathbb{P}\left(A_2\right)                            \\
 \mathbb{P}\left(A_1 \cap A_3\right)             & = \mathbb{P}\left(A_1\right)\mathbb{P}\left(A_3\right)                            \\
 \mathbb{P}\left(A_2 \cap A_3\right)             & = \mathbb{P}\left(A_2\right)\mathbb{P}\left(A_3\right)                             \\ 
-\mathbb{P}\left(A_1 \cap A_2 \cap A_3\right)    & = \mathbb{P}\left(A_1\right)\mathbb{P}\left(A_2\right)\mathbb{P}\left(A_2\right)
+\mathbb{P}\left(A_1 \cap A_2 \cap A_3\right)    & = \mathbb{P}\left(A_1\right)\mathbb{P}\left(A_2\right)\mathbb{P}\left(A_3\right)
 \end{split}
 \end{align}
 impliziert. 
@@ -639,14 +649,14 @@ Ereignisse zwar paarweise unabhängig, aber nicht unabhängig.
 
 Es gelten hier offenbar
 \begin{equation}
-\mathbb{P}\left(A_1 \right) = \mathbb{P}\left(A_2 \right)= \mathbb{P}\left(A_2 \right) = \frac{1}{2}, 
+\mathbb{P}\left(A_1 \right) = \mathbb{P}\left(A_2 \right)= \mathbb{P}\left(A_3 \right) = \frac{1}{2}, 
 \end{equation}
 sowie
 \begin{align}
 \begin{split}
 \mathbb{P}\left(A_1 \cap A_2 \right) & = \mathbb{P}\left(\{HH\}\right) = \frac{1}{4} = \frac{1}{2} \cdot \frac{1}{2} = \mathbb{P}\left(A_1 \right)\mathbb{P}\left(A_2 \right), \\
-\mathbb{P}\left(A_1 \cap A_3 \right) & = \mathbb{P}\left(\{HH\}\right) = \frac{1}{4} = \frac{1}{2} \cdot \frac{1}{2} = \mathbb{P}\left(A_2 \right)\mathbb{P}\left(A_3 \right), \\
-\mathbb{P}\left(A_2 \cap A_3 \right) & = \mathbb{P}\left(\{HH\}\right) = \frac{1}{4} = \frac{1}{2} \cdot \frac{1}{2} = \mathbb{P}\left(A_1 \right)\mathbb{P}\left(A_3 \right). \\
+\mathbb{P}\left(A_1 \cap A_3 \right) & = \mathbb{P}\left(\{HH\}\right) = \frac{1}{4} = \frac{1}{2} \cdot \frac{1}{2} = \mathbb{P}\left(A_1 \right)\mathbb{P}\left(A_3 \right), \\
+\mathbb{P}\left(A_2 \cap A_3 \right) & = \mathbb{P}\left(\{HH\}\right) = \frac{1}{4} = \frac{1}{2} \cdot \frac{1}{2} = \mathbb{P}\left(A_2 \right)\mathbb{P}\left(A_3 \right). \\
 \end{split}
 \end{align}
 Die Ereignisse sind also paarweise unabhängig. Allerdings gilt auch
@@ -663,7 +673,7 @@ und die Ereignisse $A_1, A_2, A_3$ sind damit nicht unabhängig.
 :::
 
 Abschließend wollen wir mit dem Zusammenhang zwischen Unabhängigkeit und bedingter 
-Wahrscheinlichkeit den Sinn der Produkteigenschaft bei Unabhängkeit erläutern.
+Wahrscheinlichkeit den Sinn der Produkteigenschaft bei Unabhängigkeit erläutern.
 
 :::{#thm-bedingte-wahrscheinlichkeit-unter-unabhängigkeit}
 ## Bedingte Wahrscheinlichkeit unter Unabhängigkeit
@@ -707,10 +717,12 @@ fairen Würfels verdeutlichen. Dazu betrachten wir das Ereignis $A := \{2,4,6\}$
 ("Es fällt eine gerade Zahl") und das Ereignis $B := \{3,4,5,6\}$ 
 ("Es fällt eine Zahl größer als zwei"). Intuitiv verändert sich die Wahrscheinlichkeit 
 dafür, dass eine gerade Zahl gefallen ist, nicht, wenn man weiß, dass eine Zahl 
-größer als zwei gefallen ist: Hat man die Information, dass eine Zahl größer als zwei 
-gefallen ist, so entsprechen drei von sechs Fällen dem Ereignis des Fallens 
-einer geraden Zahl; hat man die Information, so entsprechen zwei von vier Fällen 
-dem Ereignis des Fallens einer geraden Zahl. Der relative Anteil der dem Ereignis 
+größer als zwei gefallen ist: Hat man die Information, dass eine Zahl größer als zwei gefallen ist, nicht
+vorliegen, so entsprechen drei von sechs Fällen dem Ereignis des Fallens einer
+geraden Zahl. Hat man diese Information vorliegen, so entsprechen zwei von vier
+Fällen dem Ereignis des Fallens einer geraden Zahl.
+
+Der relative Anteil der dem Ereignis 
 "Es fällt eine gerade Zahl" entsprechenden Fälle bleibt also angesichts des 
 Nichtvorliegens oder des Vorliegens der Information "Es fällt eine Zahl größer als 
 zwei" gleich. 
@@ -718,7 +730,7 @@ zwei" gleich.
 Formal stellen wir zunächst die Faktorisierung der gemeinsamen Wahrscheinlichkeit
 der beiden Ereignisse, also des Ereignisses "Es fällt eine gerade Zahl und diese 
 ist größer als zwei" in das Produkt der Wahrscheinlichkeiten der beiden Ereignisse fest.
-Es gilt hier mit der $\sigma$-Addivität von $\mathbb{P}$
+Es gilt hier mit der $\sigma$-Additivität von $\mathbb{P}$
 \begin{align}
 \begin{split}
 \mathbb{P}(A \cap B)
@@ -759,7 +771,7 @@ $\mathbb{P}(A)>0$ und $\mathbb{P}(B)>0$. Dann sind $A$ und $B$ abhängige Ereign
 ::: 
 
 :::{.proof}
-Zum einen aufgrund der Disjunktheit von $A$ und $B$, dass
+Zum einen gilt aufgrund der Disjunktheit von $A$ und $B$, dass
 \begin{equation}
 \mathbb{P}(A \cap B) = \mathbb{P}(\emptyset) = 0  
 \end{equation}
@@ -777,13 +789,15 @@ also abhängig.
 ::: 
 
 :::{#exm-disjunkte-ereignisse-abhaengig}
-## Disjunkte Ereignisse sind abhängig
+## Disjunkte Ereignisse mit positiven Wahrscheinlichkeiten sind abhängig
 
 Wir wollen @thm-disjunktheit-und-abhängigkeit-von-ereignissen am Beispiel des 
 fairen Würfels verdeutlichen. Dazu sei $A = \{2,4,6\}$ das Ereignis "Es fällt eine gerade
 Zahl" und $B = \{1,3,5\}$ das Ereignis "Es fällt eine ungerade Zahl". Intuitiv sind
-die Ereignisse abhängig, da die Information das eine gerade Zahl gefallen ist die  
-subjektive Wahrscheinlichkeit dafür, dass eine ungerade Zahl gefallen ist auf null 
+die Ereignisse abhängig, da die Information, dass eine gerade Zahl gefallen ist,
+die
+subjektive Wahrscheinlichkeit dafür, dass eine ungerade Zahl gefallen ist, auf
+null
 absenkt. Formal gilt einerseits 
 \begin{equation}
 \mathbb{P}(A)\mathbb{P}(B) = \frac{1}{2}\cdot \frac{1}{2} = \frac{1}{4},
@@ -802,8 +816,7 @@ Zum anderen gilt auch
 = \frac{\mathbb{P}(\emptyset)}{\mathbb{P}(B)}
 = \frac{0}{\mathbb{P}(B)}
 = 0
-\neq 
-= \frac{1}{2}
+\neq \frac{1}{2}
 = \mathbb{P}(\{2,4,6\})
 = \mathbb{P}(A).
 \end{equation}
@@ -813,7 +826,7 @@ Zum anderen gilt auch
 
 ## Literaturhinweise
 
-Viele der in diesem Abschnitt eingeführten Begrifflichkeiten sind auf engste
+Viele der in diesem Abschnitt eingeführten Begrifflichkeiten sind aufs Engste
 mit der geschichtlichen Genese der Wahrscheinlichkeitstheorie verwoben, sodass
 keine einzelnen Referenzen angegeben werden sollen. Einen Einstieg in die Geschichte
 der Wahrscheinlichkeitstheorie der letzten zwei Jahrhunderte bietet @hald1990, einen
@@ -843,8 +856,16 @@ Hauptthema dieser Arbeit ist.
 1. Siehe @def-gemeinsame-wahrscheinlichkeit.
 1. Siehe Bemerkungen zu @def-gemeinsame-wahrscheinlichkeit.
 1. Siehe @thm-weitere-eigenschaften-von-wahrscheinlichkeiten.
-1. Siehe @def-bedingte-wahrscheinlichkeit. 
-1. Siehe @thm-bedingte-wahrscheinlichkeit.
+1. Siehe @def-bedingte-wahrscheinlichkeit. Die bedingte Wahrscheinlichkeit
+   $\mathbb{P}(A|B)$ eines Ereignisses $A$ gegeben ein Ereignis $B$ ist ein Wert
+   in $[0,1]$.
+1. Siehe @thm-bedingte-wahrscheinlichkeit. Für ein festes Ereignis $B$ mit
+   $\mathbb{P}(B)>0$ ist die Abbildung
+   \begin{equation}
+   \mathbb{P}(\cdot|B)\colon\mathcal{A}\to[0,1],
+   \qquad A\mapsto\mathbb{P}(A|B)
+   \end{equation}
+   ein Wahrscheinlichkeitsmaß.
 1. Siehe @thm-gemeinsame-und-bedingte-wahrscheinlichkeiten.
 1. Siehe @thm-gesetz-der-totalen-wahrscheinlichkeit.
 1. Siehe @thm-bayessches-theorem.

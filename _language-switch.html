@@ -4,7 +4,11 @@
   var pageMap = {
     "/": "/en/",
     "/index.html": "/en/",
-    "/Referenzen.html": "/en/References.html",
+    "/_part_0/000-Wissenschaftstheoretische-Grundlagen.html": "/en/_part_0/000-Foundations-of-the-Philosophy-of-Science.html",
+    "/_part_0/001-Naturwissenschaft.html": "/en/_part_0/001-Science.html",
+    "/_part_0/002-Psychologische-Forschung.html": "/en/_part_0/002-Psychological-Research.html",
+    "/_part_0/003-Psychologische-Daten.html": "/en/_part_0/003-Psychological-Data.html",
+    "/_part_0/004-Messen-und-Quantifizieren.html": "/en/_part_0/004-Measurement-and-Quantification.html",
     "/_part_1/100-Mathematische-Grundlagen.html": "/en/_part_1/100-Mathematical-Foundations.html",
     "/_part_1/101-Sprache-und-Logik.html": "/en/_part_1/101-Language-and-Logic.html",
     "/_part_1/102-Mengen.html": "/en/_part_1/102-Sets.html",
@@ -53,12 +57,19 @@
     "/_part_5/508-Einfaktorielle-Varianzanalyse.html": "/en/_part_5/508-One-Way-Analysis-of-Variance.html",
     "/_part_5/509-Zweifaktorielle-Varianzanalyse.html": "/en/_part_5/509-Two-Way-Analysis-of-Variance.html",
     "/_part_5/510-Partielle-Korrelation.html": "/en/_part_5/510-Partial-Correlation.html",
-    "/_part_5/511-Multiple-Regression.html": "/en/_part_5/511-Multiple-Regression.html"
+    "/_part_5/511-Multiple-Regression.html": "/en/_part_5/511-Multiple-Regression.html",
+    "/_part_9/900-Psychometrische-Verfahren.html": "/en/_part_9/900-Psychometric-Procedures.html",
+    "/_part_9/901-Psychologische-Tests.html": "/en/_part_9/901-Psychological-Tests.html",
+    "/_part_9/903-Modelle-der-klassischen-Testtheorie.html": "/en/_part_9/903-Classical-Test-Theory.html",
+    "/_part_9/904-Reliabilität-und-interne-Konsistenz.html": "/en/_part_9/904-Reliability-and-Internal-Consistency.html",
+    "/_part_9/905-Exploratorische-Faktorenanalyse.html": "/en/_part_9/905-Exploratory-Factor-Analysis.html",
+    "/Referenzen.html": "/en/References.html"
   };
   var reversePageMap = {};
   Object.keys(pageMap).forEach(function (key) {
     reversePageMap[pageMap[key]] = key;
   });
+  reversePageMap["/en/"] = "/";
   function headings() {
     return Array.prototype.slice.call(document.querySelectorAll("main.content h1[id], main.content h2[id], main.content h3[id], main.content h4[id]"));
   }
@@ -89,6 +100,8 @@
     }
   }
   var path = window.location.pathname;
+  try { path = decodeURI(path); } catch (error) {}
+  if (path === "/en/index.html") path = "/en/";
   var target = pageMap[path] || reversePageMap[path];
   if (target) {
     document.querySelectorAll("a.nav-link").forEach(function (link) {

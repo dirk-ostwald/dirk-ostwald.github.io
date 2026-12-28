@@ -1,0 +1,2899 @@
+# Exploratorische Faktorenanalyse {#sec-exploratorische-faktoranalyse}
+
+## Grundlagen {#sec-efa-grundlagen}
+
+Die *Faktorenanalyse* umfasst Verfahren, mit denen die Kovarianzen vieler
+beobachtbarer Variablen durch wenige unbeobachtbare, sogenannte *latente
+Faktoren* erklärt werden. Die zugrunde liegenden Modelle beschreiben
+beobachtbare Zufallsvektoren mithilfe linear-affiner Transformationen latenter
+Zufallsvektoren. In psychologischen Anwendungen entsprechen die beobachteten
+Daten typischerweise den Itemwerten von Proband:innen in einem Test. Ziel ist
+es, deren Kovarianzstruktur durch ein möglichst einfaches Faktorenmodell zu
+erklären. Klassische Anwendungen sind die Erklärung der Zusammenhänge zwischen
+Leistungstestwerten durch einen *generellen Intelligenzfaktor* und die
+Untersuchung grundlegender Persönlichkeitsdimensionen, etwa der *Big Five*.
+Heute werden faktoranalytische Modelle auch in der Soziologie,
+Politikwissenschaft, Biologie, Medizin und Sprachwissenschaft eingesetzt. In der
+Fragebogenentwicklung werden reproduzierbare Faktorenstrukturen als Hinweise auf
+die *faktorielle Validität* eines Instruments interpretiert.
+
+In der angewandten Faktorenanalyseliteratur unterscheidet man einen exploratorischen
+und einen konfirmatorischen Ansatz. Die *exploratorische Faktorenanalyse* (EFA)
+dient der datengetriebenen Erkundung möglicher Faktorenstrukturen. Im hier
+betrachteten Ansatz wird keine Normalverteilungsannahme getroffen. Die
+Parameterschätzung erfolgt anhand von Stichprobenkovarianz- oder
+Stichprobenkorrelationsmatrizen durch Hauptkomponentenschätzung oder iterierte
+Hauptachsenfaktorisierung. Die Faktorenanzahl wird anhand eigenwertbasierter
+Kriterien gewählt, beispielsweise durch den Scree-Test oder das
+Kaiser-Guttman-Kriterium. Orthogonale Transformationen erleichtern anschließend
+die verbale Interpretation der faktorbasierten Itemcluster (vgl. @groh2025).
+
+Die *konfirmatorische Faktorenanalyse* (CFA) formuliert vorab spezifizierte
+Annahmen über die Faktorenstruktur als probabilistisches Modell und stellt
+dessen Schätzung und Evaluation in den Mittelpunkt. Im hier behandelten
+konfirmatorischen Ansatz wird ein Normalverteilungsmodell der Faktorenanalyse
+zugrunde gelegt und die Modellidentifizierbarkeit geprüft. Die
+Parameterschätzung erfolgt durch Maximum-Likelihood-Schätzung beziehungsweise
+Diskrepanzfunktionsminimierung. Parameterinferenz und Modellvergleiche dienen
+der Identifikation einer plausiblen Datenerklärung. *Strukturgleichungsmodelle*
+(SEM) erweitern diesen Ansatz um die Modellierung gerichteter Beziehungen
+zwischen latenten Variablen (vgl. @rosseel2025, @bollen1989).
+
+In der Anwendung werden Elemente dieser Ansätze häufig kombiniert und zahlreiche
+Kennwerte berichtet. Dabei bleibt mitunter unklar, welche Annahmen den einzelnen
+Verfahren zugrunde liegen und welchem Zweck die jeweiligen Analyseschritte
+dienen. Beispiele hierfür finden sich bei @stefana2025 und in vielen
+anwendungsorientierten Skalenanalysen. Im Folgenden unterscheiden wir deshalb
+ausdrücklich zwischen den Modellannahmen, den Schätzverfahren, der
+Modellevaluation und der Modellinterpretation.
+
+Die Entwicklung der Faktorenanalyse reicht bis zum Beginn des 20. Jahrhunderts
+zurück. Frühe mathematische Ansätze finden sich bei @pearson1901. Mit der
+Erklärung von Zusammenhängen zwischen Leistungstestwerten durch einen generellen
+Intelligenzfaktor begründete @spearman1904 die Einfaktorenanalyse.
+@hotelling1933 entwickelte die eng verwandte Hauptkomponentenanalyse. Die
+Mehrfaktorenanalyse wurde insbesondere durch die Arbeiten von Thurstone geprägt,
+die in @thurstone1947 eine umfassende Darstellung fanden.
+
+Ab Mitte des 20. Jahrhunderts rückte die explizite statistische Modellierung
+stärker in den Vordergrund. @lawley1962 arbeiteten den modellbasierten Charakter
+der Faktorenanalyse heraus. Die Arbeiten von @joreskog1970 trugen zur
+Entwicklung konfirmatorischer Faktorenanalysen und zur Verallgemeinerung zu
+Strukturgleichungsmodellen bei. Diese Entwicklungen ermöglichten es,
+theoretische Annahmen über latente Variablen und ihre Beziehungen gezielt zu
+formulieren und empirisch zu prüfen.
+
+Seit den 1970er-Jahren wurde die praktische Anwendung zunehmend durch
+spezialisierte Software unterstützt. Zu den prägenden Programmen zählen LISREL
+und Mplus. Mit dem R-Paket *psych* (@revelle2024) stehen quelloffene Verfahren
+zur exploratorischen Faktorenanalyse zur Verfügung. Das R-Paket *lavaan*
+(@rosseel2012) bietet eine quelloffene Implementierung von
+Strukturgleichungsmodellen. In LISREL, Mplus und lavaan werden
+Faktorenanalysemodelle als Spezialfälle von Strukturgleichungsmodellen behandelt.
+
+### Anwendungsbeispiel {-}
+
+Wir betrachten einen simulierten Datensatz nach den Ergebnissen einer Studie 
+zur faktoriellen Validität der deutschen Version des BDI-II (@hautzinger2006, 
+@keller2008). @keller2008 betrachten dabei eine Stichprobe von $n = 266$ depressiven 
+Patient:innen, die zum Zeitpunkt der Bearbeitung des BDI-II die Kriterien einer
+depressiven Störung nach ICD-10/DSM-IV erfüllten. Untenstehende Tabelle zeigt
+die BDI-II-Item-Scores der ersten 12 Patiet:innen des simulierten Datensatzes, 
+@fig-bdi-datensatz zeigt den gesamten Datensatz als kolorierte Datensatzmatrix.
+@fig-bdi-kovarianz-korrelation-matrix zeigt die Item $\times$ Item Kovarianz-
+und Korrelationsmatrizen des Datensatzes, die die primären Explananda einer
+faktoranalytischen Modellierung bilden.
+
+In diesem Kontext wollen wir zunächst kurz an die Begriffe der Kovarianz- und
+Korrelationsmatrix eines Zufallsvektors und ihre stichprobenbasierten Schätzer
+erinnern.
+
+:::{#def-efa-kovarianzmatrix-und-korrelationsmatrix}
+## Kovarianzmatrix und Korrelationsmatrix eines Zufallsvektors
+
+$\xi$ sei ein $m$-dimensionaler Zufallsvektor mit endlichen zweiten Momenten.
+Die *Kovarianzmatrix* von $\xi$ ist definiert als die $m\times m$-Matrix
+\begin{equation}
+\mathbb{C}(\xi)
+:= \mathbb{E}\left(
+(\xi-\mathbb{E}(\xi))(\xi-\mathbb{E}(\xi))^T
+\right)
+= \left(\mathbb{C}(\xi_i,\xi_j)\right)_{1\leq i,j\leq m}.
+\end{equation}
+
+Falls $\mathbb{V}(\xi_i)>0$ für alle $i=1,\ldots,m$, ist die
+*Korrelationsmatrix* von $\xi$ definiert als die $m\times m$-Matrix
+\begin{equation}
+\mathbb{R}(\xi)
+:= \left(\rho_{ij}\right)_{1\leq i,j\leq m}
+= \left(
+\frac{\mathbb{C}(\xi_i,\xi_j)}
+{\sqrt{\mathbb{V}(\xi_i)}\sqrt{\mathbb{V}(\xi_j)}}
+\right)_{1\leq i,j\leq m}.
+\end{equation}
+:::
+
+Die Kovarianzmatrix eines Zufallsvektors ist die symmetrische Matrix der
+Kovarianzen seiner Komponenten. Ihre Diagonalelemente sind die Varianzen der
+Komponenten von $\xi$, da
+\begin{equation}
+\mathbb{V}(\xi_i)=\mathbb{C}(\xi_i,\xi_i)
+\quad\text{für }i=1,\ldots,m.
+\end{equation}
+
+Die Korrelationsmatrix ist in der Kovarianzmatrix implizit. Für ihre Einträge
+gilt
+\begin{equation}
+\rho_{ij}\in[-1,1]
+\quad\text{für }1\leq i,j\leq m
+\qquad\text{und}\qquad
+\rho_{ii}=1
+\quad\text{für }1\leq i\leq m.
+\end{equation}
+
+:::{#def-efa-stichprobenkovarianzmatrix-und-stichprobenkorrelationsmatrix}
+## Stichprobenkovarianzmatrix und -korrelationsmatrix
+
+$y_{ij}$ bezeichne den beobachteten Wert der $i$-ten von $n>1$ Testpersonen im
+$j$-ten von $m$ Items. Mit
+\begin{equation}
+\bar{y}_j:=\frac{1}{n}\sum_{i=1}^{n}y_{ij}
+\end{equation}
+ist die *Stichprobenkovarianzmatrix* (empirische Kovarianzmatrix) definiert
+als die $m\times m$-Matrix
+\begin{equation}
+C:=(c_{jk})_{j,k=1}^{m},
+\qquad
+c_{jk}:=\frac{1}{n-1}\sum_{i=1}^{n}
+(y_{ij}-\bar{y}_j)(y_{ik}-\bar{y}_k).
+\end{equation}
+
+Für positive Itemstandardabweichungen $s_j:=\sqrt{c_{jj}}>0$ ist die
+*Stichprobenkorrelationsmatrix* (empirische Korrelationsmatrix) definiert als
+die $m\times m$-Matrix
+\begin{equation}
+R:=(r_{jk})_{j,k=1}^{m},
+\qquad
+r_{jk}:=\frac{c_{jk}}{s_js_k}.
+\end{equation}
+:::
+
+Haben unabhängige Zufallsvektoren $y_1,\ldots,y_n$ die identische
+Kovarianzmatrix $\mathbb{C}(y)$, so dient $C$ als Schätzer von
+$\mathbb{C}(y)$. Haben sie die identische Korrelationsmatrix $\mathbb{R}(y)$,
+so dient $R$ als Schätzer von $\mathbb{R}(y)$.
+
+Die Stichprobenkovarianzmatrix $C$ und die Stichprobenkorrelationsmatrix $R$
+können mit den **R**-Funktionen `cov()` beziehungsweise `cor()` berechnet
+werden.
+
+```{r efa-setup, include = FALSE, cache = FALSE}
+# Bei Run Cell zuerst diesen Block ausführen, danach die Zellen von oben nach unten.
+efa_dir = "C:/Home/Home/pdwp-online/dirk-ostwald.github.io/_part_9"
+stopifnot(dir.exists(efa_dir))
+setwd(efa_dir)
+knitr::opts_knit$set(root.dir = efa_dir)
+dir.create("_data", showWarnings = FALSE)
+dir.create("_figures", showWarnings = FALSE)
+
+# Benötigte Pakete prüfen.
+efa_packages = c("MASS", "plot.matrix", "RColorBrewer", "latex2exp", "knitr")
+efa_missing = efa_packages[!vapply(efa_packages, requireNamespace,
+                                  logical(1), quietly = TRUE)]
+if (length(efa_missing)) {
+  stop("Bitte zuerst installieren: install.packages(c(",
+       paste(shQuote(efa_missing), collapse = ", "), "))")
+}
+```
+
+```{r, echo = F, eval = T, warning = F, cache = FALSE}
+# Modellformulierung
+set.seed(0)
+library(MASS)                                         # Multivariates Normalverteilungspaket
+k     = 2                                             # Dimension des latenten Zufallsvektors
+m     = 21                                            # Dimension des beobachtbaren Zufallsvektors
+n     = 266                                           # Beobachtungsanzahl
+
+# Unterschiedliche Hauptladungen und kleine Nebenladungen lockern die Itemgruppen.
+L     = matrix(c(0.90,1.05,                                 # Traurigkeit
+                 0.78,0.12,                                 # Pessimismus
+                 1.12,-0.10,                                 # Versagensgefühle
+                 0.92,0.04,                                 # Verlust an Freude
+                 0.12,0.82,                                 # Schuldgefühle
+                 -0.10,1.10,                                 # Bestrafungsgefühle
+                 0.19,0.98,                                 # Selbstablehnung
+                 0.04,0.74,                                 # Selbstkritik
+                 -0.06,0.94,                                 # Suizidgedanken
+                 1.08,0.88,                                 # Weinen
+                 0.84,-0.14,                                 # Unruhe  
+                 1.16,0.08,                                 # Interessenverlust  
+                 0.95,0.19,                                 # Entschlusslosigkeit 
+                 0.08,1.16,                                 # Wertlosigkeit  
+                 1.20,-0.04,                                 # Energieverlust  
+                 0.76,0.03,                                 # Schlaf  
+                 1.03,-0.12,                                 # Reizbarkeit  
+                 0.88,0.15,                                 # Appetitveränderung
+                 1.10,0.10,                                 # Konzentrationsschwierigkeiten
+                 0.81,-0.05,                                 # Ermüdung
+                 1.00,0.02),                                # Verlust an sexuellem Interesse
+                 nrow  = m,                           # Zeilenanzahl
+                 byrow = TRUE)                        # Matrixdimensionalität
+Psi     = .1*diag(m)                                  # Beobachtungsrauschenkovarianmatrix
+mu      = 2                                           # Offset
+Y       = matrix(rep(NaN,m*n), nrow = m)              # Simulierte beobachtete Datenmatrix
+for(i in 1:n){                                        # Simulationsiterationen
+  x      = mvrnorm(1,rep(0,k), diag(k))               # Realisierung des latenten Faktoren Zufallsvektors
+  eps    = mvrnorm(1,rep(0,m), Psi)                   # Realisierung des latenten Faktoren Zufallsvektors
+  Y[,i]  = mu + L %*% x + eps}                        # Realisierung des beobachtbaren Datenzufallsvektors
+Y[Y<0]   = 0                                          # Zensierung
+Y[Y>5]   = 5                                          # Zensierung
+Y        = round(Y, digits = 0)                       # Rundung
+items    = c( "Traurigkeit",                          # Itemlabel
+              "Pessimismus",
+              "Versagensgefühle",
+              "VerlustAnFreude",
+              "Schuldgefühle",
+              "Bestrafungsgefühle",
+              "Selbstablehnung",
+              "Selbstkritik",
+              "Suizidgedanken",
+              "Weinen",
+              "Unruhe", 
+              "Interessenverlust",  
+              "Entschlusslosigkeit",
+              "Wertlosigkeit",  
+              "Energieverlust",  
+              "Schlaf",  
+              "Reizbarkeit",  
+              "Appetitveränderung",
+              "Konzentrationsschwierigkeiten",
+              "Ermüdung",
+              "VerlustSexuellenInteresses")
+rownames(Y)   = items                                 # Zeilenbezeichner
+colnames(Y)   = 1:ncol(Y)                             # Spaltenbezeichner
+write.csv(data.frame(t(Y)), "./_data/905-fa-keller.csv", row.names = F, fileEncoding = "UTF-8")
+```
+
+\tiny
+```{r echo = F, cache = FALSE}
+#| label: tab-bdi 
+#| tbl-cap : "BDI-II Item-Scores von 12 von 266 Patient:innen"
+knitr::kable(Y[,1:12], digits = 2, "pipe")
+``` 
+\normalsize
+
+```{r, eval = FALSE, cache = FALSE, include = FALSE}
+# Beobachteter Datensatz (n = 266)
+library(plot.matrix)
+library(RColorBrewer)
+library(latex2exp)
+pdf(
+file         = "_figures/905-bdi-datensatz.pdf",
+width        = 18,
+height       = 8)
+par(
+family       = "sans",
+mfcol        = c(1,1),
+pty          = "m",
+bty          = "l",
+lwd          = 1,
+las          = 1,
+mgp          = c(3,1,0),
+xaxs         = "i",
+yaxs         = "i",
+font.main    = 1,
+cex          = 1.2,
+cex.main     = 1.5,
+mar          = c(2,14,3,4)) 
+plot(
+Y,
+border       = NA,
+breaks       = seq(0,5,len = 6),
+col          = rev(brewer.pal(n = 5, name = "RdBu")),
+key          = list(side     = 4,
+                    font     = 1,
+                    cex.axis = 1),
+fmt.key      = "%.2f",
+polygon.key  = NULL,
+axis.key     = NULL,
+spacing.key  = c(3,2,2),
+cex          = 1,
+xlab         = "Realisierungen",
+ylab         = "",
+main         = TeX("$Y \\in R^{21 x 266}$"))
+invisible(dev.off())
+```
+
+![Simulierter BDI-II Datensatz nach @keller2008.](./_figures/905-bdi-datensatz.pdf){#fig-bdi-datensatz fig-align="center" width=100%} 
+
+```{r, echo = F, eval = TRUE, cache = FALSE}
+Y         = t(read.csv("./_data/905-fa-keller.csv"))                # Dateneinlesen
+n         = ncol(Y)                                             # Anzahl Datenpunkte
+I_n       = diag(n)                                             # Einheitsmatrix I_n
+J_n       = matrix(rep(1,n^2), nrow = n)                        # 1_{nn}
+C         = (1/(n-1))*(Y %*% (I_n-(1/n)*J_n) %*% t(Y))          # Stichprobenkovarianzmatrix
+D         = diag(1/sqrt(diag(C)))                               # Kov-Korr-Transformationsmatrix
+R         = D %*% C %*% D                                       # Stichprobenkorrelationsmatrix
+```
+
+```{r, eval = FALSE, cache = FALSE, include = FALSE}
+library(latex2exp)
+library(plot.matrix)
+library(RColorBrewer)
+pdf(
+file        = "./_figures/905-bdi-kovarianz-korrelation-matrix.pdf",
+width       = 30,
+height      = 15)
+par(
+family      = "sans",
+mfcol       = c(1,2),
+pty         = "s",
+bty         = "l",
+lwd         = 1,
+las         = 2,
+mgp         = c(3,1,0),
+xaxs        = "i",
+yaxs        = "i",
+font.main   = 1,
+cex         = 1,
+cex.main    = 3,
+mar         = c(15,15,10,15))  
+plot(
+C,
+breaks      = seq(-1,2,len = 11),
+col         = rev(brewer.pal(n = 11, name = "RdBu")),
+digits      = 1,
+key         = NULL,
+cex         = 1,
+polygon.key = NULL,
+axis.key    = NULL,
+xlab        = "",
+ylab        = "",
+main        = TeX("Stichprobenkovarianzmatrix"))
+rownames(R) = row.names(C)
+colnames(R) = row.names(C)
+plot(
+R,
+breaks      = seq(-.5,1.1,len = 11),
+col         = rev(brewer.pal(n = 11, name = "RdBu")),
+digits      = 1,
+key         = NULL,
+cex         = 1,
+polygon.key = NULL,
+axis.key    = NULL,
+xlab        = "",
+ylab        = "",
+main        = TeX("Stichprobenkorrelationsmatrix"))
+invisible(dev.off())
+```
+
+![Stichprobenkovarianz- und Stichprobenkorrelationsmatrix des BDI-II Datensatz nach @keller2008.](./_figures/905-bdi-kovarianz-korrelation-matrix.pdf){#fig-bdi-kovarianz-korrelation-matrix fig-align="center" width=100%} 
+
+\normalsize
+## Modellformulierung {#sec-efa-modellformulierung}
+
+Wir beginnen mit folgender Definition.
+
+:::{#def-faktoranalysemodelle-in-struktureller-form}
+## Faktorenanalysemodell in struktureller Form
+
+Es sei
+\begin{equation}
+y = \mu + Lx + \eps
+\label{eq:fam}
+\end{equation}
+wobei für $m > p$
+
+* $y$ ein $m$-dimensionaler beobachtbarer Zufallsvektor ist, der *Daten* genannt
+  wird,
+* $\mu \in \mathbb{R}^m$ ein fester, unbekannter Vektor ist, der
+  *Datenerwartungswert* genannt wird,
+* $L = (l_{jk})\in \mathbb{R}^{m \times p}$ eine feste, unbekannte Matrix ist,
+  die *Faktorladungsmatrix* genannt wird,
+* $x$ ein $p$-dimensionaler nicht-beobachtbarer Zufallsvektor ist, dessen
+  Komponenten *Faktoren* genannt werden und für den gilt, dass
+\begin{equation}
+\mathbb{E}(x)=0_p \mbox{ und }\mathbb{C}(x) = I_p,
+\end{equation}
+* $\eps$ ein $m$-dimensionaler nicht-beobachtbarer und von $x$ unabhängiger
+  Zufallsvektor ist,
+der *Beobachtungsfehler* genannt wird und für den gilt, dass
+\begin{equation}
+\mathbb{E}(\eps) = 0_m
+\mbox{ und }
+\mathbb{C}(\eps) = \mbox{diag}\left(\psi_1,..., \psi_m\right) =: \Psi \mbox{ mit } \psi_j > 0 \mbox{ für } j = 1,...,m.
+\end{equation}
+
+Dann heißt \eqref{eq:fam} *Faktorenanalysemodell in struktureller Form*.
+:::
+
+Die $j = 1,...,m$ Komponenten von $y$ modellieren *Itemwerte* eines
+psychologischen Tests einer Testperson. Die $k = 1,...,p$ Komponenten von $x$
+werden manchmal *gemeinsame Faktoren (common factors)* genannt. Die
+$j = 1,...,m$ Komponenten von $\eps$ werden manchmal *spezifische Faktoren
+(unique factors)* genannt. $l_{jk}$ wird die *Faktorladung des $k$ten Faktors
+auf die $j$te Datenkomponente* genannt. Bei $\mu_j=\varepsilon_j=0$ entspricht
+der Eintrag $l_{jk}$ von $L$ dem Wert $y_j$ für $x=e_k$ ($k$ter kanonischer
+Basisvektor).
+
+Für die marginale Kovarianzmatrix von $y$ ist der Wert von $\mu$ unerheblich.
+Zur Vereinfachung der Modellformulierung betrachtet man häufig den zentrierten
+Zufallsvektor $y-\mu$, dessen Erwartungswert $0_m$ ist. Auf Stichprobenebene wird
+der unbekannte Erwartungswert $\mu$ durch den Stichprobenmittelwert $\bar y$
+geschätzt und jeder Datenvektor $y_i$ durch $y_i-\bar y$ ersetzt. An Schätzwerten
+von $\mu$ besteht in der Regel kein Interesse.
+
+Wir schreiben das Faktorenanalysemodell meist in der Kurzform
+\begin{equation}
+y = \mu + Lx + \varepsilon
+\quad\text{mit}\quad
+x \sim (0_p,I_p),\quad
+\varepsilon \sim (0_m,\Psi)
+\quad\text{und}\quad
+x\perp\varepsilon.
+\end{equation}
+
+$\zeta \sim (\mu,\Sigma)$ soll ausdrücken, dass $\mathbb{E}(\zeta)=\mu$ und
+$\mathbb{C}(\zeta)=\Sigma$.
+
+:::{#thm-efa-populationsmodell-der-faktorenanalyse}
+## Populationsmodell der Faktorenanalyse
+
+Gegeben sei das Faktorenanalysemodell in struktureller Form. Dann hat das
+zugehörige Populationsmodell der Faktorenanalyse die Form
+\begin{equation}
+\mathbb{P}(x,y) = \mathbb{P}(x)\mathbb{P}(y|x)
+\mbox{ mit } x \sim (0_p,I_p)
+\mbox{ und } y\,|\,x \sim (\mu + Lx,\Psi).
+\end{equation}
+:::
+
+Wir verzichten auf einen formalen Beweis. Das Populationsmodell der
+Faktorenanalyse ist analog zum Populationsmodell einer Testmessung. Die
+Bedingtheit der Verteilung von $y$ auf $x$ erschließt sich aus
+datengenerativer Sicht wie folgt:
+Es wird ein $p$-dimensionaler Wert von $x$ anhand von $\mathbb{P}(x)$
+realisiert. $x$ wird durch $L$ transformiert und bildet unter Addition von $\mu$
+den Erwartungswert von $\mathbb{P}(y|x)$. Es wird ein $m$-dimensionaler Wert von
+$\varepsilon$ realisiert. Die $m$-dimensionalen Werte von $\mu$, $Lx$ und
+$\varepsilon$ werden zu einem Wert von $y$ addiert.
+
+Im datenanalytischen Kontext betrachtet man die vorliegenden $m$ Itemscores
+einer Testperson $i = 1,...,n$, die einen psychologischen Fragebogen oder Test
+bearbeitet hat, als Realisierung eines Testperson-spezifischen und anhand der
+Verteilung des Faktorenanalysemodells verteilten Zufallsvektors $y_i$.
+Gleichzeitig unterstellt man (analog zur Annahme eines wahren Werts der
+klassischen Testtheorie), dass dieser Zufallsvektorrealisierung eine
+Realisierung des nicht-beobachtbaren Zufallsvektors $x_i$, also der
+Testperson-spezifischen Faktorwerte, entspricht.
+
+Weiterhin nimmt man an, dass die Realisierungen von beobachtbaren
+Zufallsvektoren $y_1,...,y_n$ und ihren entsprechenden nicht-beobachtbaren
+Zufallsvektoren $x_1,...,x_n$ über Testpersonen unabhängig und identisch nach
+einem zugrundeliegenden Testpersonen-übergreifenden Faktorenanalysemodell
+verteilt sind. Entscheidend ist, dass man bei entsprechendem Vorliegen einer
+Datenmatrix $Y \in \mathbb{R}^{m \times n}$ unterstellt, dass (analog zum wahren
+Wert der klassischen Testtheorie) zu jeder Spalte ein „virtueller“,
+nicht-beobachteter, Testpersonen-spezifischer Faktorenvektorwert korrespondiert.
+
+Für $p := 3$ Faktoren, $m := 9$ Testitems und $n := 10$ Testpersonen zeigt
+@tbl-efa-faktorwerte-itemwerte beispielhaft die Faktorwerte und Itemwerte.
+
+\tiny
+
+| | $i=1$ | $i=2$ | $i=3$ | $i=4$ | $i=5$ | $i=6$ | $i=7$ | $i=8$ | $i=9$ | $i=10$ |
+|------|-----:|-----:|-----:|-----:|-----:|-----:|-----:|-----:|-----:|------:|
+| $x_{i1}$ | 2 | 5 | 1 | 0 | 4 | 3 | 2 | 1 | 5 | 0 |
+| $x_{i2}$ | 4 | 0 | 2 | 5 | 3 | 4 | 1 | 2 | 0 | 5 |
+| $x_{i3}$ | 1 | 2 | 4 | 3 | 0 | 5 | 3 | 4 | 1 | 2 |
+| $y_{i1}$ | 1 | 3 | 2 | 5 | 0 | 4 | 2 | 5 | 3 | 1 |
+| $y_{i2}$ | 0 | 2 | 5 | 3 | 4 | 1 | 5 | 0 | 2 | 3 |
+| $y_{i3}$ | 3 | 1 | 4 | 2 | 5 | 0 | 4 | 1 | 3 | 2 |
+| $y_{i4}$ | 5 | 4 | 0 | 3 | 1 | 2 | 0 | 4 | 5 | 3 |
+| $y_{i5}$ | 2 | 5 | 3 | 1 | 4 | 0 | 2 | 3 | 1 | 5 |
+| $y_{i6}$ | 4 | 3 | 1 | 0 | 2 | 5 | 1 | 4 | 2 | 0 |
+| $y_{i7}$ | 0 | 1 | 3 | 4 | 5 | 2 | 3 | 0 | 4 | 1 |
+| $y_{i8}$ | 3 | 0 | 5 | 2 | 1 | 4 | 5 | 2 | 0 | 3 |
+| $y_{i9}$ | 1 | 4 | 0 | 5 | 3 | 1 | 4 | 5 | 2 | 0 |
+
+: Beispielhafte Faktorwerte und Itemwerte für drei Faktoren, neun Testitems und
+zehn Testpersonen. {#tbl-efa-faktorwerte-itemwerte}
+
+\normalsize
+
+Die Schätzung testpersonenspezifischer Faktorwerte auf Grundlage der
+beobachteten Itemwerte und geschätzten Modellparameter wird im Kontext der
+Faktorenanalyse als *Evaluation von Factorscores* bezeichnet. Die Evaluation von
+Factorscores steht in der Anwendung allerdings meist nicht im Vordergrund.
+
+:::{#def-efa-stichprobenmodell-der-faktorenanalyse}
+## Stichprobenmodell der Faktorenanalyse
+
+Es sei $\mathbb{P}(x,y)$ das Populationsmodell der Faktorenanalyse. Dann hat
+das entsprechende Stichprobenmodell für $n$ Testpersonen die Form
+\begin{equation}
+\mathbb{P}(x_1,y_1,...,x_n,y_n) = \prod_{i=1}^n \mathbb{P}(x_i,y_i) \mbox{ mit } \mathbb{P}(x_i,y_i) = \mathbb{P}(x_{i'},y_{i'}) \mbox{ für } 1 \le i,i' \le n
+\end{equation}
+oder in Kurzform
+\begin{equation}
+(x_1,y_1), ..., (x_n,y_n) \sim \mathbb{P}(x,y)
+\end{equation}
+Die entsprechende spaltenweise Konkatenation der Daten,
+\begin{equation}
+Y = \left(y_1,...,y_n\right)
+\end{equation}
+nennen wir einen *Datensatz*.
+:::
+
+Im Stichprobenmodell enthält jede Spalte von $Y$ die $m$ beobachteten Itemwerte
+einer Testperson, denen ein nicht beobachteter Faktorvektor $x_i$ zugrunde liegt.
+Während die Beobachtungen verschiedener Testpersonen als unabhängig angenommen
+werden, können die Itemwerte innerhalb einer Testperson durch die gemeinsamen
+Faktoren korrelieren. Wie beim Populationsmodell wird dabei keine bestimmte
+Verteilungsfamilie festgelegt.
+
+:::{#exm-efa-spearmans-g-faktor-modell}
+## Spearmans g-Faktor Modell
+
+Grundlage von Spearmans Intelligenzmodell ist die Korrelationsstruktur von
+Leistungswerten in $m = 6$ Themenbereichen (Classics, French, English,
+Mathematics,
+Pitch discrimination, Musical talent) in einer Stichprobe von ungefähr 30
+Kindern
+im Alter von 9 und 13 Jahren (@yanai2007).
+
+@spearman1904 erklärt die entsprechenden Leistungswerte $y_j$ mithilfe eines
+Faktorenanalysemodells der Form
+\begin{equation}
+\begin{pmatrix}
+y_1 \\
+y_2 \\
+y_3 \\
+y_4 \\
+y_5 \\
+y_6 \\
+\end{pmatrix}
+=
+\begin{pmatrix}
+\mu_1 \\
+\mu_2 \\
+\mu_3 \\
+\mu_4 \\
+\mu_5 \\
+\mu_6 \\
+\end{pmatrix}
++
+\begin{pmatrix}
+l_1 \\
+l_2 \\
+l_3 \\
+l_4 \\
+l_5 \\
+l_6 \\
+\end{pmatrix}
+x +
+\begin{pmatrix}
+\eps_1 \\
+\eps_2 \\
+\eps_3 \\
+\eps_4 \\
+\eps_5 \\
+\eps_6 \\
+\end{pmatrix}
+\Leftrightarrow
+y_j = \mu_j + l_jx + \eps_j \mbox{ für } j = 1,...,6.
+\end{equation}
+Dabei bezeichnet die latente Zufallsvariable $x$ den *Allgemeinen Faktor der
+Intelligenz* und wird traditionell als *g-Faktor* bezeichnet. Die Komponenten
+$\eps_j$ werden im Kontext von @spearman1904 als (Themenbereichs-)*spezifische
+Faktoren* bezeichnet.
+
+Entsprechend wird auch oft von *Spearmans Zweifaktorenmodell* gesprochen, wobei
+es im Sinne der modernen Faktorenanalyse allerdings nur einen Faktor und einen
+Vektor von Zufallsfehlern in diesem Modell gibt.
+:::
+
+:::{#exm-efa-thurstones-multifaktorenmodell}
+## Thurstones Multifaktorenmodell
+
+@thurstone1947 schlägt mit dem Multifaktorenmodell ein generelles Modell von $p$
+Faktoren vor, um die Kovarianzstruktur eines $m$-dimensionalen Zufallsvektors,
+der $m$ Leistungstestwerte einer Gruppe von Testpersonen modelliert, zu
+erklären.
+Dabei soll $p < m$ gelten.
+
+In struktureller Form hat dieses Modell die Form
+\begin{equation}
+y_j = \mu_j + l_{j1}x_1 + l_{j2}x_2 + \cdots + l_{jp}x_p + \eps_j \mbox{ für } j = 1,...,m
+\end{equation}
+und entspricht damit der allgemeinen Form eines Faktorenanalysemodells, wobei
+hier
+die Faktoren $x_1,...,x_p$ als *gemeinsame Faktoren (common factors)* und die
+Zufallsfehler
+$\eps_1,...,\eps_m$ als *spezifische Faktoren (unique factors)* bezeichnet
+werden.
+
+In @thurstone1936 beispielsweise wird versucht zu zeigen, dass zur Erklärung der
+beobachteten Kovarianzstruktur von Leistungstestdaten von 240 Testpersonen die
+sieben Faktoren
+*Memory*, *Word fluency*, *Verbal relation*, *Number*, *Perceptual Speed*,
+*Visualization*
+und *Reasoning*, benötigt werden.
+:::
+
+:::{#exm-efa-modell-paralleler-testmessungen}
+## Das Modell paralleler Testmessungen
+
+$y_1,\ldots,y_m$ seien die beobachtbaren Itemwerte eines psychologischen Tests
+und $\tau$ der gemeinsame wahre Wert mit
+\begin{equation}
+\mathbb{E}(\tau)=\mu_\tau
+\quad\text{und}\quad
+\mathbb{V}(\tau)=\sigma_\tau^2>0.
+\end{equation}
+Wir betrachten das Modell paralleler Testmessungen
+\begin{equation}
+y_j=\tau+\varepsilon_j
+\quad\text{für }j=1,\ldots,m,
+\end{equation}
+wobei die Messfehler $\varepsilon_1,\ldots,\varepsilon_m$ untereinander und der
+Messfehlervektor $\varepsilon$ von $\tau$ unabhängig seien. Außerdem gelte
+\begin{equation}
+\mathbb{E}(\varepsilon_j)=0
+\quad\text{und}\quad
+\mathbb{V}(\varepsilon_j)=\psi>0
+\quad\text{für }j=1,\ldots,m.
+\end{equation}
+
+Definieren wir den standardisierten wahren Wert
+\begin{equation}
+x:=\frac{\tau-\mu_\tau}{\sigma_\tau},
+\end{equation}
+so gilt $\mathbb{E}(x)=0$ und $\mathbb{V}(x)=1$. Damit entspricht dieses Modell
+dem Faktorenanalysemodell
+\begin{equation}
+\begin{pmatrix}
+y_1\\
+\vdots\\
+y_m
+\end{pmatrix}
+=
+\begin{pmatrix}
+\mu_\tau\\
+\vdots\\
+\mu_\tau
+\end{pmatrix}
++
+\begin{pmatrix}
+\sigma_\tau\\
+\vdots\\
+\sigma_\tau
+\end{pmatrix}
+x+
+\begin{pmatrix}
+\varepsilon_1\\
+\vdots\\
+\varepsilon_m
+\end{pmatrix}
+\end{equation}
+mit $\mu=\mu_\tau 1_m$, $L=\sigma_\tau 1_m$ und $\Psi=\psi I_m$.
+
+Insbesondere entspricht der Faktor $x$ der Faktorenanalyse hier dem
+standardisierten wahren Wert der klassischen Testtheorie. Die Faktorladungen
+sind für alle Testmessungen gleich und entsprechen der Standardabweichung
+$\sigma_\tau$ des wahren Werts.
+:::
+
+Die zentrale Eigenschaft des Faktorenanalysemodells ist die Beschaffenheit
+seiner marginalen Datenkovarianzmatrix, die wir im folgenden Theorem festhalten.
+
+:::{#thm-marginale-datenkovarianzmatrix-des-faktoranalysemodells}
+## Marginale Datenkovarianzmatrix des Faktorenanalysemodells
+Gegeben sei ein Faktorenanalysemodell in struktureller Form
+\begin{equation}
+y=\mu+Lx+\varepsilon
+\quad\text{mit}\quad
+x\sim(0_p,I_p),
+\quad
+\varepsilon\sim(0_m,\Psi)
+\quad\text{und}\quad
+x\perp\varepsilon.
+\end{equation}
+Dann gilt für die marginale Kovarianzmatrix des Datenvektors $y$
+\begin{equation}
+\mathbb{C}(y)=LL^T+\Psi.
+\end{equation}
+
+:::
+
+:::{.proof}
+Mit @thm-eigenschaften-der-kovarianzmatrix gilt aufgrund der Unabhängigkeit
+von $x$ und $\varepsilon$ und da $\mu$ ein fester Vektor ist
+\begin{equation}
+\mathbb{C}(y)=\mathbb{C}(\mu+Lx+\varepsilon)=L\mathbb{C}(x)L^T+\mathbb{C}(\varepsilon)=LI_pL^T+\Psi=LL^T+\Psi.
+\end{equation}
+:::
+
+Das Theorem ist die zentrale Eigenschaft des Faktorenanalysemodells. Für diese
+Kovarianzzerlegung genügt die Unabhängigkeit von $x$ und $\varepsilon$.
+
+Die Diagonaleinträge der marginalen Datenkovarianzmatrix des
+Faktorenanalysemodells lassen sich additiv durch die Einträge der
+Faktorladungsmatrix und der Kovarianzmatrix des Beobachtungsfehlers darstellen.
+Dies ist der Inhalt des folgenden Theorems.
+
+:::{#thm-varianzzerlegung-der-faktoranalytischen-datenkomponenten}
+## Varianzzerlegung der faktoranalytischen Datenkomponenten
+Gegeben sei ein Faktorenanalysemodell in struktureller Form
+\begin{equation}
+y=\mu+Lx+\varepsilon
+\quad\text{mit}\quad
+x\sim(0_p,I_p),
+\quad
+\varepsilon\sim(0_m,\Psi)
+\quad\text{und}\quad
+x\perp\varepsilon.
+\end{equation}
+Dann ist für $j = 1,...,m$ die Varianz der $j$ten Komponente von $y$ gegeben
+durch
+\begin{equation}
+\mathbb{V}(y_j) = \sum_{k=1}^p l_{jk}^2 + \psi_j.
+\end{equation}
+:::
+
+:::{.proof}
+Mit @thm-marginale-datenkovarianzmatrix-des-faktoranalysemodells gilt
+\begin{equation}
+\renewcommand{\arraystretch}{1.3}
+\begin{split}
+\mathbb{C}(y)
+& = LL^T + \Psi
+\\
+& =
+\begin{pmatrix}
+l_{11} & \cdots & l_{1p} \\
+l_{21} & \cdots & l_{2p} \\
+\vdots & \ddots & \vdots \\
+l_{m1} & \cdots & l_{mp} \\
+\end{pmatrix}
+\begin{pmatrix}
+l_{11} & \cdots & l_{m1} \\
+l_{12} & \cdots & l_{m2} \\
+\vdots & \ddots & \vdots \\
+l_{1p} & \cdots & l_{mp} \\
+\end{pmatrix}
++
+\begin{pmatrix}
+\psi_1        & 0          & \cdots &          0 \\
+0             & \psi_2     & \cdots &          0 \\
+\vdots        & \vdots     & \ddots & \vdots     \\
+0             & \cdots     & \cdots & \psi_m \\
+\end{pmatrix}
+\\
+& =
+\begin{pmatrix}
+\sum_{k=1}^p l_{1k}l_{1k}  & \sum_{k=1}^p l_{1k}l_{2k} & \cdots & \sum_{k=1}^p l_{1k}l_{mk} \\
+\sum_{k=1}^p l_{2k}l_{1k}  & \sum_{k=1}^p l_{2k}l_{2k} & \cdots & \sum_{k=1}^p l_{2k}l_{mk} \\
+\vdots                     & \cdots                    & \ddots & \vdots                    \\
+\sum_{k=1}^p l_{mk}l_{1k}  & \sum_{k=1}^p l_{mk}l_{2k} & \cdots & \sum_{k=1}^p l_{mk}l_{mk} \\
+\end{pmatrix} +
+\begin{pmatrix}
+\psi_1        & 0          & \cdots &  0 \\
+0             & \psi_2     & \cdots & 0 \\
+\vdots        & \vdots     & \ddots & \vdots     \\
+0             & \cdots     & \cdots & \psi_m \\
+\end{pmatrix}
+\\
+& =
+\begin{pmatrix}
+\sum_{k=1}^p l_{1k}^2 + \psi_1  & \sum_{k=1}^p l_{1k}l_{2k}       & \cdots & \sum_{k=1}^p l_{1k}l_{mk}       \\
+\sum_{k=1}^p l_{2k}l_{1k}       & \sum_{k=1}^p l_{2k}^2 + \psi_2  & \cdots & \sum_{k=1}^p l_{2k}l_{mk}       \\
+\vdots                          & \cdots                          & \ddots  & \vdots                         \\
+\sum_{k=1}^p l_{mk}l_{1k}       & \sum_{k=1}^p l_{mk}l_{2k}       & \cdots  & \sum_{k=1}^p l_{mk}^2 + \psi_m \\
+\end{pmatrix}.
+\end{split}
+\end{equation}
+Für den $j$ten Diagonaleintrag von $\mathbb{C}(y)$ aber gilt dann bekanntlich
+$\mathbb{C}(y_j,y_j) = \mathbb{V}(y_j)$.
+:::
+
+Die Terme in der Varianzdarstellung der faktoranalytischen Datenkomponenten von
+@thm-varianzzerlegung-der-faktoranalytischen-datenkomponenten erhalten im
+Kontext der Faktorenanalyse spezielle Bezeichnungen.
+
+:::{#def-kommunalität-spezifität}
+## Kommunalität und Spezifität
+Gegeben sei ein Faktorenanalysemodell in struktureller Form
+\begin{equation}
+y=\mu+Lx+\varepsilon
+\quad\text{mit}\quad
+x\sim(0_p,I_p),
+\quad
+\varepsilon\sim(0_m,\Psi)
+\quad\text{und}\quad
+x\perp\varepsilon.
+\end{equation}
+Dann werden in
+\begin{equation}
+\mathbb{V}(y_j) = \sum_{k=1}^p l_{jk}^2 + \psi_j
+\end{equation}
+
+* $h_j^2 := \sum_{k=1}^p l_{jk}^2$ die *Kommunalität von $y_j$*  
+* $\psi_j$ die *Spezifität von $y_j$* 
+
+genannt.
+:::
+
+Die *Kommunalität* von $y_j$ ist die durch die gemeinsamen Faktoren erklärte
+Varianzkomponente von $y_j$. Die Spezifität von $y_j$ ist die verbleibende,
+itemspezifische Varianzkomponente von $y_j$. Mnemonisch gilt für jede
+Datenkomponente eines Faktorenanalysemodells also
+\begin{equation}
+\mbox{ Varianz } = \mbox{ Kommunalität } + \mbox{ Spezifität}.
+\end{equation}
+
+Auch die Summe der Varianzen der Datenkomponenten eines Faktorenanalysemodells
+erhält eine eigene Bezeichnung.
+
+:::{#def-gesamtvarianz}
+## Gesamtvarianzzerlegung der Faktorenanalyse
+Gegeben sei ein Faktorenanalysemodell in struktureller Form
+\begin{equation}
+y=\mu+Lx+\varepsilon
+\quad\text{mit}\quad
+x\sim(0_p,I_p),
+\quad
+\varepsilon\sim(0_m,\Psi)
+\quad\text{und}\quad
+x\perp\varepsilon.
+\end{equation}
+Dann heißen
+\begin{equation}
+\mathbb{G}:=\sum_{j=1}^{m}\mathbb{V}(y_j)
+=\operatorname{tr}(\mathbb{C}(y))
+\end{equation}
+die *Gesamtvarianz von $y$*,
+\begin{equation}
+\mathbb{F}:=\sum_{j=1}^{m}h_j^2
+=\sum_{j=1}^{m}\sum_{k=1}^{p}l_{jk}^2
+\end{equation}
+die *faktorbasierte Varianz von $y$* und
+\begin{equation}
+\mathbb{E}:=\sum_{j=1}^{m}\psi_j
+\end{equation}
+die *fehlerbasierte Varianz von $y$*.
+:::
+
+Mit der Varianzzerlegung der faktoranalytischen Datenkomponenten gilt
+\begin{equation}
+\mathbb{G}=\sum_{j=1}^{m}\left(h_j^2+\psi_j\right)=\mathbb{F}+\mathbb{E}.
+\end{equation}
+Mnemonisch gilt also
+\begin{equation}
+\text{Gesamtvarianz}=\text{Summe der Kommunalitäten}+\text{Summe der Spezifitäten}.
+\end{equation}
+$\mathbb{E}$ ist nicht mit dem Erwartungswertoperator $\mathbb{E}(\cdot)$ zu
+verwechseln.
+Wie wir später sehen werden, kann die entsprechende Zerlegung der
+Gesamtstichprobenvarianz als Grundlage zur Evaluation der Modellgüte einer
+Faktorenanalyse dienen.
+
+### Rotationsindeterminiertheit {-}
+
+Eine fundamentale Eigenschaft des Faktorenanalysemodells ist seine
+Rotationsindeterminiertheit. Verschiedene Faktorladungsmatrizen können dieselbe
+marginale Datenkovarianzmatrix ergeben. Werden die Faktorwerte entsprechend
+mittransformiert, bleibt auch der Faktorterm $Lx$ unverändert. Um diese
+Eigenschaft formal zu beschreiben, definieren wir zunächst den Begriff der
+orthogonalen Transformation eines Faktorenanalysemodells.
+
+:::{#def-orthogonale-transformation-eines-faktoranalysemodells}
+## Orthogonale Transformation eines Faktorenanalysemodells
+
+Gegeben sei ein Faktorenanalysemodell in struktureller Form
+\begin{equation}
+y=\mu+Lx+\varepsilon
+\quad\text{mit}\quad
+x\sim(0_p,I_p),
+\quad
+\varepsilon\sim(0_m,\Psi)
+\quad\text{und}\quad
+x\perp\varepsilon.
+\end{equation}
+Es sei $Q\in\mathbb{R}^{p\times p}$ eine orthogonale Matrix. Dann nennen wir
+\begin{equation}
+\tilde y=\mu+\tilde L\tilde x+\varepsilon
+\quad\text{mit}\quad
+\tilde L:=LQ
+\quad\text{und}\quad
+\tilde x:=Q^Tx
+\end{equation}
+eine *orthogonale Transformation des Faktorenanalysemodells*.
+
+:::
+
+Orthogonale Transformationen erhalten die durch das Modell erklärte
+Kovarianzstruktur. Die orthogonale Transformation eines Faktorenanalysemodells
+ist eine Grundlage der exploratorischen Faktorenanalyse. Diese nutzt orthogonale
+Transformationen zur Interpretationsmaximierung.
+
+Die orthogonale Transformation eines Faktorenanalysemodells lässt den
+Datenvektor und seine Kovarianzmatrix unberührt. Dies ist die Aussage des
+folgenden Theorems.
+
+:::{#thm-nichtidentifizierbarkeit-und-kovarianzinvarianz-der-faktoranalyse}
+## Rotationsindeterminiertheit und Kovarianzinvarianz
+
+Gegeben sei ein Faktorenanalysemodell in struktureller Form
+\begin{equation}
+y=\mu+Lx+\varepsilon
+\quad\text{mit}\quad
+x\sim(0_p,I_p),
+\quad
+\varepsilon\sim(0_m,\Psi)
+\quad\text{und}\quad
+x\perp\varepsilon,
+\end{equation}
+sowie eine seiner orthogonalen Transformationen
+\begin{equation}
+\tilde y=\mu+\tilde L\tilde x+\varepsilon
+\quad\text{mit}\quad
+\tilde L:=LQ
+\quad\text{und}\quad
+\tilde x:=Q^Tx
+\end{equation}
+für eine orthogonale Matrix $Q\in\mathbb{R}^{p\times p}$. Dann gelten
+\begin{equation}
+y=\tilde y
+\quad\text{und}\quad
+\mathbb{C}(\tilde y)=\mathbb{C}(y).
+\end{equation}
+:::
+
+:::{.proof}
+
+Wir zeigen zunächst, dass das transformierte Modell die Voraussetzungen eines
+Faktorenanalysemodells in struktureller Form erfüllt. Dazu gilt
+\begin{equation}
+\mathbb{E}(\tilde x)=\mathbb{E}(Q^Tx)=Q^T\mathbb{E}(x)=Q^T0_p=0_p
+\end{equation}
+und
+\begin{equation}
+\mathbb{C}(\tilde x)=\mathbb{C}(Q^Tx)=Q^T\mathbb{C}(x)(Q^T)^T
+=Q^TI_pQ=Q^TQ=I_p.
+\end{equation}
+Außerdem sind $\tilde x=Q^Tx$ und $\varepsilon$ unabhängig.
+
+Mit @thm-orthogonale-matrizen gilt dann zum einen
+\begin{equation}
+\tilde y=\mu+\tilde L\tilde x+\varepsilon
+=\mu+LQQ^Tx+\varepsilon
+=\mu+Lx+\varepsilon
+=y.
+\end{equation}
+Mit @thm-marginale-datenkovarianzmatrix-des-faktoranalysemodells gilt dann zum
+anderen
+\begin{equation}
+\mathbb{C}(\tilde y)
+=\tilde L\tilde L^T+\Psi
+=LQQ^TL^T+\Psi
+=LL^T+\Psi
+=\mathbb{C}(y).
+\end{equation}
+:::
+
+Orthogonale Transformationen lassen den Datenvektor $y$ und damit seine
+Verteilung und seine Kovarianzmatrix unverändert. Aus
+\begin{equation}
+y=\mu+Lx+\varepsilon
+=\mu+\tilde L\tilde x+\varepsilon
+\end{equation}
+folgt, dass verschiedene Faktorladungsmatrizen und Faktorwerte die gleichen
+Daten erklären können. Aus einer gegebenen Stichprobenkovarianzmatrix kann
+daher im Allgemeinen nicht eindeutig auf $L$ und die Werte von $x$ geschlossen
+werden.
+
+Hintergrund dieser Unbestimmtheit ist, dass nach Modellannahme weder die
+Faktorladungsmatrix noch die Faktorwerte noch die Beobachtungsfehler bekannt
+sind. Die gemeinsame Transformation von $L$ und $x$ lässt ihren Beitrag $Lx$
+zum Datenvektor unverändert.
+
+Aus
+\begin{equation}
+\mathbb{C}(y)=LL^T+\Psi
+=\tilde L\tilde L^T+\Psi
+\end{equation}
+folgt außerdem, dass sich Gesamtvarianz, Kommunalitäten und Spezifitäten bei
+orthogonaler Transformation nicht ändern.
+
+## Modellschätzung {#sec-efa-modellschaetzung}
+
+Im Folgenden betrachten wir zwei grundlegende Verfahren zur Schätzung der
+Faktorladungsmatrix $L$ und der Spezifitätenmatrix $\Psi$ bei einer vorgegebenen
+Faktorenanzahl $p$. Beide Verfahren nutzen die Stichprobenkovarianzmatrix oder
+die Stichprobenkorrelationsmatrix. Da wir keine Normalverteilungsannahmen oder
+anderen parametrischen Verteilungsannahmen treffen, behandeln wir hier keine
+Maximum-Likelihood-Schätzung.
+
+Die *Hauptkomponentenschätzung* nach @hotelling1933 und @thurstone1935
+beruht auf der Eigenwertzerlegung der vollständigen Kovarianz- oder
+Korrelationsmatrix. Die ersten $p$ Eigenkomponenten liefern die
+Ladungsschätzer, die verbleibenden Diagonalresiduen die Spezifitätsschätzer.
+Davon ist die *Hauptkomponentenanalyse* zu unterscheiden, die im Allgemeinen
+nicht auf die Schätzung von $L$ und $\Psi$ zielt. In **R** steht hierfür die
+Funktion `psych::principal()` zur Verfügung.
+
+Die *iterierte Hauptachsenfaktorisierung* nach @horst1941 und @horst1965, auch
+*Principal factor analysis* oder *Principal axis analysis* (Hauptachsenanalyse)
+genannt, verfolgt einen iterativen Schätzansatz. Dabei ersetzen
+Kommunalitätsschätzer iterativ die Diagonale der Korrelationsmatrix.
+Wiederholte Eigenwertzerlegungen aktualisieren die Ladungsschätzer. In **R**
+kann das Verfahren mit `psych::fa()` und dem Argument `fm = "pa"` durchgeführt
+werden.
+
+Zur Vorbereitung der kovarianzbasierten Modellschätzung betrachten wir
+zunächst die Mittelwertzentrierung. Auf Populationsebene gilt das
+Faktorenanalysemodell
+\begin{equation}
+y=\mu+Lx+\varepsilon
+\quad\text{mit}\quad
+\mathbb{E}(y)=\mu.
+\end{equation}
+Der um seinen Erwartungswert zentrierte Datenvektor ist daher
+\begin{equation}
+y-\mu=Lx+\varepsilon.
+\end{equation}
+In einer Stichprobe wird der unbekannte Erwartungswert $\mu$ durch das
+Stichprobenmittel geschätzt. Für die Datenmatrix $Y=(y_1,\ldots,y_n)$
+definieren wir
+\begin{equation}
+\bar y:=\frac1n\sum_{i=1}^n y_i
+\quad\text{und}\quad
+Y_c:=Y-\bar y1_n^T.
+\end{equation}
+Die Spalten von $Y_c$ sind die am Stichprobenmittel zentrierten Beobachtungen
+$y_i-\bar y$. Diese sind von den am Populationserwartungswert zentrierten
+Beobachtungen $y_i-\mu$ zu unterscheiden. Die Berechnung der
+Stichprobenkovarianzmatrix beinhaltet bereits diese Mittelwertzentrierung,
+denn es gilt
+\begin{equation}
+C=\frac1{n-1}\sum_{i=1}^n(y_i-\bar y)(y_i-\bar y)^T
+=\frac1{n-1}Y_cY_c^T.
+\end{equation}
+Da die Kovarianzmatrix $\mathbb{C}(y)=LL^T+\Psi$ nicht von $\mu$ abhängt, kann
+die kovarianzbasierte Schätzung von $L$ und $\Psi$ getrennt von der Schätzung
+des Erwartungswerts erfolgen.
+
+### Hauptkomponentenschätzung {#sec-hauptkomponentenschätzung}
+Mit der *Hauptkomponentenschätzung* wollen wir zunächst ein grundlegendes
+Verfahren zur
+Schätzung der Parameter eines Faktorenanalysemodells diskutieren. Zentrale
+Motivation ist dabei
+die Approximation der Stichprobenkovarianzmatrix eines durch ein
+Faktorenanalysemodell generierten 
+Datensatzes anhand von
+@thm-marginale-datenkovarianzmatrix-des-faktoranalysemodells durch
+\begin{equation}
+C \approx \hat{L}\hat{L}^T + \hat{\Psi}.
+\end{equation}
+Die Hauptkomponentenschätzung vernachlässigt dabei zunächst $\hat{\Psi}$ und 
+nutzt die Orthonormalzerlegung nach
+@thm-orthonormale-zerlegung-einer-symmetrischen-matrix in Anhang B
+\begin{equation}
+C = Q\Lambda Q^T = Q\Lambda^{1/2}\Lambda^{1/2}Q^T = \left(Q\Lambda^{1/2}\right)\left(Q\Lambda^{1/2}\right)^T
+\end{equation}
+zur Darstellung von $C$. Die Hauptkomponentenschätzung vernachlässigt dann
+weiterhin
+die $p + 1,...,m$ Spalten von $Q$ sowie die $p + 1,...,m$ Zeilen und Spalten von
+
+$\Lambda$ und setzt
+\begin{equation}
+\hat{L}\hat{L}^T = Q_p\Lambda_p^{1/2}\left(Q_p\Lambda_p^{1/2}\right)^T \mbox{ mit } \hat{L} \in \mathbb{R}^{m \times p}.
+\end{equation}
+Die Spezifitätsschätzer werden so gewählt, dass die Diagonaleinträge von
+$\hat{L}\hat{L}^T+\hat{\Psi}$ mit denen von $C$ übereinstimmen. Für
+$j=1,\ldots,m$ soll also gelten:
+\begin{equation}
+c_{jj}=\sum_{k=1}^p\hat{l}_{jk}^{\,2}+\hat{\psi}_j.
+\end{equation}
+Dementsprechend definieren wir
+\begin{equation}
+\hat{\psi}_j:=c_{jj}-\sum_{k=1}^p\hat{l}_{jk}^{\,2}.
+\end{equation}
+
+Wir fassen das skizzierte Vorgehen in folgenden Definitionen zusammen. 
+
+:::{#def-hauptkomponentenschätzer-kter-ordnung-von-l-und-psi}
+## Hauptkomponentenschätzer $p$-ter Ordnung von $L$ und $\Psi$
+Gegeben sei ein Datensatz $Y \in \mathbb{R}^{m \times n}$ von $n \geq 2$
+unabhängigen Beobachtungen eines Faktorenanalysemodells
+\begin{equation}
+y = \mu + Lx + \varepsilon \mbox{ mit } x \sim (0_p,I_p) \mbox{ und } \varepsilon \sim (0_m,\Psi),
+\end{equation}
+wobei $x$ und $\varepsilon$ unabhängig sind. Die Faktorenanzahl $p$ sei mit
+$1 \leq p < m$ fest vorgegeben. $C \in \mathbb{R}^{m \times m}$ sei die
+Stichprobenkovarianzmatrix von $Y$ und
+\begin{equation}
+C = Q\Lambda Q^T
+\end{equation}
+ihre Orthonormalzerlegung. Die Diagonaleinträge von $\Lambda$ seien gemäß
+$\lambda_1 \geq \lambda_2 \geq \cdots \geq \lambda_m \geq 0$ geordnet. Die
+Spalten von $Q$ enthalten die entsprechend angeordneten zugehörigen
+Eigenvektoren. Dann sind die *Hauptkomponentenschätzer $p$-ter Ordnung von $L$
+und $\Psi$* definiert als
+\begin{equation}
+\hat{L} := Q_p\Lambda_p^{1/2} \in \mathbb{R}^{m\times p} \mbox{ und } \hat{\Psi} := \mbox{diag}\left(\hat{\psi}_1, ...,\hat{\psi}_m\right),
+\end{equation}
+wobei $Q_p \in \mathbb{R}^{m\times p}$ aus den ersten $p$ Spalten von $Q$ und
+$\Lambda_p \in \mathbb{R}^{p \times p}$ aus den ersten $p$ Zeilen und Spalten
+von $\Lambda$ besteht. Für $j = 1,...,m$ ist
+\begin{equation}
+\hat{\psi}_j := c_{jj} - \sum_{k=1}^p \hat{l}_{jk}^2
+\end{equation}
+mit den Diagonaleinträgen $c_{jj}$ von $C$.
+:::
+
+Die Selektion der ersten $p$ Spalten von $Q$ und der ersten $p$ Zeilen und
+Spalten von 
+$\Lambda$ in @def-hauptkomponentenschätzer-kter-ordnung-von-l-und-psi impliziert
+ein 
+Faktorenanalysemodell mit $p$ Faktoren. Vor dem Hintergrund der Bezeichnungen
+von 
+@def-kommunalität-spezifität und @def-gesamtvarianz ergeben sich auf Grundlage 
+von @def-hauptkomponentenschätzer-kter-ordnung-von-l-und-psi folgende weitere
+Schätzer.
+
+:::{#def-varianz-kommunalitäts-und-gesamtvarianzschätzer}
+## Itemvarianz-, Kommunalitäts-, Spezifitäts- und Gesamtvarianzschätzer
+Für einen Datensatz $Y \in \mathbb{R}^{m \times n}$ von $n$ unabhängigen
+Beobachtungen
+und ein festes $p < m$ seien $\hat{L} = (\hat{l}_{jk})_{1 \le j \le m, 1 \le k
+\le p} \in \mathbb{R}^{m \times p}$ und
+$\hat{\Psi} = \mbox{diag}(\hat{\psi}_1,...,\hat{\psi}_m) \in \mathbb{R}^{m
+\times m}$
+die auf der Stichprobenkovarianzmatrix $C = (c_{jk})_{1\le j,k\le m}$
+basierenden
+Hauptkomponentenschätzer $p$-ter Ordnung. Dann ergeben sich für $j = 1,...,m$,
+
+* $c_{jj}$ als Schätzer von $\mathbb{V}(y_j)$ (*Itemvarianzschätzer*), 
+* $\hat{h}_j^2 := \sum_{k=1}^p \hat{l}_{jk}^2$ als Schätzer von $h_j^2$
+(*Kommunalitätsschätzer*), 
+* $\hat{\psi}_j$ als Schätzer von $\psi_j$ (*Spezifitätsschätzer*), 
+* $G := \mbox{tr}(C)$ als Schätzer von $\mathbb{G}$ (*Gesamtvarianzschätzer*).
+:::
+
+Die Kommunalitäts- und Spezifitätsschätzer beruhen dabei auf den
+Hauptkomponentenschätzern $p$-ter Ordnung.
+
+**Anwendungsbeispiel**
+
+Folgender **R** Code demonstriert die Hauptkomponentenschätzung für ein 
+Faktorenanalysemodell mit $p = 2$ anhand des in @fig-bdi-datensatz dargestellten
+Datensatzes nach @keller2008. @fig-bdi-L-hat-Psi-hat zeigt die resultierenden
+Faktorladungsmatrix- und Spezifitätsschätzer.
+
+\tiny
+```{r, echo = T, cache = FALSE}
+YT        = as.matrix(read.csv("./_data/905-fa-keller.csv"))            # Transponierte Datenmatrix YT (n x m)
+m         = ncol(YT)                                                    # Datendimension
+n         = nrow(YT)                                                    # Datenpunktanzahl
+p         = 2                                                           # Faktoranzahl
+C         = cov(YT)                                                     # Stichprobenkovarianzmatrix
+EA        = eigen(C)                                                    # Eigenanalyse von C
+lambda_p  = EA$values[1:p]                                              # p größte Eigenwerte von C
+Q_p       = EA$vectors[, 1:p, drop = FALSE]                             # p zugehörige Eigenvektoren von C
+L_hat     = Q_p %*% diag(sqrt(lambda_p), nrow = p)                      # Faktorladungsmatrixschätzer
+Psi_hat   = diag(diag(C) - diag(L_hat %*% t(L_hat)))                    # Spezifitätenmatrixschätzer
+V_j_hat   = diag(C)                                                     # Itemvarianzschätzer
+h2_j_hat  = rowSums(L_hat^2)                                            # Kommunalitätsschätzer
+psi_j_hat = diag(Psi_hat)                                               # Spezifitätsschätzer
+```
+\normalsize
+
+```{r, echo = F, cache = FALSE}
+L_hat_hks       = L_hat
+L_hat_hks[,1]   = -L_hat_hks[,1]
+```
+
+```{r, eval = FALSE, cache = FALSE, include = FALSE}
+library(latex2exp)
+library(plot.matrix)
+library(RColorBrewer)
+cairo_pdf(
+file        = "./_figures/905-bdi-L-hat-Psi-hat.pdf",
+width       = 12.5,
+height      = 8)
+par(
+family      = "sans",
+pty         = "m",
+bty         = "l",
+lwd         = 1,
+las         = 2,
+mgp         = c(3,1,0),
+xaxs        = "i",
+yaxs        = "i",
+font.main   = 1,
+cex         = 1,
+cex.main    = 3,
+mar         = c(1,13,5,1))  
+items       = c(  "Traurigkeit",                            
+                  "Pessimismus",
+                  "Versagensgefühle",
+                  "VerlustAnFreude",
+                  "Schuldgefühle",
+                  "Bestrafungsgefühle",
+                  "Selbstablehnung",
+                  "Selbstkritik",
+                  "Suizidgedanken",
+                  "Weinen",
+                  "Unruhe", 
+                  "Interessenverlust",  
+                  "Entschlusslosigkeit",
+                  "Wertlosigkeit",  
+                  "Energieverlust",  
+                  "Schlaf",  
+                  "Reizbarkeit",  
+                  "Appetitveränderung",
+                  "Konzentrationsschwierigkeiten",
+                  "Ermüdung",
+                  "VerlustAnSexuellemInteresse")
+layout(matrix(c(1, 2, 2), nrow = 1, byrow = TRUE))
+
+# Faktorladungsmatrixschätzer
+rownames(L_hat)  = items                                  
+plot(
+L_hat,
+breaks      = seq(-1.5,1.5,len = 11),
+col         = rev(brewer.pal(n = 11, name = "RdBu")),
+digits      = 1,
+key         = NULL,
+cex         = 1,
+polygon.key = NULL,
+axis.key    = NULL,
+xlab        = "",
+ylab        = "",
+main        = TeX("\\hat{L}"))
+
+# Spezifitätsschätzer
+rownames(Psi_hat)  = items   
+colnames(Psi_hat)  = items                                
+plot(
+Psi_hat,
+breaks      = seq(-.1,.2,len = 11),
+col         = rev(brewer.pal(n = 11, name = "RdBu")),
+digits      = 1,
+key         = NULL,
+cex         = 1,
+polygon.key = NULL,
+axis.key    = NULL,
+xlab        = "",
+ylab        = "",
+main        = TeX("\\hat{\\Psi}"))
+invisible(dev.off())
+``` 
+
+
+![Faktorladungsmatrix- und Spezifitätsschätzer für den BDI-II Datensatz nach
+@keller2008.](./_figures/905-bdi-L-hat-Psi-hat.pdf){#fig-bdi-L-hat-Psi-hat fig-align="center" width=80%}
+
+<!--
+IHAF vorläufig auskommentiert. Zur Reaktivierung auch eval/include der
+R-Chunks wiederherstellen.
+
+### Iterierte Hauptachsenfaktorisierung {#sec-hauptachsenfaktorisierung}
+
+Die Grundidee der iteriertern Hauptachsenfaktorisierung (IHAF) zur Schätzung der 
+der Faktorladungsmatrix  besteht darin, eine Schätzung $\hat{L}$ der Faktorladungsmatrix 
+$L$ auf Basis der Stichproben-Korrelationsmatrix $R \in \mathbb{R}^{m \times m}$ 
+zu berechnen. Zu diesem Zweck versucht der Algorithmus der IHAF, iterativ 
+verbesserte Kommunalitätsschätzungen zu erzeugen, indem die geschätzten 
+Kommunalitäten sukzessive wieder in die Stichproben-Korrelationsmatrix 
+eingesetzt werden. In folgender Definition halten wir die algorithmische 
+Ausgestaltung der IHAF wie im R-Paket `psych` (@revelle2024) fest, die wir 
+nachfolgend erläutern wollen. 
+
+:::{#def-iterierte-hauptachsenfaktorisierung}
+## Iterierte Hauptachsenfaktorisierung nach @revelle2024
+
+Gegeben sei eine Stichprobenkorrelationsmatrix $R \in \mathbb{R}^{m \times m}$.
+Dann hat der Algorithmus der iterierten Hauptachsenfaktorisierung nach @revelle2024
+die folgende Form.
+
+\footnotesize
+\underline{Initialisierung}
+
+\begin{itemize}
+\item[(S0)] Definiere $\epsilon_{\mbox{min}}$, $i_{\mbox{max}}$, 
+und setze $R^{(0)} := R$, $h^{(0)} := \sum_{j=1}^{m}R_{jj}^{(0)}$, 
+$\epsilon^{(1)} := h^{(0)}$ und $i := 1$
+\end{itemize}
+
+\noindent \underline{Iterationen}
+
+\noindent Solange $\epsilon^{(i)} > \epsilon_{\mbox{min}}$ und $i \le i_{\mbox{max}}$
+
+\begin{itemize}
+\item[(S1)] Zerlege $R^{(i-1)} = Q^{(i)}\Lambda^{(i)}Q^{(i)^T}$ und setze $\hat{L}^{(i)} := Q_k^{(i)}\Lambda_{k}^{(i)^{1/2}}$
+\item[(S2)] Setze $R^{(i)} := R^{(i-1)}$ und $R^{(i)}_{jj} := \left(\hat{L}^{(i)}\hat{L}^{(i)^T}\right)_{jj} \mbox{ für } j = 1, \dotsc ,m$
+\item[(S3)] Setze $h^{(i)} := \sum_{j=1}^{m}R_{jj}^{(i)}$, $\epsilon^{(i+1)} := |h^{(i)} - h^{(i-1)}|$ und $i := i + 1$
+\end{itemize}
+
+\vspace{2mm}
+\noindent \underline{Finalisierung}
+\vspace{2mm}
+
+\begin{itemize}
+\item[(S4)] Setze $\hat{L} := \hat{L}^{(i)}D \mbox{ mit }
+D := \mbox{diag}\left(\mbox{sgn}\left(\sum_{j=1}^m \hat{l}_{j1}^{(i)}\right), ..., \mbox{sgn}\left(\sum_{j=1}^m \hat{l}_{jk}^{(i)}\right)\right)$
+\end{itemize}
+\normalsize
+:::
+
+Im Initialisierungsschritt (S0) ist $\epsilon_{\mbox{min}}$ eine Schranke für das 
+Konvergenzkriterium, wie weiter unten erläutert, $i_{\mbox{max}}$ ist die maximale 
+Anzahl an Iterationen, die durchgeführt werden sollen, $R^{(0)}$ ist die iterierte 
+Korrelationsmatrix, die mit der experimentell beobachteten Korrelationsmatrix $R$ 
+initialisiert wird, $h^{(0)}$ ist der Anfangswert der Summe der Kommunalitätsschätzungen, 
+also die Summe der Diagonalelemente von $R^{(0)}$, $\epsilon^{(1)}$ ist das 
+Konvergenzkriterium und $i$ ist der Iterationszähler. Die Iterationen werden solange 
+durchgeführt, bis entweder das Konvergenzkriterium $\epsilon^{(i)}$ einen Wert annimmt, 
+der kleiner oder gleich der Schranke $\epsilon_{\mbox{min}}$ ist, oder mehr Iterationen 
+als die maximale Iterationsanzahl $i_{\mbox{max}}$ durchgeführt wurden. 
+
+Im ersten Iterationsschritt (S1) wird die Eigenwertzerlegung der iterierten 
+Korrelationsmatrix durchgeführt, und die Schätzung der Faktorladungsmatrix $k$-ter 
+Ordnung wird basierend auf den $k$ Eigenvektoren mit den $k$ größten Eigenwerten 
+der iterierten Korrelationsmatrix berechnet. Genauer gesagt sind 
+$Q_k^{(i)} \in \mathbb{R}^{m \times k}$ und $\Lambda_{k}^{(i)} \in \mathbb{R}^{m \times k}$ 
+die Matrizen, die aus den ersten $k$ Spalten von $Q^{(i)} \in \mathbb{R}^{m \times m}$ 
+bzw. $\Lambda^{(i)} \in \mathbb{R}^{m \times m}$ bestehen, wobei angenommen wird, 
+dass die Spalten entsprechend der absteigenden Reihenfolge der Eigenwerte sortiert 
+sind. Entscheidend ist, dass im zweiten Iterationsschritt (S2) die Diagonaleinträge 
+der iterierten Korrelationsmatrix durch die aus der aktuellen Schätzung der 
+Faktorladungsmatrix resultierenden Kommunalitätsschätzungen ersetzt werden. Dadurch 
+entsteht eine aktualisierte, iterierte Korrelationsmatrix, die die Grundlage für 
+die nächste Schätzung der Faktorladungsmatrix bildet. Im Iterationsschritt (S3) 
+wird die Summe der Kommunalitätsschätzungen neu berechnet, das Konvergenzkriterium 
+als absoluter Unterschied zwischen den Summen der aktuellen und vorherigen Iteration 
+bestimmt, und der Iterationszähler wird erhöht. Der Algorithmus konvergiert also, 
+wenn sich die Kommunalitätsschätzungen zwischen zwei aufeinanderfolgenden 
+Iterationen nicht wesentlich ändern oder die maximale Anzahl erlaubter Iterationen erreicht wurde.
+
+Abschließend werden angesichts der fundamentalen Unbestimmtheit der Parameter des 
+Faktorenanalysemodell im Schritt (S4) die Vorzeichen der Einträge der 
+geschätzten Faktorladungsmatrix so gewählt, dass die Spaltensummen der 
+Faktorladungsmatrix größer oder gleich null sind. Zu diesem Zweck wird die 
+bei Konvergenz erhaltene Faktorladungsmatrix $\hat{L}^{(i)}$ von rechts mit einer 
+Diagonalmatrix multipliziert, deren Diagonalelemente den Werten der Signumfunktion 
+$\mbox{sgn}$ der Spaltensummen von $\hat{L}^{(i)}$ entsprechen, wobei 
+$\mbox{sgn}(x) = +1$ für $x \ge 0$ und $\mbox{sgn}(x) = -1$ für $x < 0$ gilt. 
+
+**Anwendungsbeispiel**
+
+Folgender **R** Code demonstriert die iterierte Hauptachsenfaktorisierung zur 
+Schätzung der Parameter eines Faktoranalysemodells mit Faktoranalysemodell mit 
+$k = 2$ anhand des in @fig-bdi-datensatz dargestellen Datensatzes nach @keller2008. 
+
+\tiny
+```{r, cache = FALSE, eval = FALSE, include = FALSE}
+Y             = as.matrix(read.csv("./_data/905-fa-keller.csv"))           # Y \in \mathbb{R}^{m x n}
+R             = cor(Y)                                                 # m x m Korrelationsmatrix
+k             = 2                                                      # Faktorenzahl
+eps_min       = 0.01                                                   # Konvergenzkriterium
+i_max         = 25                                                     # Maximale Anzahl an IPAF Iterationen
+i             = 0                                                      # Iterationszähler
+R_i           = R                                                      # Initiale Korrelationsmatrix R^{(0)}
+h_i           = sum(diag(R_i))                                         # Summe der Kommunalitätsschätzer
+eps_i         = h_i                                                    # Fehlerinitialisierung
+while(eps_i > eps_min && i <= i_max){                                  # Iterationen
+    QLQ_i     = eigen(R_i)                                             # Eigenanalyse
+    L_hat_i   = QLQ_i$vectors[,1:k] %*% diag(sqrt(QLQ_i$values[1:k]))  # Hauptkomponentenschätzer kter Ordnung
+    diag(R_i)   = diag(L_hat_i %*% t(L_hat_i) )                        # Kommunalitätsschätzer Update
+    h_ii      = sum(diag(R_i))                                         # Kommunalitätschätzersummen Update
+    eps_i     = abs(h_ii - h_i)                                        # Fehlerkonvergenkriterium
+    h_i       = h_ii                                                   # Kommunalitätsschätzersummen Update
+    i         = i + 1}                                                 # Iterationszähler Update
+D             = diag(sign(colSums(L_hat_i)))                           # Vorzeichenfinalisierung
+L_hat         = L_hat_i %*% D                                          # IHAF Faktorladungsmatrixschätzer
+```
+\normalsize
+
+```{r, echo = FALSE, cache = FALSE, eval = FALSE, include = FALSE}
+L_hat_ihaf = L_hat
+```
+
+-->
+
+## Modellevaluation {#sec-modellevaluation}
+
+Eine grundlegende Frage der Modellevaluation im Kontext der Faktorenanalyse
+betrifft die Anzahl der zur Erklärung eines Datensatzes benötigten Faktoren.
+Im Folgenden betrachten wir drei Kriterien zur Wahl dieser Faktorenanzahl,
+die auf den Eigenwerten der Stichprobenkovarianzmatrix beziehungsweise der
+Stichprobenkorrelationsmatrix beruhen.
+
+Ein erster Ansatz orientiert sich am *erklärten Varianzanteil*. Die Summe der
+größten Eigenwerte bestimmt dabei, welcher Anteil der Gesamtstichprobenvarianz
+durch die zugehörigen Faktoren erklärt wird. Gewählt wird die kleinste
+Faktorenanzahl, mit der ein vorgegebener Mindestanteil erreicht wird.
+
+Das *Kaiser-Guttmann-Kriterium* bezieht sich auf die Eigenwerte der
+Stichprobenkorrelationsmatrix. Nach diesem Kriterium werden alle Faktoren
+beibehalten, deren zugehörige Eigenwerte größer als eins sind.
+
+Der *Scree-Test* beruht auf einer grafischen Beurteilung der absteigend
+geordneten Eigenwerte. Gesucht wird ein Knick, der den Übergang von einem
+steilen Abfall zu einem flacheren, annähernd linearen Verlauf markiert. Die
+Lage dieses Knicks dient als Anhaltspunkt für die Wahl der Faktorenanzahl.
+
+### Erklärter Varianzanteil {#sec-stichprobenvarianzbasierte-wahl-der-faktoranzahl}
+
+Wir definieren zunächst die für die Stichprobenvarianzzerlegung benötigten
+Größen.
+
+:::{#def-stichprobenvarianzzerlegung-der-faktoranalyse}
+## Stichprobenvarianzzerlegung der Faktorenanalyse
+
+Es sei $Y\in\mathbb{R}^{m\times n}$ ein Datensatz von $n\geq2$ unabhängigen
+Beobachtungen eines Faktorenanalysemodells und
+$C=(c_{jk})\in\mathbb{R}^{m\times m}$ seine Stichprobenkovarianzmatrix. Für ein
+festes $p$ mit $1\leq p<m$ seien
+$\hat L=(\hat l_{jk})\in\mathbb{R}^{m\times p}$ und
+$\hat\Psi=\operatorname{diag}(\hat\psi_1,\ldots,\hat\psi_m)$ die
+Hauptkomponentenschätzer $p$-ter Ordnung von $L$ und $\Psi$. Dann heißen
+\begin{equation}
+G:=\sum_{j=1}^{m}c_{jj}=\operatorname{tr}(C)
+\end{equation}
+die *Gesamtstichprobenvarianz*,
+\begin{equation}
+F:=\sum_{j=1}^{m}\hat{h}_j^2
+=\sum_{j=1}^{m}\sum_{k=1}^{p}\hat{l}_{jk}^{\,2}
+\end{equation}
+die *faktorbasierte Stichprobenvarianz* und
+\begin{equation}
+E:=\sum_{j=1}^{m}\hat\psi_j
+\end{equation}
+die *fehlerbasierte Stichprobenvarianz*.
+:::
+
+$G$, $F$ und $E$ sind die Stichprobenentsprechungen von $\mathbb{G}$,
+$\mathbb{F}$ und $\mathbb{E}$. Für diese Größen gilt folgendes Theorem.
+
+:::{#thm-stichprobenvarianzzerlegung-der-faktoranalyse}
+## Stichprobenvarianzzerlegung der Faktorenanalyse
+
+Es seien $G$, $F$ und $E$ die Gesamtstichprobenvarianz, die faktorbasierte
+Stichprobenvarianz bzw. die fehlerbasierte Stichprobenvarianz gemäß der
+vorangehenden Definition. Dann gilt
+\begin{equation}
+G=F+E.
+\end{equation}
+Seien weiterhin $\lambda_1,\ldots,\lambda_p$ die $p$ größten, absteigend
+geordneten Eigenwerte von $C$. Dann gilt
+\begin{equation}
+F=\sum_{k=1}^{p}\lambda_k.
+\end{equation}
+Dabei ist
+\begin{equation}
+\lambda_k=\sum_{j=1}^{m}\hat l_{jk}^{\,2}
+\qquad\text{für }k=1,\ldots,p
+\end{equation}
+der absolute Varianzbeitrag des $k$-ten Faktors zu $F$.
+:::
+
+:::{.proof}
+Mit der Definition der Kommunalitäts- und Spezifitätsschätzer gilt für
+$j=1,\ldots,m$
+\begin{equation}
+\hat{\psi}_j=c_{jj}-\sum_{k=1}^{p}\hat{l}_{jk}^{\,2}
+=c_{jj}-\hat{h}_j^2.
+\end{equation}
+Durch Summation über die $m$ Datenkomponenten ergibt sich somit
+\begin{equation}
+G=\sum_{j=1}^{m}c_{jj}
+=\sum_{j=1}^{m}\left(\hat{h}_j^2+\hat{\psi}_j\right)
+=\sum_{j=1}^{m}\hat{h}_j^2+\sum_{j=1}^{m}\hat{\psi}_j
+=F+E.
+\end{equation}
+
+Um als Nächstes
+\begin{equation}
+F=\sum_{k=1}^{p}\lambda_k
+\end{equation}
+zu zeigen, halten wir zunächst fest, dass mit der Definition des
+Hauptkomponentenschätzers $\hat{L}$ die Summe der quadrierten Einträge in der
+$k$-ten Spalte von $\hat{L}$ gleich der Summe der quadrierten Einträge in der
+$k$-ten Spalte von $Q_p\Lambda_p^{1/2}$ ist. Dies mag man sich zum Beispiel
+für $m=5$ und $p=2$ verdeutlichen.
+\begingroup
+\setlength{\arraycolsep}{3pt}
+\begin{equation}
+\begin{split}
+\hat{L} = Q_p\Lambda_p^{1/2} \Leftrightarrow
+\begin{pmatrix}
+\hat{l}_{11} & \hat{l}_{12} \\
+\hat{l}_{21} & \hat{l}_{22} \\
+\hat{l}_{31} & \hat{l}_{32} \\
+\hat{l}_{41} & \hat{l}_{42} \\
+\hat{l}_{51} & \hat{l}_{52} \\
+\end{pmatrix}
+& =
+\begin{pmatrix}
+q_{11} & q_{12} \\
+q_{21} & q_{22} \\
+q_{31} & q_{32} \\
+q_{41} & q_{42} \\
+q_{51} & q_{52} \\
+\end{pmatrix}
+\begin{pmatrix}
+\sqrt{\lambda_{1}} & 0                  \\
+0                  & \sqrt{\lambda_{2}} \\
+\end{pmatrix} =
+\begin{pmatrix}
+\sqrt{\lambda_{1}}q_{11} & \sqrt{\lambda_{2}}q_{12} \\
+\sqrt{\lambda_{1}}q_{21} & \sqrt{\lambda_{2}}q_{22} \\
+\sqrt{\lambda_{1}}q_{31} & \sqrt{\lambda_{2}}q_{32} \\
+\sqrt{\lambda_{1}}q_{41} & \sqrt{\lambda_{2}}q_{42} \\
+\sqrt{\lambda_{1}}q_{51} & \sqrt{\lambda_{2}}q_{52} \\
+\end{pmatrix}.
+\end{split}
+\end{equation}
+\endgroup
+
+Allgemein gilt also
+\begin{equation}
+\hat{l}_{jk}=\sqrt{\lambda_k}q_{jk}
+\qquad\text{für }j=1,\ldots,m\text{ und }k=1,\ldots,p.
+\end{equation}
+Weiterhin halten wir fest, dass, wenn $q_k$ für $k=1,\ldots,p$ die $k$-te
+Spalte von $Q_p$ bezeichnet, aufgrund der Orthonormalität der Spalten von $Q_p$
+gilt
+\begin{equation}
+q_k^Tq_k=\sum_{j=1}^{m}q_{jk}^2=1.
+\end{equation}
+Für die Summe der quadrierten Einträge in der $k$-ten Spalte von $\hat{L}$
+ergibt sich somit
+\begin{equation}
+\sum_{j=1}^{m}\hat{l}_{jk}^{\,2}
+=\sum_{j=1}^{m}\left(\sqrt{\lambda_k}q_{jk}\right)^2
+=\lambda_k\sum_{j=1}^{m}q_{jk}^2
+=\lambda_k.
+\end{equation}
+Der $k$-te Eigenwert $\lambda_k$ von $C$ entspricht also dem absoluten
+Varianzbeitrag des $k$-ten Faktors zur faktorbasierten Stichprobenvarianz.
+Für die faktorbasierte Stichprobenvarianz ergibt sich damit schließlich
+\begin{equation}
+F=\sum_{j=1}^{m}\sum_{k=1}^{p}\hat{l}_{jk}^{\,2}
+=\sum_{k=1}^{p}\sum_{j=1}^{m}\hat{l}_{jk}^{\,2}
+=\sum_{k=1}^{p}\lambda_k.
+\end{equation}
+:::
+
+$G=F+E$ ist das Stichprobenanalogon der Gesamtvarianzzerlegung
+$\mathbb{G}=\mathbb{F}+\mathbb{E}$.
+In Analogie zur Varianzanalyse entspricht $G=F+E$ der Zerlegung
+$\mathrm{SQT}=\mathrm{SQB}+\mathrm{SQW}$. Durch Division
+durch die Gesamtstichprobenvarianz erhalten wir die folgenden Varianzanteile.
+
+:::{#def-efa-erklaerte-varianzanteile}
+## Erklärte Varianzanteile der Faktorenanalyse
+
+Es seien $G$ und $F$ die Gesamtstichprobenvarianz bzw. die faktorbasierte
+Stichprobenvarianz gemäß der Definition der Stichprobenvarianzzerlegung und
+es gelte $G>0$. Seien weiterhin $\lambda_1,\ldots,\lambda_p$ die $p$ größten,
+absteigend geordneten Eigenwerte von $C$. Dann heißen
+\begin{equation}
+V_p:=\frac{F}{G}
+=\sum_{k=1}^{p}\frac{\lambda_k}{G}
+\end{equation}
+der *erklärte Varianzanteil der $p$ Faktoren* und
+\begin{equation}
+v_k:=\frac{\lambda_k}{G}
+\qquad\text{für }k=1,\ldots,p
+\end{equation}
+der *Varianzanteil des $k$-ten Faktors an der Gesamtstichprobenvarianz*.
+:::
+
+Zur Wahl der Faktorenanzahl kann man einen Mindestwert für $V_p$ vorgeben und
+die kleinste Faktorenanzahl wählen, die diesen erreicht. Beim Hinzufügen des
+$k$-ten Faktors steigt der erklärte Varianzanteil um $v_k$.
+
+**Anwendungsbeispiel**
+
+Folgender **R** Code bestimmt die Varianzkomponenten und erklärten
+Varianzanteile für den BDI-II-Datensatz nach @keller2008. Für die vollständige
+Darstellung betrachten wir alle Faktorenanzahlen $p=1,\ldots,21$ und ergänzen
+damit den Grenzfall $p=m$.
+
+\tiny
+```{r efa-varianzanteile, echo = TRUE, cache = FALSE}
+# Daten und Faktorenanzahl
+YT        = as.matrix(read.csv("./_data/905-fa-keller.csv"))  # Transponierte Datenmatrix (n x m)
+m         = ncol(YT)                                          # Datendimension
+n         = nrow(YT)                                          # Beobachtungsanzahl
+p         = m                                                 # Alle 21 Faktoren
+
+# Modellschätzung
+C         = cov(YT)                                           # Stichprobenkovarianzmatrix
+EA        = eigen(C)                                          # Eigenanalyse von C
+lambda_p  = EA$values[1:p]                                    # p größte Eigenwerte von C
+Q_p       = EA$vectors[, 1:p, drop = FALSE]                   # p zugehörige Eigenvektoren
+L_hat     = Q_p %*% diag(sqrt(lambda_p), nrow = p)            # Faktorladungsmatrixschätzer
+Psi_hat   = diag(diag(C) - rowSums(L_hat^2))                  # Spezifitätenmatrixschätzer
+
+# Varianzkomponenten
+GG        = sum(diag(C))                                      # Gesamtstichprobenvarianz G
+FF        = sum(L_hat^2)                                      # Faktorbasierte Stichprobenvarianz F
+EE        = sum(diag(Psi_hat))                                # Fehlerbasierte Stichprobenvarianz E
+FF_lambda = sum(lambda_p)                                     # F als Summe der p größten Eigenwerte
+
+# Varianzanteile
+V_p       = FF / GG                                           # Erklärter Varianzanteil für p Faktoren
+v         = lambda_p / GG                                     # Einzelne Varianzanteile v_1,...,v_p
+V         = cumsum(v)                                         # Kumulierte Varianzanteile V_1,...,V_p
+```
+\normalsize
+
+Für ausgewählte Faktorenanzahlen ergeben sich folgende Werte:
+
+\footnotesize
+```{r, echo = FALSE, cache = FALSE}
+idx      = c(1, 2, 5, 6, 12, 21)
+fmt      = function(x) paste(sprintf("%6.3f", x[idx]), collapse = " ")
+EE_print = if (abs(EE) < 1e-12) 0 else EE
+cat(sprintf("G = %.2f, F = %.2f, E = %.2f, V_%d = %.3f", GG, FF, EE_print, p, V_p),
+    "\n\n",
+    sprintf("%-9s= %s", "k bzw. p", paste(sprintf("%6d", idx), collapse = " ")),
+    sprintf("\n%-9s= %s", "lambda_k", fmt(lambda_p)),
+    sprintf("\n%-9s= %s", "v_k", fmt(v)),
+    sprintf("\n%-9s= %s", "V_k", fmt(V)),
+    "\n", sep = "")
+```
+\normalsize
+
+@fig-efa-varianzanteile zeigt links die absoluten Varianzbeiträge $\lambda_k$
+aller 21 Faktoren, in der Mitte die einzelnen Varianzanteile
+$v_k=\lambda_k/G$ und rechts die kumulierten erklärten Varianzanteile $V_p$
+für $p=1,\ldots,21$.
+
+```{r, eval = FALSE, echo = FALSE, include = FALSE}
+library(latex2exp)
+cairo_pdf("./_figures/905-erklaerte-varianzanteile.pdf", width = 10, height = 3.6)
+par(family = "sans", mfcol = c(1,3), pty = "s", bty = "l",
+    lwd = .8, las = 1, mgp = c(2.4,.7,0), xaxs = "i", yaxs = "i",
+    font.main = 1, cex = 1, cex.main = 1.2, mar = c(4,3.8,2.4,.8),
+    tcl = -.25)
+x_ticks = c(1,5,10,15,21)
+plot(1:p, lambda_p, type = "o", pch = 21, bg = "white", cex = .7,
+     ylim = c(-.5,17), xlim = c(.3,p+.7), xaxt = "n",
+     ylab = "", xlab = "k", main = TeX("$\\lambda_k$"))
+axis(1, at = x_ticks)
+plot(1:p, v, type = "o", pch = 21, bg = "white", cex = .7,
+     ylim = c(-.02,.65), xlim = c(.3,p+.7), xaxt = "n",
+     ylab = "", xlab = "k", main = TeX("$v_k = \\lambda_k/G$"))
+axis(1, at = x_ticks)
+plot(1:p, V, type = "o", pch = 21, bg = "white", cex = .7,
+     ylim = c(-.03,1.03), xlim = c(.3,p+.7), xaxt = "n",
+     ylab = "", xlab = "p", main = TeX("$V_p$"))
+axis(1, at = x_ticks)
+invisible(dev.off())
+```
+
+![Absolute Varianzbeiträge und erklärte Varianzanteile für den
+BDI-II-Datensatz nach
+@keller2008.](./_figures/905-erklaerte-varianzanteile.pdf){#fig-efa-varianzanteile fig-align="center" width=100% fig-pos="htbp"}
+
+Zur Wahl der Faktorenanzahl wird ein Mindestanteil der zu erklärenden
+Gesamtstichprobenvarianz vorgegeben. Ein beispielhafter Mindestanteil von
+$80\,\%$ führt hier zu $p=2$, da ein Faktor etwa $59{,}7\,\%$ und zwei
+Faktoren zusammen etwa $86{,}2\,\%$ der Gesamtstichprobenvarianz erklären.
+Bei einem Mindestanteil von $90\,\%$ wählt man $p=6$, da
+$V_5\approx89{,}4\,\%$ und $V_6\approx90{,}3\,\%$ gelten. Die gewählte
+Faktorenanzahl hängt somit vom vorgegebenen Mindestanteil ab. Alle 21
+Faktoren erklären $100\,\%$ der Gesamtstichprobenvarianz, bieten jedoch
+keine Dimensionsreduktion.
+
+Zur Wahl der Faktorenanzahl basierend auf der erklärten Varianz, siehe
+@jolliffe2002 [Abschnitt 6.1.1, S. 112–114]. Die frequentistische
+Verteilungstheorie der Varianzanteile wird hier nicht betrachtet.
+
+### Kaiser-Guttmann-Kriterium {#sec-efa-kaiser-guttmann-kriterium}
+
+Das *Kaiser-Guttmann-Kriterium* ist eine heuristische Regel zur Wahl der
+Faktorenanzahl. Es besagt, dass auf Grundlage $Z$-transformierter Daten alle
+Faktoren beibehalten werden, deren zugehörige Eigenwerte größer als eins
+sind. @kaiser1960 formulierte das Kriterium unter Bezugnahme auf
+@guttman1954.
+
+Die Regel lässt sich folgendermaßen motivieren. Durch die $Z$-Transformation
+besitzt jedes Item die Stichprobenvarianz eins, sodass
+\begin{equation}
+\hat{\mathbb V}(y_i)=c_{ii}=1
+\qquad\text{für }i=1,\ldots,m
+\end{equation}
+gilt. Die Stichprobenkovarianzmatrix der standardisierten Daten entspricht
+damit der Stichprobenkorrelationsmatrix der ursprünglichen Daten. Für die
+Gesamtstichprobenvarianz ergibt sich
+\begin{equation}
+G=\sum_{i=1}^{m}c_{ii}=\sum_{i=1}^{m}1=m.
+\end{equation}
+Die durchschnittliche Varianz pro Item beträgt folglich
+\begin{equation}
+\frac{1}{m}\sum_{i=1}^{m}c_{ii}=\frac{G}{m}=1.
+\end{equation}
+Ein Faktor mit einem zugehörigen Eigenwert größer als eins erklärt somit
+mehr als die durchschnittliche Varianz pro Item.
+
+Probleme des Kriteriums werden beispielsweise von @zwick1986 sowie
+@cliff1988 diskutiert. Insbesondere berücksichtigt die feste Schwelle von
+eins die Stichprobenvariabilität der Eigenwerte nicht. Auch bei in der
+Population unkorrelierten Items können zufällige Stichprobenkorrelationen
+Eigenwerte größer als eins erzeugen. Das Kriterium kann deshalb zur Wahl
+zu vieler Faktoren führen.
+
+@braeken2017 entwickelten ein *empirisches Kaiser-Kriterium*, das angepasste
+Referenzwerte für die Eigenwerte verwendet. Ausgangspunkt ist die obere
+Grenze der asymptotischen Marčenko-Pastur-Verteilung. Die Referenzwerte für
+nachfolgende Eigenwerte werden anhand der bereits beobachteten Eigenwerte
+angepasst. Das Verfahren liefert keine p-Werte.
+
+**Anwendungsbeispiel**
+
+Folgender **R** Code wendet das Kaiser-Guttmann-Kriterium auf den
+BDI-II-Datensatz nach @keller2008 an. Dazu werden die 21 Items zunächst
+$Z$-transformiert. Anschließend werden die Eigenwerte der
+Stichprobenkovarianzmatrix der standardisierten Daten berechnet und die
+Eigenwerte größer als eins gezählt.
+
+\Needspace{6cm}
+\tiny
+```{r efa-kaiser-guttmann, echo = TRUE, cache = FALSE, results = "hide"}
+# Daten und Standardisierung
+YT        = read.csv("./_data/905-fa-keller.csv")             # Transponierte Datenmatrix (n x m)
+Y         = as.matrix(t(scale(YT)))                           # Z-transformierte Datenmatrix Y
+m         = nrow(Y)                                           # Datendimension
+n         = ncol(Y)                                           # Beobachtungsanzahl
+
+# Stichprobenkovarianzmatrix und Eigenanalyse
+I_n       = diag(n)                                           # Einheitsmatrix I_n
+J_n       = matrix(rep(1, n^2), nrow = n)                     # Einsmatrix
+C         = (1/(n-1))*(Y %*% (I_n-(1/n)*J_n) %*% t(Y))        # Stichprobenkovarianzmatrix
+EA        = eigen(C)                                          # Eigenanalyse von C
+Lambda    = EA$values                                         # Absteigend geordnete Eigenwerte
+
+# Wahl der Faktorenanzahl
+p         = sum(Lambda > 1)                                   # Anzahl der Eigenwerte größer als eins
+p
+```
+\footnotesize
+```{r, echo = FALSE, cache = FALSE}
+p
+```
+\normalsize
+
+@fig-efa-kaiser-guttmann zeigt die absteigend geordneten Eigenwerte
+$\lambda_1,\ldots,\lambda_{21}$. Die gestrichelte horizontale Linie markiert
+die Schwelle von eins.
+
+```{r, eval = FALSE, echo = FALSE, include = FALSE}
+library(latex2exp)
+cairo_pdf("./_figures/905-kaiser-guttmann.pdf", width = 4.5, height = 4.5)
+par(family = "sans", mfcol = c(1,1), pty = "s", bty = "l", lwd = 1,
+    las = 1, mgp = c(3,1,0), xaxs = "i", yaxs = "i", font.main = 1,
+    cex = 1, cex.main = 1.5, mar = c(5,4,4,3))
+plot(1:m, Lambda, type = "b", ylim = c(-.5,13), xlim = c(.5,21.5),
+     ylab = "", xlab = "j", main = TeX("$\\lambda_j$"))
+abline(1, 0, lty = 2)
+invisible(dev.off())
+```
+
+![Eigenwerte der Stichprobenkorrelationsmatrix des BDI-II-Datensatzes nach
+@keller2008. Die gestrichelte Linie kennzeichnet die Schwelle des
+Kaiser-Guttmann-Kriteriums.](./_figures/905-kaiser-guttmann.pdf){#fig-efa-kaiser-guttmann fig-align="center" width=55% fig-pos="htbp"}
+
+Im vorliegenden Fall gilt $\lambda_1>1$, $\lambda_2>1$ und $\lambda_j<1$ für
+$j=3,\ldots,21$. Nach dem Kaiser-Guttmann-Kriterium werden daher $p=2$
+Faktoren gewählt. Wie wir im folgenden Abschnitt sehen werden, entspricht
+dies hier der Scree-Variante, die den Knickfaktor ausschließt.
+
+### Scree-Test {#sec-efa-scree-test}
+
+Der *Scree-Test* nach @cattell1966 ist ein heuristisches Verfahren zur Wahl
+der Faktorenanzahl anhand einer grafischen Darstellung der Eigenwerte. Dazu
+trägt man die absteigend geordneten Eigenwerte $\lambda_1,\ldots,\lambda_m$
+gegen ihren Index auf. Gesucht wird der Übergang von einem steilen Abfall
+zu einem flacheren, annähernd linearen hinteren Verlauf.
+
+Dieser hintere Verlauf wird als *Scree* oder *Schutthalde* interpretiert.
+Die Bezeichnung verweist auf eine Ansammlung von Gesteinsschutt am Fuß einer
+Felswand, wie sie @fig-efa-scree-schutthalde veranschaulicht. Der als Scree
+interpretierte Verlauf der Eigenwerte muss nicht horizontal sein.
+
+![Schutthalde (Scree, Talus, Skriða) am Fuß einer Felswand. KI-generierte
+Aquarellillustration.](./_figures/905-scree-schutthalde.png){#fig-efa-scree-schutthalde fig-align="center" width=80% fig-pos="htbp"}
+
+Der Scree-Test beurteilt die Kurvenform und verlangt keinen vorgegebenen
+Mindestanteil an erklärter Varianz. Bei der Wahl anhand eines erklärten
+Varianzanteils wird dagegen eine Schwelle $\tau$ vorgegeben und die kleinste
+Faktorenanzahl $p$ mit $V_p\geq\tau$ gewählt. Die beiden Vorgehensweisen
+verwenden somit unterschiedliche Auswahlregeln.
+
+Die visuelle Suche nach einem Knick ist subjektiv. Zudem wird
+unterschiedlich gehandhabt, ob der Faktor am Knick beibehalten oder
+ausgeschlossen wird. Beide Konventionen werden von @jolliffe2002 [S. 117]
+beschrieben.
+
+Auch die stochastische Matrizentheorie begründet Cattells visuelle
+Knickregel nicht allgemein. Reines Rauschen kann gekrümmte
+Eigenwertverläufe erzeugen, und schwache Faktoren können ohne sichtbaren
+Knick bleiben. Zur theoretischen Einordnung siehe @jiang2004 und
+@baik2006. Der Scree-Test ist kein frequentistischer Signifikanztest und
+liefert keinen p-Wert.
+
+**Anwendungsbeispiel**
+
+Für das Anwendungsbeispiel verwenden wir dieselben 21 Eigenwerte der
+Stichprobenkorrelationsmatrix des BDI-II-Datensatzes nach @keller2008, die
+im vorangehenden Abschnitt berechnet wurden. @fig-efa-scree-test zeigt
+ihren Verlauf mit einer Markierung des Knickpunkts bei $j=3$.
+
+```{r efa-scree-abbildung, eval = FALSE, echo = FALSE, include = FALSE}
+library(latex2exp)
+
+# Standardisierung wie im Kaiser-Guttmann-Anwendungsbeispiel
+YT        = read.csv("./_data/905-fa-keller.csv")
+C         = cov(scale(YT))
+Lambda    = eigen(C, symmetric = TRUE)$values
+m         = ncol(YT)
+
+# Scree-Plot mit markiertem Knickpunkt
+cairo_pdf("./_figures/905-scree-test.pdf", width = 4.5, height = 4.5)
+par(family = "sans", pty = "s", bty = "l", lwd = 1,
+    las = 1, mgp = c(2.6,.7,0), xaxs = "i", yaxs = "i",
+    font.main = 1, cex = 1, cex.main = 1.3, mar = c(4,4,3,1),
+    tcl = -.25)
+plot(seq_len(m), Lambda, type = "o", pch = 21, bg = "white", cex = .8,
+     ylim = c(-.5,13), xlim = c(.3,m+.7), xaxt = "n",
+     ylab = "", xlab = "j", main = TeX("$\\lambda_j$"))
+axis(1, at = c(1,3,5,10,15,21))
+points(3, Lambda[3], pch = 21, bg = "#333399", col = "#333399", cex = 1)
+text(6, 2.2, "Knick bei j = 3", adj = 0, col = "black", cex = .85)
+arrows(5.8, 1.9, 3.2, .5, length = .07, col = "black", lwd = .8)
+invisible(dev.off())
+```
+
+![Scree-Plot der Eigenwerte der Stichprobenkorrelationsmatrix des
+BDI-II-Datensatzes nach @keller2008. Der dritte Eigenwert markiert den
+Übergang zum annähernd linearen hinteren
+Verlauf.](./_figures/905-scree-test.pdf){#fig-efa-scree-test fig-align="center" width=55% fig-pos="H"}
+
+Bis zum dritten Eigenwert fällt die Kurve steil ab, danach verläuft sie
+annähernd linear. Der dritte Punkt markiert damit den Übergang zur
+„Schutthalde“. Für die Wahl der Faktorenanzahl stellt sich nun die Frage,
+ob vor oder nach dem dritten Faktor abgeschnitten werden soll.
+
+Wird der Knickfaktor ausgeschlossen, ergibt sich $p=2$. Dies entspricht der
+Beschreibung bei @goretzko2025retention [Autorenmanuskript, S. 7], nach der
+die Faktoren vor dem Knick beibehalten werden. Wird der Knickfaktor hingegen
+beibehalten, ergibt sich $p=3$. Dies entspricht der ursprünglichen Regel
+Cattells, wie sie @jolliffe2002 [S. 117] erläutert.
+
+<!--
+**Anwendungsbeispiel**
+
+Folgender **R** Code bestimmt die Gesamtstichprobenvarianz, faktorbasierte
+Stichprobenvarianz und fehlerbasierte Stichprobenvarianz sowie ihre Beziehungen
+nach @thm-stichprobenvarianzzerlegung-der-faktoranalyse für ein
+Faktorenanalysemodell mit $p = 2$ anhand des in @fig-bdi-datensatz dargestellten
+Datensatzes nach @keller2008.
+
+\tiny
+```{r, echo = T, cache = FALSE}
+# Daten und Faktorenanzahl
+YT        = as.matrix(read.csv("./_data/905-fa-keller.csv"))            # Transponierte Datenmatrix (n x m)
+m         = ncol(YT)                                                    # Datendimension
+n         = nrow(YT)                                                    # Beobachtungsanzahl
+p         = 2                                                           # Faktorenanzahl
+
+# Modellschätzung
+C         = cov(YT)                                                     # Stichprobenkovarianzmatrix
+EA        = eigen(C)                                                    # Eigenanalyse von C
+lambda_p  = EA$values[1:p]                                              # p größte Eigenwerte von C
+Q_p       = EA$vectors[,1:p]                                            # p zugehörige Eigenvektoren von C
+L_hat     = Q_p %*% diag(sqrt(lambda_p))                                # Faktorladungsmatrixschätzer
+Psi_hat   = diag(diag(C) - diag(L_hat %*% t(L_hat)))                    # Spezifitätenmatrixschätzer
+
+# Varianzkomponenten
+GG        = sum(diag(C))                                                # Gesamtstichprobenvarianz
+FF        = sum(diag(L_hat %*% t(L_hat)))                               # Faktorbasierte Stichprobenvarianz
+EE        = sum(diag(Psi_hat))                                          # Fehlerbasierte Stichprobenvarianz
+FF_lambda = sum(lambda_p)                                               # Summe der p größten Eigenwerte
+```
+\footnotesize
+```{r, echo = F, cache = FALSE}
+cat("G   ="  , round(GG,2),
+    "\nF   =", round(FF,2),
+    "\nE   =", round(EE,2),
+    "\nF+E =", round(FF + EE,2),
+    "\n")
+```
+```{r, echo = F, cache = FALSE}
+cat("Faktorbasierte Stichprobenvarianz F        ="  , round(FF,2),
+    "\nSumme der Eigenwerte lambda_1,...,lambda_p =", round(FF_lambda,2))
+```
+\normalsize
+Für die folgenden relativen Varianzbeiträge setzen wir $G>0$ voraus. Basierend
+auf obiger Stichprobenvarianzzerlegung kann man nun die Faktorenanzahl $p$ so
+wählen, dass ein vorgegebener Anteil der Gesamtstichprobenvarianz durch das
+entsprechende Faktorenanalysemodell erklärt wird. Obige
+Stichprobenvarianzzerlegung besagt ja gerade, dass der durch den $k$-ten Faktor
+erklärte absolute Varianzbeitrag zur Gesamtstichprobenvarianz $G$ durch
+$\lambda_k$, der durch den $k$-ten Faktor erklärte relative Anteil an der
+Gesamtstichprobenvarianz demnach durch $\lambda_k/G$ und der durch die $k =
+1,...,p$ Faktoren erklärte relative Anteil an der Gesamtstichprobenvarianz damit
+durch $\sum_{k=1}^p\lambda_k/G$ gegeben ist. Es macht also Sinn, $\lambda_k,
+\lambda_k/G$ und $\sum_{k=1}^p\lambda_k/G$ zu untersuchen und zu visualisieren.
+Basierend auf einer solchen Darstellung mag man dann $p$ so wählen, dass $p$
+möglichst klein und $\sum_{k=1}^p\lambda_k/G$ möglichst groß ist. Die
+Visualisierung der $\lambda_k$ wird in diesem Kontext *Scree-Plot* genannt,
+wobei sich das englische Wort *Scree* auf die geologische Formation einer
+Geröllhalde oder eines Talus bezieht und den charakteristischen zunächst schnell
+und dann langsam abfallenden Anteil an erklärter Stichprobenvarianz durch die
+der Größe nach geordneten Eigenwerte beschreibt. Der Scree-Test wurde von
+@cattell1966 vorgeschlagen. Für eine weitere Ausarbeitung zu nichtgrafischen
+Verfahren siehe @raiche2013. Eine solche Schutthalde zeigt @fig-efa-schutthalde.
+
+![Alpine Schutthalde (englisch *scree*, auch *Talus*) am Fuß einer Felswand.
+KI-generierte
+Aquarellillustration.](./_figures/905-schutthalde-aquarell.png){#fig-efa-schutthalde
+fig-align="center" width=80%}
+
+**Anwendungsbeispiel**
+
+\tiny
+```{r, echo = T, eval = T, cache = FALSE}
+# Daten und Faktorenanzahl
+YT        = as.matrix(read.csv("./_data/905-fa-keller.csv"))            # Transponierte Datenmatrix (n x m)
+m         = ncol(YT)                                                    # Datendimension
+n         = nrow(YT)                                                    # Beobachtungsanzahl
+p         = 5                                                           # Faktorenanzahl
+
+# Modellschätzung
+C         = cov(YT)                                                     # Stichprobenkovarianzmatrix
+EA        = eigen(C)                                                    # Eigenanalyse von C
+lambda_p  = EA$values[1:p]                                              # p größte Eigenwerte von C
+Q_p       = EA$vectors[,1:p]                                            # p zugehörige Eigenvektoren von C
+L_hat     = Q_p %*% diag(sqrt(lambda_p))                                # Faktorladungsmatrixschätzer
+Psi_hat   = diag(diag(C) - diag(L_hat %*% t(L_hat)))                    # Spezifitätenmatrixschätzer
+
+# Varianzkomponenten
+G         = sum(diag(C))                                                # Gesamtstichprobenvarianz
+```
+\normalsize
+
+```{r, eval = FALSE, echo = FALSE, include = FALSE}
+library(latex2exp)
+cairo_pdf("./_figures/905-scree.pdf", width = 10, height = 4)
+par(family = "sans", mfcol = c(1,3), pty = "s", bty = "l",
+    lwd = 1, las = 1, mgp = c(3,1,0), xaxs = "i", yaxs = "i",
+    font.main = 1, cex = 1, cex.main = 1.2, mar = c(5,4,3,2))
+plot(1:p, lambda_p, type = "b", ylim = c(0,17), xlim = c(.5,5.5),
+     ylab = "", xlab = "k", main = TeX("$\\lambda_k$"))
+plot(1:p, lambda_p/G, type = "b", ylim = c(0,.6), xlim = c(.5,5.5),
+     ylab = "", xlab = "k", main = TeX("$\\lambda_k/G$"))
+plot(1:p, cumsum(lambda_p)/G, type = "b", ylim = c(0,1),
+     xlim = c(.5,5.5), ylab = "", xlab = "p",
+     main = TeX("$\\sum_{k=1}^p \\lambda_k/G$"))
+invisible(dev.off())
+```
+
+![Scree-Plot und relative und kumulative Gesamtstichprobenvarianz durch
+steigende Faktorenanzahlen für den BDI-II Datensatz nach
+@keller2008.](./_figures/905-scree.pdf){#fig-scree fig-align="center" width=80%}
+
+Aus @fig-scree liest man ab, dass mit einer Faktorenanzahl von $p=1$ rund 60 %
+der Gesamtstichprobenvarianz, mit $p=2$ rund 86 % und mit $p=3$ rund 87 %
+erklärt werden. Durch Hinzunahme des dritten Faktors steigt der erklärte Anteil
+der Gesamtstichprobenvarianz nur um rund einen Prozentpunkt. Im Sinne der
+Modellparsimonität erscheint daher die Wahl von $p=2$ Faktoren sinnvoll.
+
+-->
+
+## Modellinterpretation
+
+Ein grundlegendes Problem des Faktorenanalysemodells
+\begin{equation}
+y=\mu+Lx+\varepsilon
+\end{equation}
+ist die Wahl einer interpretierbaren Orientierung der Faktoren. Nach
+@thm-nichtidentifizierbarkeit-und-kovarianzinvarianz-der-faktoranalyse gilt für
+\begin{equation}
+\tilde y=\mu+\tilde L\tilde x+\varepsilon
+\qquad\text{mit}\qquad
+\tilde L:=LQ
+\quad\text{und}\quad
+\tilde x:=Q^Tx
+\end{equation}
+mit einer beliebigen orthogonalen Matrix $Q\in\mathbb R^{p\times p}$, dass
+\begin{equation}
+y=\tilde y
+\qquad\text{und}\qquad
+\mathbb C(\tilde y)=\mathbb C(y).
+\end{equation}
+Sowohl $Lx$ als auch $\tilde L\tilde x$ können also zur Erklärung von $y$
+genutzt werden. Liegt ein Schätzer $\hat L$ vor, so ist auch jedes $\hat LQ$
+ein möglicher Schätzer.
+
+Die Gleichheit $\sum_{j=1}^m\hat{l}_{jk}^{\,2}=\lambda_k$ gilt für die
+unrotierten Hauptkomponentenschätzer. Bei einer orthogonalen Rotation bleibt die
+gesamte faktorbasierte Stichprobenvarianz $F$ unverändert, die Varianzbeiträge
+einzelner Faktoren können sich jedoch ändern.
+
+Es stellt sich deshalb die Frage, welche Form ein
+„guter“ Faktorladungsmatrixschätzer haben soll.
+
+@thurstone1947 [S. 335] beantwortet diese Frage im Sinne einer
+*Einfachstruktur (simple structure)*:
+
+~~~{=latex}
+\begin{quote}
+\footnotesize
+~~~
+
+If we eliminate the tests of complexity $r$, the remaining tests should
+contribute to the location of the reference frame. We shall describe five
+useful criteria by which the $r$ reference vectors can be determined. These
+are as follows:
+
+1. Each row of the oblique factor matrix $V$ should have at least one zero.
+2. For each column $p$ of the factor matrix $V$ there should be a distinct set
+   of $r$ linearly independent tests whose factor loadings $v_{jp}$ are zero.
+3. For every pair of columns of $V$ there should be several tests whose entries
+   $v_{jp}$ vanish in one column but not in the other.
+4. For every pair of columns of $V$, a large proportion of the tests should
+   have zero entries in both columns. This applies to factor problems with
+   four or five or more common factors.
+5. For every pair of columns there should preferably be only a small number
+   of tests with non-vanishing entries in both columns.
+
+When these conditions are satisfied, the plot of each pair of columns shows
+(1) a large concentration of points in two radial streaks, (2) a large number
+of points at or near the origin, and (3) only a small number of points off the
+two radial streaks. For a configuration of $r$ dimensions there are
+$\frac{1}{2}r(r-1)$ diagrams. When all of them satisfy the three
+characteristics, we say that the structure is “compelling,” and we have good
+assurance that the simple structure is unique. In the last analysis it is the
+appearance of the diagrams that determines, more than any other criterion,
+which of the hyperplanes of the simple structure are convincing and whether
+the whole configuration is to be accepted as stable and ready for
+interpretation.
+
+~~~{=latex}
+\end{quote}
+~~~
+
+In einer modernen Interpretation der Einfachstruktur sind für jede
+Datenkomponente Faktorladungen gewünscht, die eine möglichst eindeutige
+Faktorzuordnung erlauben. Die folgenden Matrizen illustrieren schematisch ein
+schwerer und ein leichter interpretierbares Ladungsmuster:
+\begin{equation}
+\hat L=
+\begin{pmatrix}
+3.81 & 0.16\\
+2.54 & 1.35\\
+3.89 & 0.11\\
+0.53 & -1.22\\
+1.66 & -2.32
+\end{pmatrix}
+\qquad\qquad
+\hat L^*=
+\begin{pmatrix}
+1.00 & 0.00\\
+1.00 & 0.00\\
+1.00 & 0.00\\
+0.00 & 1.00\\
+0.00 & 1.00
+\end{pmatrix}.
+\end{equation}
+Die von Thurstone formulierten Anforderungen an eine Einfachstruktur legen
+zunächst qualitativ fest, welche Ladungsmuster eine Interpretation der
+Faktoren erleichtern sollen. Um solche Muster systematisch bestimmen zu
+können, müssen diese Anforderungen in mathematische Kriterien übersetzt
+werden, anhand derer sich verschiedene Faktorladungsmatrizen vergleichen
+lassen. Erste Ansätze hierzu finden sich bei @carroll1953, @kaiser1958 sowie
+@crawford1970. Gemeinsam ist diesen Ansätzen das Ziel, eine Darstellung zu
+finden, in der sich große und kleine Faktorladungen möglichst deutlich
+voneinander unterscheiden. Idealerweise laden die einzelnen Items auf wenige
+Faktoren hoch und auf die übrigen Faktoren nur gering oder gar nicht.
+Matrizen mit vielen Nulleinträgen und wenigen von null verschiedenen
+Einträgen bezeichnet man heute als *dünn besetzte Matrizen (sparse matrices)*.
+An diese Vorstellung knüpfen @rohe2023 [S. 1041, Abb. 3] mit der Formulierung
+„Varimax estimates a sparse basis“ an.
+
+Eine Alternative zur nachträglichen Rotation einer geschätzten
+Faktorladungsmatrix besteht darin, bereits bei der Schätzung der
+Faktorladungsmatrix eine Einfachstruktur anzustreben. Hierzu diskutiert
+@goretzko2025 die sogenannte *regularisierte exploratorische Faktorenanalyse*
+(regularized exploratory factor analysis, REFA). Die Grundidee der
+Regularisierung besteht dabei darin, die Zielfunktion der Parameterschätzung
+um einen Strafterm zu ergänzen, der dünn besetzte Faktorladungsmatrizen
+begünstigt. Bei geeigneter Wahl des Strafterms können so bereits im Rahmen
+der Parameterschätzung einzelne Faktorladungen auf null geschätzt werden.
+
+Ein solches Ladungsmuster erleichtert die Zuordnung der Items zu den
+Faktoren. Werden jeweils diejenigen Items zusammengefasst, die auf denselben
+Faktor hoch laden, entstehen Cluster von Items. Die inhaltliche
+Interpretation eines Faktors ergibt sich dann aus der Betrachtung der
+zugehörigen Itemgruppe: Man untersucht, welche Gemeinsamkeiten die Items
+aufweisen und durch welchen übergeordneten Begriff sich diese Gemeinsamkeiten
+beschreiben lassen. Die statistische Analyse liefert damit eine Gruppierung,
+deren inhaltliche Bedeutung durch die Inspektion der Items erschlossen werden
+soll. Wenn das angestrebte Ergebnis in einer solchen Identifikation und
+Benennung von Itemgruppen besteht, hätte man eigentlich also auch einfach
+eine Clusteranalyse durchführen können.
+
+Geometrisch lässt sich die Suche nach einer Einfachstruktur als Suche nach
+einer geeigneten Transformation der Faktorladungsmatrix verstehen. Dabei
+unterscheidet man zwischen *orthogonalen Rotationen* und *obliquen Rotationen*.
+
+Wie bereits im Rahmen der Rotationsindeterminiertheit des
+Faktorenanalysemodells diskutiert, gilt für eine orthogonale Matrix
+$Q\in\mathbb R^{p\times p}$ mit
+\begin{equation}
+\tilde L:=LQ
+\quad\text{und}\quad
+\tilde x:=Q^Tx
+\end{equation}
+einerseits
+\begin{equation}
+\tilde L\tilde x=LQQ^Tx=Lx
+\end{equation}
+und andererseits
+\begin{equation}
+\mathbb C(\tilde x)
+=Q^T\mathbb C(x)Q
+=Q^TQ
+=I_p.
+\end{equation}
+Die orthogonale Rotation erhält also sowohl die faktorbasierte Komponente des
+Datenvektors als auch die Kovarianzmatrix des Faktorenvektors. Geometrisch
+beschreibt $Q^Tx$ die Koordinaten desselben Faktorvektors bezüglich der durch
+die Spalten von $Q$ gegebenen Orthonormalbasis.
+
+Bei einer obliquen Rotation wird die Forderung nach der Orthogonalität der
+Transformationsmatrix aufgegeben. Für eine invertierbare Matrix
+$B\in\mathbb R^{p\times p}$ setzen wir entsprechend
+\begin{equation}
+\tilde L:=LB
+\quad\text{und}\quad
+\tilde x:=B^{-1}x.
+\end{equation}
+Dann gilt weiterhin
+\begin{equation}
+\tilde L\tilde x=LBB^{-1}x=Lx.
+\end{equation}
+Für die Kovarianzmatrix des transformierten Faktorenvektors ergibt sich nun
+allerdings
+\begin{equation}
+\mathbb C(\tilde x)
+=B^{-1}\mathbb C(x)(B^{-1})^T
+=B^{-1}(B^{-1})^T.
+\end{equation}
+Die Kovarianzmatrix des transformierten Faktorenvektors entspricht somit im
+Allgemeinen nicht mehr der Einheitsmatrix. Insbesondere können die
+transformierten Faktoren miteinander korrelieren. Oblique Rotationen erlauben
+damit eine Verallgemeinerung des bisher betrachteten Faktorenanalysemodells.
+
+@fig-efa-orthogonale-und-oblique-transformationen veranschaulicht den
+Unterschied zwischen einer orthogonalen und einer obliquen Transformation
+einer Faktorladungsmatrix anhand eines Beispiels mit $m=8$ Items und $p=2$
+Faktoren. Die Ausgangsmatrix $\hat L$ weist eine annähernde Einfachstruktur
+auf. Die ersten vier Items laden vornehmlich auf den ersten Faktor, die
+letzten vier Items vornehmlich auf den zweiten Faktor. Für die orthogonale
+und die oblique Transformation verwenden wir die Matrizen
+\begin{equation}
+Q=\frac{1}{\sqrt{2}}
+\begin{pmatrix}
+1&1\\
+-1&1
+\end{pmatrix}
+\quad\text{und}\quad
+B=\begin{pmatrix}
+1&0.4\\
+0.6&1
+\end{pmatrix}.
+\end{equation}
+Die resultierenden Faktorladungsmatrizen sind durch
+$\hat{L}_o=\hat L Q$ und $\hat{L}_q=\hat L B$ gegeben.
+Jeder Punkt in den drei Koordinatensystemen repräsentiert die beiden
+geschätzten Faktorladungen eines Items. Die grauen Pfeile veranschaulichen
+die jeweilige Transformation der beiden idealtypischen Ladungsvektoren
+$(1,0)$ und $(0,1)$. Während die orthogonale Transformation die Längen der
+Ladungsvektoren und die Winkel zwischen ihnen erhält, können sich bei einer
+obliquen Transformation sowohl die Längen als auch die Winkel verändern.
+
+Im Folgenden beschränken wir uns auf orthogonale Rotationen.
+
+![Einfachstruktur sowie orthogonale und oblique Rotation einer
+Faktorladungsmatrix. Jeder Punkt repräsentiert die beiden geschätzten
+Faktorladungen eines Items. Die grauen Pfeile zeigen die Bilder der
+Ladungsvektoren $(1,0)$ und $(0,1)$ unter der jeweiligen
+Transformation.](_figures/905-orthogonale-und-oblique-rotationen.pdf){#fig-efa-orthogonale-und-oblique-transformationen width=100%}
+
+Für die folgenden Überlegungen verweisen wir zunächst auf das Material zu
+Orthonormalbasen in [Anhang B „Ergänzungen aus der Linearen
+Algebra“](../_part_1/108-Vektoren.qmd#def-orthonormalbasis-von-Rm). Dort werden die Definition einer
+Orthonormalbasis, die Berechnung der Koordinaten eines Vektors durch
+Orthogonalprojektionen sowie zwei Rechenbeispiele mit einer gemeinsamen
+geometrischen Darstellung behandelt.
+
+Die Grundidee der Orthomaxverfahren besteht darin, eine Orthonormalbasis des
+Faktorraums zu identifizieren, bezüglich der die geschätzten Faktorladungen
+eine möglichst gute Einfachstruktur aufweisen. Dazu interpretieren wir die
+Zeilen von $\hat L$ als transponierte Vektoren in $\mathbb R^p$. Die
+Faktorladungen jedes Items sind damit zunächst Koordinaten bezüglich der
+Standardbasis von $\mathbb R^p$. Durch den Übergang zu einer anderen
+Orthonormalbasis erhält man einen alternativen Koordinatensatz und damit eine
+transformierte Faktorladungsmatrix $\hat L_M$. Unter den möglichen
+Orthonormalbasen sucht man eine, für die diese Matrix eine möglichst gute
+Einfachstruktur besitzt.
+
+Zur technischen Umsetzung sei $\hat l_j^T\in\mathbb R^{1\times p}$ eine Zeile
+von $\hat L$. Der zugehörige Vektor $\hat l_j\in\mathbb R^p$ enthält die
+Faktorladungen des $j$-ten Items als Koordinaten bezüglich der Standardbasis.
+Weiterhin sei $M\in\mathbb R^{p\times p}$ eine Matrix, deren Spalten
+$m_1,\ldots,m_p$ eine Orthonormalbasis von $\mathbb R^p$ bilden. Nach Definition
+ist $M$ eine orthogonale Matrix, es gilt also $M^TM=I_p$. Die Koordinaten
+$c_1,\ldots,c_p$ von $\hat l_j$ bezüglich dieser Basis ergeben sich durch die
+Orthogonalprojektionen auf die Basisvektoren. Zusammengefasst gilt
+\begin{equation}
+(\hat l_{j,M})^T
+= \begin{pmatrix}c_1&\cdots&c_p\end{pmatrix}
+= \begin{pmatrix}\hat l_j^Tm_1&\cdots&\hat l_j^Tm_p\end{pmatrix}
+= \hat l_j^TM.
+\end{equation}
+Für alle Zeilen von $\hat L$ simultan, also alle itemspezifischen
+Faktorladungen, ergibt sich somit
+\begin{equation}
+\hat L_M=\hat LM.
+\end{equation}
+Gesucht ist folglich eine Matrix $M\in\mathbb R^{p\times p}$ mit $M^TM=I_p$,
+sodass $\hat L_M$ für festes $\hat L$ eine möglichst gute Einfachstruktur hat.
+Den Grad der Einfachstruktur misst man dabei als Funktion von $M$ mit einer
+*Orthomaxzielfunktion*.
+
+:::{#def-efa-orthomaxverfahren}
+## Orthomaxverfahren
+
+Es sei $\hat L\in\mathbb R^{m\times p}$ ein Faktorladungsmatrixschätzer und
+$\phi$ für eine feste Wahl des Parameters $w$ die in
+@def-efa-orthomaxzielfunktion definierte Orthomaxzielfunktion. Dann entspricht
+das *Orthomaxverfahren* dem restringierten nichtlinearen Optimierungsproblem
+\begin{equation}
+\max_M\phi(M)
+\quad\text{unter der Nebenbedingung}\quad
+M^TM=I_p.
+\end{equation}
+:::
+
+Die Nebenbedingung stellt sicher, dass die Spalten von $M$ eine
+Orthonormalbasis von $\mathbb R^p$ bilden. Die Orthomaxzielfunktion misst den
+Grad der Einfachstruktur der transformierten Faktorladungsmatrix
+$\hat L_M=\hat L M$. Durch unterschiedliche Wahlen des Parameters $w$ ergeben
+sich verschiedene Orthomaxverfahren. Wir führen im Folgenden die entsprechenden
+Varianten auf, betrachten anschließend aber nur das Varimaxverfahren mit $w=1$
+genauer.
+
+:::{#def-efa-orthomaxzielfunktion}
+## Orthomaxzielfunktion
+
+Für einen Faktorladungsmatrixschätzer $\hat L\in\mathbb R^{m\times p}$ und eine
+Matrix $M\in\mathbb R^{p\times p}$ sei
+\begin{equation}
+\hat L_M:=\hat LM
+=:\left(\ell_{jk}\right)_{1\leq j\leq m,\;1\leq k\leq p}
+\in\mathbb R^{m\times p}
+\end{equation}
+die *transformierte Faktorladungsmatrix*. Dann ist die *Orthomaxzielfunktion*
+definiert als
+\begin{equation}
+\phi:\mathbb R^{p\times p}\to\mathbb R,
+\qquad
+M\mapsto\phi(M)
+=\sum_{k=1}^p\left(
+\frac1m\sum_{j=1}^m\ell_{jk}^4
+-\frac{w}{m^2}\left(\sum_{j=1}^m\ell_{jk}^2\right)^2
+\right).
+\end{equation}
+Für $w:=0$ wird $\phi$ *Quartimaxzielfunktion*, für $w:=m$
+*Faktorparsimonitätszielfunktion*, für $w:=p/2$ *Equamaxzielfunktion* und für
+$w:=1$ *Varimaxzielfunktion* genannt.
+:::
+
+Die Einträge $\ell_{jk}$ von $\hat L_M$ hängen von $M$ ab. Zur Vereinfachung
+der Notation bleibt diese Abhängigkeit implizit. Es stellt sich die Frage,
+inwieweit die verschiedenen funktionalen Formen von $\phi$ die dünne
+Besetzung von $\hat L_M$ messen. Zumindest für die Varimaxvariante lässt sich
+die Wahl der Zielfunktion anhand der Streuung der quadrierten Faktorladungen
+begründen.
+
+:::{#thm-efa-varimaxzielfunktion}
+## Varimaxzielfunktion
+
+Für $k=1,\ldots,p$ sei
+\begin{equation}
+\mathrm{SQL}_k
+=\sum_{j=1}^m\left(
+\ell_{jk}^2-\frac1m\sum_{r=1}^m\ell_{rk}^2
+\right)^2
+\end{equation}
+die Summe der quadrierten Abweichungen der quadrierten Faktorladungen vom
+Mittelwert der quadrierten Faktorladungen von Faktor $k$. Die Maximierung der
+Varimaxzielfunktion ist äquivalent zur Maximierung der Summenfunktion
+\begin{equation}
+\varphi:\mathbb R^{p\times p}\to\mathbb R,
+\qquad M\mapsto\varphi(M):=\sum_{k=1}^p\mathrm{SQL}_k
+\end{equation}
+unter der Nebenbedingung $M^TM=I_p$, also zur Lösung des restringierten
+nichtlinearen Optimierungsproblems
+\begin{equation}
+\max_M\varphi(M)
+\quad\text{unter der Nebenbedingung}\quad
+M^TM=I_p.
+\end{equation}
+:::
+
+:::{.proof}
+
+Für $j=1,\ldots,m$ und $k=1,\ldots,p$ sei zur Vereinfachung der Notation
+\begin{equation}
+s_{jk}:=\ell_{jk}^2
+\end{equation}
+die quadrierte Ladung des $k$-ten Faktors auf das $j$-te Item. Weiterhin sei
+\begin{equation}
+\bar s_k:=\frac1m\sum_{j=1}^m s_{jk}
+\end{equation}
+der Mittelwert der quadrierten Faktorladungen des $k$-ten Faktors über Items,
+also der Mittelwert der quadrierten Einträge der $k$-ten Spalte der
+transformierten Faktorladungsmatrix. Für jeden Faktor $k=1,\ldots,p$ gilt dann
+\begin{equation}
+\begin{aligned}
+\mathrm{SQL}_k
+&=\sum_{j=1}^m(s_{jk}-\bar s_k)^2\\
+&=\sum_{j=1}^m(s_{jk}^2-2s_{jk}\bar s_k+\bar s_k^2)\\
+&=\sum_{j=1}^m s_{jk}^2
+  -2\bar s_k\sum_{j=1}^m s_{jk}
+  +\sum_{j=1}^m\bar s_k^2\\
+&=\sum_{j=1}^m s_{jk}^2-2\bar s_km\bar s_k+m\bar s_k^2\\
+&=\sum_{j=1}^m s_{jk}^2-2m\bar s_k^2+m\bar s_k^2\\
+&=\sum_{j=1}^m s_{jk}^2-m\bar s_k^2\\
+&=\sum_{j=1}^m s_{jk}^2
+  -m\left(\frac1m\sum_{j=1}^m s_{jk}\right)^2\\
+&=\sum_{j=1}^m s_{jk}^2
+  -\frac{m}{m^2}\left(\sum_{j=1}^m s_{jk}\right)^2\\
+&=\sum_{j=1}^m\ell_{jk}^4
+  -\frac1m\left(\sum_{j=1}^m\ell_{jk}^2\right)^2.
+\end{aligned}
+\end{equation}
+Daraus folgt
+\begin{equation}
+\varphi(M)
+=\sum_{k=1}^p\mathrm{SQL}_k
+=\sum_{k=1}^p\left(
+\sum_{j=1}^m\ell_{jk}^4
+-\frac1m\left(\sum_{j=1}^m\ell_{jk}^2\right)^2
+\right)
+=m\phi(M),
+\end{equation}
+wobei $\phi$ die Orthomaxzielfunktion mit $w:=1$ ist. Da $m>0$ gilt, besitzen
+$\varphi$ und $\phi$ unter der Nebenbedingung $M^TM=I_p$ dieselben Maximierer.
+:::
+
+Der Ausdruck $\mathrm{SQL}_k/m$ ist die mit $1/m$ normierte Varianz der
+quadrierten Ladungen von Faktor $k$ über Items. Verglichen werden hier also
+die quadrierten Ladungen verschiedener Items auf denselben Faktor. Davon zu
+unterscheiden ist die Streuung der Faktorwerte über Testpersonen. Intuitiv
+präferiert die Varimaxzielfunktion somit Lösungen mit einer hohen Varianz der
+quadrierten Faktorladungen.
+
+### Varimaxalgorithmus {#sec-efa-varimaxalgorithmus}
+
+Wie lässt sich eine orthogonale Matrix $M$ bestimmen, für die die
+Varimaxzielfunktion möglichst groß ist? Die **R**-Funktion `varimax()` löst
+hierzu in jedem Iterationsschritt ein einfacheres Optimierungsproblem. Wir
+leiten diesen Schritt zunächst für die Ladungsmatrix $\hat L$ her und
+berücksichtigen anschließend die in `varimax()` voreingestellte
+Kaiser-Normalisierung.
+
+**Gradient der Zielfunktion.** Nach @thm-efa-varimaxzielfunktion können wir
+anstelle von $\phi$ die Funktion $\varphi=m\phi$ maximieren. Für die
+Differentiation betrachten wir $\hat L_M=\hat L M=(\ell_{jk})$ zunächst für
+beliebige $M\in\mathbb R^{p\times p}$. Es gilt
+\begin{equation}
+\varphi(M)=\sum_{k=1}^p\left(
+\sum_{j=1}^m\ell_{jk}^4
+-\frac1m\left(\sum_{j=1}^m\ell_{jk}^2\right)^2\right).
+\end{equation}
+Die Ableitung des Ausdrucks in der Klammer nach $\ell_{jk}$ ist
+$4\ell_{jk}^3-(4/m)\ell_{jk}\sum_{r=1}^m\ell_{rk}^2$. Fassen wir die
+Spaltensummen der quadrierten Ladungen in der Diagonalmatrix
+\begin{equation}
+D_M:=\operatorname{diag}\left(
+\sum_{j=1}^m\ell_{j1}^2,\ldots,\sum_{j=1}^m\ell_{jp}^2\right)
+\end{equation}
+zusammen, so ergibt die Kettenregel wegen $\hat L_M=\hat L M$
+\begin{equation}
+\nabla_M\varphi(M)
+=4\hat L^T\left(\hat L_M^{\circ 3}-\frac1m\hat L_M D_M\right)
+=:4B_M.
+\end{equation}
+Dabei entsteht $\hat L_M^{\circ 3}$ durch elementweises Kubieren der Ladungen.
+
+**Stationaritätsbedingung.** Für die Nebenbedingung $M^TM=I_p$ führen wir
+eine symmetrische Matrix $A\in\mathbb R^{p\times p}$ von
+Lagrange-Multiplikatoren ein. Die Lagrange-Funktion lautet
+\begin{equation}
+\mathcal L(M,A):=\varphi(M)-2\operatorname{tr}\left(A(M^TM-I_p)\right).
+\end{equation}
+Wegen $A^T=A$ ergibt die Differentiation nach $M$
+\begin{equation}
+\nabla_M\mathcal L(M,A)=4B_M-4MA.
+\end{equation}
+An einem stationären Punkt gilt somit $B_M=MA$. Diese notwendige Bedingung
+allein garantiert kein globales Maximum. Wie gewinnen wir nun aus $B_M$
+eine neue orthogonale Matrix?
+
+**Lineare Approximation.** Es sei $M_0$ die aktuelle orthogonale Matrix.
+Die Taylorapproximation erster Ordnung von $\varphi$ um $M_0$ lautet
+\begin{equation}
+\varphi(M)\approx\varphi(M_0)
++4\operatorname{tr}\left((M-M_0)^TB_{M_0}\right).
+\end{equation}
+Nur der Summand $4\operatorname{tr}(M^TB_{M_0})$ hängt von $M$ ab. Halten wir
+also $B:=B_{M_0}$ fest, so führt die Maximierung der linearen Approximation
+auf das Teilproblem
+\begin{equation}
+\max_{M^TM=I_p}\operatorname{tr}(M^TB).
+\end{equation}
+
+**Lösung durch Singulärwertzerlegung.** Es sei $B=U\Delta V^T$ eine
+Singulärwertzerlegung von $B$ mit $\Delta=\operatorname{diag}(d_1,\ldots,d_p)$
+und $d_k\geq 0$ (vgl. @def-singulärwertzerlegung und @thm-singulärwertzerlegung-und-eigenanalyse
+in Anhang B). Für jede orthogonale Matrix $M$ ist auch $W:=V^TM^TU$
+orthogonal. Insbesondere gilt $w_{kk}\leq 1$ für alle $k=1,\ldots,p$.
+Mit der zyklischen Invarianz der Spur folgt
+\begin{equation}
+\begin{aligned}
+\operatorname{tr}(M^TB)
+&=\operatorname{tr}(M^TU\Delta V^T)
+=\operatorname{tr}(V^TM^TU\Delta)\\
+&=\operatorname{tr}(W\Delta)
+=\sum_{k=1}^p w_{kk}d_k
+\leq\sum_{k=1}^p d_k.
+\end{aligned}
+\end{equation}
+Für $M=UV^T$ ist $W=I_p$. Damit erreicht $UV^T$ die obere Schranke und löst
+das Teilproblem auch dann, wenn $B$ singulär ist. Wegen
+\begin{equation}
+\|M-B\|_F^2=p+\|B\|_F^2-2\operatorname{tr}(M^TB)
+\end{equation}
+minimiert dieselbe Matrix unter allen orthogonalen Matrizen auch den Abstand
+zu $B$ bezüglich der Frobeniusnorm.
+
+**Kaiser-Normalisierung.** Für die Anwendung von `varimax()` betrachten wir
+$p\geq 2$ Faktoren und setzen voraus, dass jede Zeile von $\hat L=(\hat l_{jk})$
+eine positive euklidische Norm $h_j$ besitzt. Mit
+\begin{equation}
+h_j:=\sqrt{\sum_{k=1}^p\hat l_{jk}^2},\qquad
+N:=\operatorname{diag}(h_1^{-1},\ldots,h_m^{-1}),\qquad
+\hat L_N:=N\hat L
+\end{equation}
+hat jede Zeile von $\hat L_N$ die Länge eins. Damit hängt der Beitrag eines
+Items zur Zielfunktion nur von der Richtung seines Ladungsvektors ab. Für
+die Berechnung der Rotation ersetzen wir in der Herleitung $\hat L$ durch
+$\hat L_N$. Die Option `normalize = FALSE` entspricht der Wahl $N=I_m$.
+Zur Diskussion der Normalisierung siehe @kaiser1958, @kaiser1970, @kaiser1974
+und @rohe2023.
+
+**Iteration und Abbruch.** Wir initialisieren $M^{(0)}:=I_p$ und $d^{(0)}:=0$.
+Für die Toleranz $\varepsilon>0$ verwendet `varimax()` standardmäßig
+$\varepsilon=10^{-5}$. Im Schritt $t=1,\ldots,1000$ berechnen wir zunächst
+die aktuell rotierten, normierten Ladungen
+$Z^{(t)}:=\hat L_N M^{(t-1)}=(z_{jk}^{(t)})$. Mit diesen Ladungen ergeben sich
+\begin{equation}
+\begin{aligned}
+D^{(t)}&:=\operatorname{diag}\left(
+\sum_{j=1}^m\left(z_{j1}^{(t)}\right)^2,\ldots,
+\sum_{j=1}^m\left(z_{jp}^{(t)}\right)^2\right),\\
+B^{(t)}&:=\hat L_N^T\left(
+\left(Z^{(t)}\right)^{\circ 3}-\frac1m Z^{(t)}D^{(t)}\right).
+\end{aligned}
+\end{equation}
+Aus der Singulärwertzerlegung
+$B^{(t)}=U^{(t)}\Delta^{(t)}\left(V^{(t)}\right)^T$ erhalten wir die neue
+Transformationsmatrix und die Summe der Singulärwerte
+\begin{equation}
+M^{(t)}:=U^{(t)}\left(V^{(t)}\right)^T,\qquad
+d^{(t)}:=\operatorname{tr}\left(\Delta^{(t)}\right).
+\end{equation}
+Die Iteration endet, sobald $d^{(t)}<d^{(t-1)}(1+\varepsilon)$ gilt,
+spätestens jedoch nach 1000 Schritten. Das Abbruchkriterium bezieht sich
+also auf die Summe der Singulärwerte von $B^{(t)}$. Es garantiert kein
+globales Maximum der Varimaxzielfunktion.
+
+**Rücktransformation.** Bezeichnet $t_*$ den letzten Iterationsschritt, so
+heben wir die Zeilennormierung nach der Rotation wieder auf. Für
+$M:=M^{(t_*)}$ erhalten wir
+\begin{equation}
+\hat L_M=N^{-1}\left(\hat L_N M\right)=\hat L M.
+\end{equation}
+Die **R**-Funktion `varimax()` gibt $M$ als `rotmat` und die rotierte
+Ladungsmatrix $\hat L_M$ als `loadings` zurück.
+
+### Anwendungsbeispiel
+
+Wir betrachten erneut den simulierten BDI-II-Datensatz und führen eine
+Hauptkomponentenschätzung mit anschließender Varimaxrotation durch.
+Ausgangspunkt ist die Stichprobenkovarianzmatrix $C$. Wie im Abschnitt zur
+Modellevaluation begründet, wählen wir zwei Faktoren.
+
+Die Daten werden als Matrix `YT` eingelesen, deren Zeilen den Testpersonen und
+deren Spalten den Items entsprechen. Aus den beiden größten Eigenwerten von
+$C$ und den zugehörigen Eigenvektoren berechnen wir den
+Faktorladungsmatrixschätzer $\hat L$. Anschließend wählen wir die Vorzeichen
+seiner Spalten so, dass die jeweiligen Spaltensummen positiv sind. Diese
+Festlegung dient einer einheitlichen Darstellung und verändert das Produkt
+$\hat L\hat L^T$ nicht.
+
+\scriptsize
+```{r, echo = TRUE, cache = FALSE}
+# Daten und Stichprobenkovarianzmatrix
+YT       = as.matrix(read.csv("./_data/905-fa-keller.csv"))   # Transponierte Datenmatrix (n x m)
+m        = ncol(YT)                                           # Datendimension
+n        = nrow(YT)                                           # Beobachtungsanzahl
+p        = 2                                                  # Faktoranzahl
+C        = cov(YT)                                            # Stichprobenkovarianzmatrix
+
+# Hauptkomponentenschätzung
+EA       = eigen(C)                                           # Eigenanalyse von C
+lambda_p = EA$values[1:p]                                     # p größte Eigenwerte von C
+Q_p      = EA$vectors[,1:p]                                   # Zugehörige Eigenvektoren
+L_hat    = Q_p %*% diag(sqrt(lambda_p))                       # Hauptkomponentenschätzer
+
+# Vorzeichenfinalisierung
+D        = diag(ifelse(colSums(L_hat) < 0, -1, 1))            # Einheitliche Vorzeichen
+L_hat    = L_hat %*% D                                        # Vorzeichenfinalisierung
+```
+\normalsize
+
+@fig-efa-anwendung-ladungen zeigt die beiden geschätzten Faktorladungen jedes
+Items als Punkt in der Ebene. Die Punkte entsprechen damit den Zeilen von
+$\hat L$. Bereits vor der Rotation sind zwei Itemgruppen sowie zwei zwischen
+diesen Gruppen liegende Items erkennbar. Die farbliche Kennzeichnung
+erleichtert es, dieselben Items in den folgenden Darstellungen
+wiederzuerkennen.
+
+```{r, echo = FALSE, eval = FALSE, include = FALSE, cache = FALSE}
+library(latex2exp)
+cluster     = list(c(2:4,11:13,15:21), c(5:9,14), c(1,10))
+cols        = c("Red", "Blue", "Black")
+pdf(
+file        = "./_figures/905-L-hat.pdf",
+width       = 5,
+height      = 5)
+par(
+family      = "sans",
+mfcol       = c(1,1),
+pty         = "s",
+bty         = "l",
+lwd         = 1,
+las         = 1,
+mgp         = c(3,1,0),
+xaxs        = "i",
+yaxs        = "i",
+font.main   = 1,
+cex         = 1,
+cex.main    = 1,
+mar         = c(5,5,1,1))
+plot(
+NaN,
+NaN,
+xlim        = c(-1.5,1.5),
+ylim        = c(-1.5,1.5),
+xlab        = TeX("$\\hat{l}_{j1}$"),
+ylab        = TeX("$\\hat{l}_{j2}$"),
+main        = "",
+axes        = F)
+for(c in 1:length(cluster)){
+  points(
+  L_hat[cluster[[c]],1],
+  L_hat[cluster[[c]],2],
+  type        = "p",
+  pch         = 21,
+  col         = "white",
+  bg          = cols[c],
+  cex         = 1.5)
+}
+grid()
+axis(1, pos=0)
+axis(2, pos=0)
+dev.off()
+```
+
+![Hauptkomponentenschätzer der Faktorladungen für den simulierten
+BDI-II-Datensatz. Jeder Punkt entspricht einem Item. Die Farben kennzeichnen
+die im Text betrachteten Itemgruppen.](_figures/905-L-hat.pdf){#fig-efa-anwendung-ladungen width=65% fig-align="center" fig-pos="H"}
+
+Zur Inspektion der Itemgruppen geben wir die zugehörigen Itemnamen aus.
+
+\scriptsize
+```{r, echo = TRUE, results = 'hide', cache = FALSE}
+items   = colnames(YT)                                   # Itemnamen
+cluster = list(c(2:4,11:13,15:21), c(5:9,14), c(1,10))   # Farblich markierte Itemgruppen
+
+items[cluster[[1]]]
+items[cluster[[2]]]
+items[cluster[[3]]]
+```
+\normalsize
+
+Die rote Gruppe umfasst Pessimismus, Versagensgefühle, Verlust an Freude,
+Unruhe, Interessenverlust, Entschlusslosigkeit, Energieverlust, Schlaf,
+Reizbarkeit, Appetitveränderung, Konzentrationsschwierigkeiten, Ermüdung und
+Verlust sexuellen Interesses. Die blaue Gruppe umfasst Schuldgefühle,
+Bestrafungsgefühle, Selbstablehnung, Selbstkritik, Suizidgedanken und
+Wertlosigkeit. Die schwarz markierten Items sind Traurigkeit und Weinen.
+
+Die Inspektion dieser Itemgruppen kann zu einer inhaltlichen Interpretation
+der Faktoren anregen. In Anlehnung an die Bezeichnungen der Präsentation
+betrachten wir für die rote Gruppe die Interpretation als „affektiven Faktor“
+und für die blaue Gruppe als „kognitiven Faktor“. Traurigkeit und Weinen lassen
+sich keiner der beiden Gruppen eindeutig zuordnen.
+
+Wir implementieren den [Varimaxalgorithmus](#sec-efa-varimaxalgorithmus) mit
+Standardfunktionen von **R**. Die Variable `i` zählt die Iterationsschritte $t$.
+In jedem Schritt enthält `L_hat_Mi` die Matrix $Z^{(t)}$. Nach der
+Aktualisierung enthält `Mi` die Transformationsmatrix $M^{(t)}$.
+
+\Needspace{8cm}
+\fontsize{6}{7.2}\selectfont
+```{r, echo = TRUE, cache = FALSE}
+# Kaiser-Normalisierung und Initialisierung
+N            = solve(diag(sqrt(diag(L_hat %*% t(L_hat)))))     # Zeilennormalisierende Matrix
+L_hat_N      = N %*% L_hat                                     # Normalisierter Faktorladungsmatrixschätzer
+m            = nrow(L_hat_N)                                   # Zeilenanzahl
+p            = ncol(L_hat_N)                                   # Faktoranzahl
+Mi           = diag(p)                                         # Initiale Transformationsmatrix
+d            = 0                                               # Initialer Konvergenzwert
+eps          = 1e-05                                           # Konvergenztoleranz
+
+# Varimaxiteration
+for (i in 1L:1000L) {
+    L_hat_Mi = L_hat_N %*% Mi                                  # Rotierte, normalisierte Faktorladungen
+    Ci       = L_hat_Mi^3                                      # Elementweise dritte Potenzen
+    Di       = diag(drop(rep(1, m) %*% L_hat_Mi^2))            # Spaltensummen der quadrierten Ladungen
+    Bi       = t(L_hat_N) %*% (Ci - (1/m) * L_hat_Mi %*% Di)   # Matrix für den SVD-Schritt
+    UDVi     = svd(Bi)                                         # Singulärwertzerlegung
+    Mi       = UDVi$u %*% t(UDVi$v)                            # Aktualisierte Transformationsmatrix
+    dd       = sum(UDVi$d)                                     # Summe der Singulärwerte
+    if (dd < d * (1 + eps)) {break}                            # Konvergenztest
+    d        = dd                                              # Aktualisierung des Konvergenzwerts
+}
+
+# Aufhebung der Zeilennormalisierung
+L_hat_NM     = L_hat_N %*% Mi                                  # Rotierte, normalisierte Faktorladungen
+L_hat_M      = solve(N) %*% L_hat_NM                           # Rotierte Faktorladungen
+```
+\normalsize
+
+Die Matrix `Mi` enthält die Basisvektoren der gewählten Orthonormalbasis als
+Spalten. @fig-efa-anwendung-varimaxbasis zeigt diese Basisvektoren als graue
+Pfeile zusammen mit den ursprünglichen Ladungen. Die Basisrichtungen
+verlaufen nun ungefähr entlang der beiden Itemgruppen. Die Punkte selbst
+haben in dieser Darstellung weiterhin ihre ursprünglichen Koordinaten.
+
+```{r, echo = FALSE, eval = FALSE, include = FALSE, cache = FALSE}
+library(latex2exp)
+pdf(
+file        = "./_figures/905-L-hat-varimax-basis.pdf",
+width       = 5,
+height      = 5)
+par(
+family      = "sans",
+mfcol       = c(1,1),
+pty         = "s",
+bty         = "l",
+lwd         = 1,
+las         = 1,
+mgp         = c(3,1,0),
+xaxs        = "i",
+yaxs        = "i",
+font.main   = 1,
+cex         = 1,
+cex.main    = 1.5,
+mar         = c(5,5,3,1))
+M           = Mi
+plot(
+NaN,
+NaN,
+xlim        = c(-1.5,1.5),
+ylim        = c(-1.5,1.5),
+xlab        = TeX("$\\hat{l}_{j1}$"),
+ylab        = TeX("$\\hat{l}_{j2}$"),
+main        = "",
+axes        = F)
+for(c in 1:length(cluster)){
+  points(
+  L_hat[cluster[[c]],1],
+  L_hat[cluster[[c]],2],
+  type        = "p",
+  pch         = 21,
+  col         = "white",
+  bg          = cols[c],
+  cex         = 1.5)
+}
+grid()
+axis(1, pos=0)
+axis(2, pos=0)
+arrows(
+x0          = 0,
+y0          = 0,
+x1          = M[1,1],
+y1          = M[2,1],
+lwd          = 2,
+angle       = 30,
+length      = .1,
+col         = "gray")
+arrows(
+x0          = 0,
+y0          = 0,
+x1          = M[1,2],
+y1          = M[2,2],
+lwd          = 2,
+angle       = 30,
+length      = .1,
+col         = "gray")
+dev.off()
+```
+
+![Ursprüngliche Faktorladungen und durch Varimax bestimmte Orthonormalbasis.
+Die grauen Pfeile zeigen die Spalten der Transformationsmatrix
+$M$.](_figures/905-L-hat-varimax-basis.pdf){#fig-efa-anwendung-varimaxbasis width=65% fig-align="center" fig-pos="H"}
+
+Drückt man die Ladungen bezüglich dieser Basis aus, erhält man die
+transformierte Faktorladungsmatrix $\hat L_M=\hat LM$.
+@fig-efa-anwendung-rotierte-ladungen zeigt ihre Zeilen als Punkte. Die roten
+Items weisen nun überwiegend hohe Ladungen auf dem ersten und niedrige
+Ladungen auf dem zweiten Faktor auf. Für die blauen Items ergibt sich das
+umgekehrte Muster. Traurigkeit und Weinen laden weiterhin deutlich auf beide
+Faktoren. Die Rotation macht somit die bereits erkennbare Gruppenstruktur
+durch eine günstigere Wahl der Basis deutlicher sichtbar.
+
+```{r, echo = FALSE, eval = FALSE, include = FALSE, cache = FALSE}
+library(latex2exp)
+cairo_pdf(
+filename    = "./_figures/905-L-hat-varimax-system.pdf",
+width       = 5,
+height      = 5)
+par(
+family      = "sans",
+mfcol       = c(1,1),
+pty         = "s",
+bty         = "l",
+lwd         = 1,
+las         = 1,
+mgp         = c(3,1,0),
+xaxs        = "i",
+yaxs        = "i",
+font.main   = 1,
+cex         = 1,
+cex.main    = 1.5,
+mar         = c(5,5,3,1))
+M           = Mi
+plot(
+NaN,
+NaN,
+xlim        = c(-1.5,1.5),
+ylim        = c(-1.5,1.5),
+xlab        = TeX("$\\ell_{j1}$"),
+ylab        = TeX("$\\ell_{j2}$"),
+main        = "",
+axes        = F)
+for(c in 1:length(cluster)){
+  points(
+  L_hat_M[cluster[[c]],1],
+  L_hat_M[cluster[[c]],2],
+  type        = "p",
+  pch         = 21,
+  col         = "white",
+  bg          = cols[c],
+  cex         = 1.5)
+}
+grid()
+axis(1, pos=0)
+axis(2, pos=0)
+M           = diag(2)
+arrows(
+x0          = 0,
+y0          = 0,
+x1          = M[1,1],
+y1          = M[2,1],
+lwd          = 2,
+angle       = 30,
+length      = .1,
+col         = "gray")
+arrows(
+x0          = 0,
+y0          = 0,
+x1          = M[1,2],
+y1          = M[2,2],
+lwd          = 2,
+angle       = 30,
+length      = .1,
+col         = "gray")
+dev.off()
+```
+
+![Faktorladungen nach Varimaxrotation. Die Achsen geben die Koordinaten
+bezüglich der Varimaxbasis an. Die farbliche Zuordnung der Items entspricht
+den vorherigen Abbildungen.](_figures/905-L-hat-varimax-system.pdf){#fig-efa-anwendung-rotierte-ladungen width=65% fig-align="center" fig-pos="H"}
+
+Hauptkomponentenschätzung und anschließende Varimaxrotation lassen sich auch
+mit der Funktion `principal()` aus dem Paket `psych` durchführen. Dabei
+stellt `covar = TRUE` sicher, dass die übergebene Stichprobenkovarianzmatrix
+verwendet wird.
+
+\scriptsize
+```{r, echo = TRUE, message = FALSE, warning = FALSE, cache = FALSE}
+# R-Paket
+library(psych)
+
+# Hauptkomponentenschätzung mit Varimaxrotation
+res         = principal(
+C,                          # Stichprobenkovarianzmatrix
+nfactors    = 2,            # Faktoranzahl
+rotate      = "varimax",    # Anschließende Varimaxrotation
+covar       = TRUE)         # Kovarianzmatrix verwenden
+
+L_hat_psych = res$loadings  # Rotierter Faktorladungsmatrixschätzer
+```
+\normalsize
+
+Zum Vergleich geben wir die Ladungsmatrizen aus beiden Berechnungen auf zwei
+Nachkommastellen gerundet aus.
+
+\scriptsize
+```{r, echo = TRUE, results = 'hide', cache = FALSE}
+rownames(L_hat_M) = items   # Itemnamen ergänzen
+
+round(L_hat_M, 2)
+round(L_hat_psych[,1:2], 2)
+```
+\normalsize
+
+Beide Berechnungen ergeben für den vorliegenden Datensatz dieselben
+gerundeten Ladungen, die @tbl-efa-varimax-ladungen zusammenfasst.
+
+\footnotesize
+```{r, echo = FALSE, results = 'asis', cache = FALSE}
+#| label: tbl-efa-varimax-ladungen
+#| tbl-cap: >-
+#|   Faktorladungen nach Hauptkomponentenschätzung aus der
+#|   Stichprobenkovarianzmatrix und anschließender Varimaxrotation. Eigener Code
+#|   und psych liefern dieselben auf zwei Nachkommastellen gerundeten Werte.
+stopifnot(max(abs(L_hat_M - unclass(L_hat_psych))) < 1e-10)
+item_labels = c("Traurigkeit", "Pessimismus", "Versagensgefühle",
+                "Verlust an Freude", "Schuldgefühle", "Bestrafungsgefühle",
+                "Selbstablehnung", "Selbstkritik", "Suizidgedanken", "Weinen",
+                "Unruhe", "Interessenverlust", "Entschlusslosigkeit",
+                "Wertlosigkeit", "Energieverlust", "Schlaf", "Reizbarkeit",
+                "Appetitveränderung", "Konzentrationsschwierigkeiten",
+                "Ermüdung", "Verlust sexuellen Interesses")
+result_table = data.frame(Item = item_labels,
+                          `Faktor 1` = L_hat_M[,1],
+                          `Faktor 2` = L_hat_M[,2], check.names = FALSE)
+knitr::kable(result_table, format = "pipe", row.names = FALSE,
+             align = c("l", "r", "r"), digits = 2,
+             format.args = list(decimal.mark = ",", nsmall = 2))
+```
+\normalsize

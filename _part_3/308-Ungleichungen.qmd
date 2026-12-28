@@ -1,16 +1,22 @@
 # Ungleichungen {#sec-ungleichungen}
 \normalsize
 
-Das Thema dieses Kapitels sind Ungleichungen, die in der Wahrscheinlichkeitstheorie
-häufig zur Abschätzung von Wahrscheinlichkeiten und Erwartungswerten genutzt werden.
-Wir gliedern die Ungleichungen entsprechend in *Wahrscheinlichkeitsungleichungen*
-(*Markov-Ungleichung* und *Chebychev Ungleichung*, @sec-wahrscheinlichkeitsungleichungen)
-und *Erwartungswertungleichungen* (*Cauchy-Schwarz-Ungleichung*, *Korrelationsungleichung* 
+Das Thema dieses Kapitels sind Ungleichungen, die in der
+Wahrscheinlichkeitstheorie
+häufig zur Abschätzung von Wahrscheinlichkeiten und Erwartungswerten genutzt
+werden.
+Wir gliedern die Ungleichungen entsprechend in
+*Wahrscheinlichkeitsungleichungen*
+(*Markov-Ungleichung* und *Chebyshev-Ungleichung*,
+@sec-wahrscheinlichkeitsungleichungen)
+und *Erwartungswertungleichungen* (*Cauchy-Schwarz-Ungleichung*,
+*Korrelationsungleichung*
 und *Jensensche Ungleichung*, @sec-erwartungswertungleichungen).
 
 ## Wahrscheinlichkeitsungleichungen {#sec-wahrscheinlichkeitsungleichungen}
 
-Die *Markov-Ungleichung* stellt einen Bezug zwischen den Überschreitungswahrscheinlichkeiten 
+Die *Markov-Ungleichung* stellt einen Bezug zwischen den
+Überschreitungswahrscheinlichkeiten
 (vgl. @thm-ueberschreitungswahrscheinlichkeit) und dem Erwartungswert einer 
 *nicht-negativen* Zufallsvariablen, also einer Zufallsvariable, für die 
 $\mathbb{P}(\xi \ge 0 ) = 1$ ist, her. Im Beweis dieser Ungleichung wollen wir 
@@ -26,7 +32,8 @@ alle $x > 0$, dass
 :::
 
 :::{.proof}
-Wir betrachten den Fall einer kontinuierlichen Zufallsvariable $\xi$ mit WDF $p$. 
+Wir betrachten den Fall einer kontinuierlichen Zufallsvariable $\xi$ mit WDF $p$
+.
 Wir halten zunächst fest, dass
 \begin{equation}
 \mathbb{E}(\xi)
@@ -46,7 +53,8 @@ Dabei gilt die erste Ungleichung, weil
 \begin{equation}
 \int_{0}^x s \, p(s)\,ds \ge 0,
 \end{equation}
-und die zweite Ungleichung gilt, weil $x \le \xi$ für $\xi \in [x,\infty[$. Es folgt also, dass
+und die zweite Ungleichung gilt, weil $x \le \xi$ für $\xi \in [x,\infty[$. Es
+folgt also, dass
 \begin{equation}
 \mathbb{E}(\xi) \ge x\, \mathbb{P}(\xi \ge x)
 \Leftrightarrow
@@ -54,7 +62,7 @@ und die zweite Ungleichung gilt, weil $x \le \xi$ für $\xi \in [x,\infty[$. Es 
 \end{equation}
 :::
 
-Gilt beispielweise für eine nichtnegative Zufallsvariable $\xi$, dass 
+Gilt beispielsweise für eine nichtnegative Zufallsvariable $\xi$, dass 
 $\mathbb{E}(\xi) = 1$ ist, dann folgt aus der Markov-Ungleichung, dass 
 \begin{equation}
 \mathbb{P}(\xi \ge 100) \le 0.01.
@@ -65,32 +73,38 @@ $\mathbb{E}(\xi) = 1$ ist, dann folgt aus der Markov-Ungleichung, dass
 
 Als Beispiel für die Markov-Ungleichung betrachten wir den Fall einer 
 Gamma-Zufallsvariable $\xi \sim G(\alpha,\beta)$. Gamma-Zufallsvariablen 
-sind bekanntlich definitionsgemäß nicht-negativ (vgl. @def-gamma-zufallsvariable)
-Für den Erwartungswert einer Gamma-Zufallsvariable gilt $\mathbb{E}(\xi) = \alpha\beta$. 
+sind bekanntlich definitionsgemäß nicht-negativ (vgl.
+@def-gamma-zufallsvariable).
+Für den Erwartungswert einer Gamma-Zufallsvariable gilt
+$\mathbb{E}(\xi) = \alpha\beta$.
 Wir betrachten konkret den Fall $\alpha := 5$ und $\beta := 2$, sodass $\xi$ 
-auch einer $\chi^2$-Zufallsvariable mit Freiheitsgradparameter $n = 10$ entspricht. 
-In @fig-markov-ungleichung A stellen wir die KVF $P$ dieser Zufallsvariable dar, 
+auch einer $\chi^2$ -Zufallsvariable mit Freiheitsgradparameter $n = 10$
+entspricht.
+In @fig-markov-ungleichung A stellen wir die KVF $P$ dieser Zufallsvariable dar,
 in @fig-markov-ungleichung B visualisieren wir die in der Markov-Ungleichung 
-betrachteten Größen $\mathbb{E}(\xi)/x$ und die Überschreitungswahrscheinlichkeit 
-$\mathbb{P}(\xi \ge x) = 1 - P(x)$. Offensichtlich trifft die Markov-Ungleichung zu.
+betrachteten Größen $\mathbb{E}(\xi)/x$ und die
+Überschreitungswahrscheinlichkeit
+$\mathbb{P}(\xi \ge x) = 1 - P(x)$. Offensichtlich trifft die
+Markov-Ungleichung zu.
 :::
 
 ```{r, eval = FALSE, echo = FALSE}
 # Modellformulierung
-x_min   = 0                                                                     # minimum x-value
-x_max   = 10                                                                    # maximum x-value
+x_min   = 0.01                                                                     # minimum x-value
+x_max   = 30                                                                    # maximum x-value
 x_res   = 1e3                                                                   # x space resolution
 x       = seq(x_min,x_max,len = x_res)                                          # x space
 n       = 10                                                                    # df of a chi^2 variable
 shape   = n/2                                                                   # shape parameter
 scale   = 2                                                                     # scale parameters
 E_x     = shape*scale                                                           # expected value
-miq     = cbind(matrix(1 - pgamma(x,shape,scale)),                              # \mathbb{P}(\xi \ge x)
-           matrix(E_x/x))                                                       # \mathbb{E}(\xi)/x
+x_markov = seq(x_min,30,len = x_res)                                            # Markov x space
+miq     = cbind(matrix(1 - pgamma(x_markov, shape = shape, scale = scale)),                              # \mathbb{P}(\xi \ge x)
+           matrix(E_x/x_markov))                                                       # \mathbb{E}(\xi)/x
 
 # Abbildungsparameter
 library(latex2exp)
-pdf(file = "./_figures/308-markov-ungleichung.pdf", width=8, height=4)                                                                 
+cairo_pdf(file = "./_figures/308-markov-ungleichung.pdf", width=8, height=4)                                                                 
 par(                                                                    
 family     = "sans",                                                  
 mfcol      = c(1,2),                                                 
@@ -108,30 +122,32 @@ cex.main   = 1.1)
 # Gamma KVF
 plot(
 x,                                                                         
-pgamma(x,shape, scale),                                                   
+pgamma(x, shape = shape, scale = scale),                                                   
 type         = "l",                                                       
 lwd          =  2,                                                        
 col          = 'Black',                                                    
 ylab         = " ",                                                       
-xlab         = "x",                                                       
+xlab         = "x",
+xlim         = c(0,30),                                                       
 ylim         = c(-.01,1.01),                                              
 main         = "P(x)")   
 mtext(LETTERS[1], adj=0, line=2, cex = 1.5, at = -2)                                              
 
 # Markov-Ungleichung
 matplot(
-x,                                                                        
+x_markov,                                                                        
 miq,                                                                     
 type        = "l",                                                        
 lty         = 1,                                                          
 lwd         =  2,                                                        
 col         = c("black","gray70"),                                         
 ylab        = " ",                                                       
-xlim        = c(0,10),                                                    
+xlim        = c(0,30),
+ xlab       = "x",                                                    
 ylim        = c(-.1,5),                                                   
 main        = "Markov-Ungleichung")                                        
 legend(
-4,                                                                        
+12,                                                                        
 5,                                                                       
 c("1 - P(x)",TeX("$E(\\xi)/x$")),
 cex         = .9,                                                         
@@ -144,176 +160,238 @@ mtext(LETTERS[2], adj=0, line=2, cex = 1.5, at = -2)
 dev.off()
 ```
 
-![Markov-Ungleichung am Beispiel einer Gamma-Zufallsvariable.](./_figures/308-markov-ungleichung){#fig-markov-ungleichung fig-align="center" width=100%}
+![Markov-Ungleichung am Beispiel einer
+Gamma-Zufallsvariable.](./_figures/308-markov-ungleichung){#fig-markov-ungleichung
+fig-align="center" width=100%}
 
-Die Chebychev Ungleichung setzt die Wahrscheinlichkeit dafür, dass eine Zufallsvariable
+Die Chebyshev-Ungleichung setzt die Wahrscheinlichkeit dafür, dass eine
+Zufallsvariable
 Werte weit von ihrem Erwartungswert entfernt annimmt, in Bezug zu ihrer Varianz.
-Wie in @sec-varianzen erläutert, liefert die Chebychev Ungleichung damit eine 
-Begründung dafür, warum die in @def-varianz-und-standardabweichung formulierte Größe 
+Wie in @sec-varianzen erläutert, liefert die Chebyshev-Ungleichung damit eine 
+Begründung dafür, warum die in @def-varianz-und-standardabweichung formulierte
+Größe
 als ein Maß für die Variabilität einer Zufallsvariable verstanden werden kann. 
-Im Beweis der Chebyshev -Ungleichung wird an entscheidender Stelle auf die Markov 
-Ungleichung zurückgegriffen.
+Im Beweis der Chebyshev-Ungleichung wird an entscheidender Stelle auf die
+Markov-Ungleichung zurückgegriffen.
 
 :::{#thm-chebyshev-ungleichung}
-## Chebyshev -Ungleichung
-Es sei $\xi$ eine Zufallsvariable mit Varianz $\mathbb{V}(\xi)$. Dann gilt für alle $x \in \mathbb{R}$
+## Chebyshev-Ungleichung
+Es sei $\xi$ eine Zufallsvariable mit endlicher Varianz $\mathbb{V}(\xi)$. Dann
+gilt für alle $x > 0$
 \begin{equation}
 \mathbb{P}(|\xi - \mathbb{E}(\xi)| \ge x) \le \frac{\mathbb{V}(\xi)}{x^2}.
 \end{equation}
 :::
 
 :::{.proof}
-Wir halten zunächst fest, dass für $a,b \in \mathbb{R}$ gilt, dass aus $a^2 \ge b^2$
-folgt, dass $|a| \ge b$. Dazu betrachten wir die folgenden vier möglichen Fälle.
-
-(1) $a^2 \ge b^2$ für $a \ge 0$ und $b \ge 0$. Dann gilt
-\begin{equation}
-a^2 \ge b^2 \Rightarrow \sqrt{a^2} \ge \sqrt{b^2} \Rightarrow a \ge b \Rightarrow |a| \ge b.
-\end{equation}
-(2) $a^2 \ge b^2$ für $a < 0$ und $b \ge 0$. Dann gilt
-\begin{equation}
-a^2 \ge b^2 \Rightarrow \sqrt{a^2} \ge \sqrt{b^2} \Rightarrow -a \ge b \Rightarrow |a| \ge b.
-\end{equation}
-(3) $a^2 \ge b^2$ für $a \ge 0$ und $b < 0$. Dann gilt
-\begin{equation}
-a^2 \ge b^2 \Rightarrow \sqrt{a^2} \ge \sqrt{b^2} \Rightarrow a \ge -b \ge b \Rightarrow |a| \ge b.
-\end{equation}
-(4) $a^2 \ge b^2$ für $a < 0$ und $b < 0$. Dann gilt
-\begin{equation}
-a^2 \ge b^2 \Rightarrow \sqrt{a^2} \ge \sqrt{b^2} \Rightarrow -a \ge -b > b \Rightarrow |a| \ge b.
-\end{equation}
-Als Nächstes definieren wir $\upsilon := (\xi - \mathbb{E}(\xi))^2$. Dann gilt offenbar
-$\upsilon \ge 0$ und es folgt aus der Markov-Ungleichung
+Es sei  $\zeta := (\xi - \mathbb{E}(\xi))^2$. Dann gilt mit Markov-Ungleichung
 \begin{align}
 \begin{split}
-\mathbb{P}\left(\upsilon \ge x^2\right)
-& \le \frac{\mathbb{E}(\upsilon)}{x^2} \\
+\mathbb{P}\left(\zeta \ge x^2\right)
+\le \frac{\mathbb{E}(\zeta)}{x^2}
 \Leftrightarrow
 \mathbb{P}\left((\xi - \mathbb{E}(\xi))^2 \ge x^2 \right)
-& \le \frac{\mathbb{E}\left((\xi - \mathbb{E}(\xi))^2 \right)}{x^2} \\
+\le \frac{\mathbb{E}\left((\xi - \mathbb{E}(\xi))^2 \right)}{x^2}
 \Leftrightarrow
 \mathbb{P}(|\xi - \mathbb{E}(\xi)| \ge x)
-& \le \frac{\mathbb{V}(\xi)}{x^2}.
+\le \frac{\mathbb{V}(\xi)}{x^2},
 \end{split}
 \end{align}
+wobei die zweite Äquivalenz durch Negation der im Beweis zu
+[Theorem 1.2 (Quadrate positiver Zahlen)](https://github.com/dirk-ostwald/Mathematische-Grundlagen-26-27/blob/main/Vorlesungsskript/_book/Mathematische-Grundlagen-2027.pdf)
+gezeigten Äquivalenz mit $a:=|\xi-\mathbb{E}(\xi)|>0$ und $b:=x>0$ folgt.
+Für $a=0$ sind beide Ereignisse leer.
 :::
+
+Bemerkungen
+
+* Die Chebyshev-Ungleichung setzt Abweichungen vom Erwartungswert in Bezug zur
+  Varianz.
+* Die Ungleichung begründet die Interpretation der Varianz als Streuungsmaß.
+* Die Schranke gilt unabhängig von der genauen Form der Verteilung.
+* Für $0<\mathbb{V}(\xi) < \infty$ gelten beispielsweise
+\begin{equation}
+\mathbb{P}\left(|\xi - \mathbb{E}(\xi)| \ge 2\sqrt{\mathbb{V}(\xi)}\right) 
+\le 
+\frac{\mathbb{V}(\xi)}{\left(2\sqrt{\mathbb{V}(\xi)}\right)^2} 
+= \frac{1}{4} 
+\end{equation}
+\begin{equation}
+\mathbb{P}\left(|\xi - \mathbb{E}(\xi)| \ge 3\sqrt{\mathbb{V}(\xi)}\right) 
+\le \frac{\mathbb{V}(\xi)}{\left(3\sqrt{\mathbb{V}(\xi)}\right)^2} 
+= \frac{1}{9} 
+\end{equation}
+* Abweichungen von mindestens zwei Standardabweichungen haben höchstens
+  Wahrscheinlichkeit $1/4$.
+* Abweichungen von mindestens drei Standardabweichungen haben höchstens
+  Wahrscheinlichkeit $1/9$.
 
 ## Erwartungswertungleichungen {#sec-erwartungswertungleichungen}
 
 Die Cauchy-Schwarz-Ungleichung ist eine zentrale Ungleichung der modernen
 Mathematik, die in verschiedenen mathematischen Bereichen wie der Analysis, der
-Vektorraumtheorie und eben auch der Wahrscheinlichkeitstheorie zur Anwendung kommt
+Vektorraumtheorie und eben auch der Wahrscheinlichkeitstheorie zur Anwendung
+kommt
 (vgl. @steele2006). In Bezug auf Erwartungswerte von Zufallsvariablen hat sie 
 die folgende Form.
 
 :::{#thm-cauchy-schwarz-ungleichung}
 ## Cauchy-Schwarz-Ungleichung
-$\xi$ und $\upsilon$ seien zwei Zufallsvariablen und $\mathbb{E}(\xi\upsilon)$ sei endlich.
+$\xi_1$ und $\xi_2$ seien zwei Zufallsvariablen mit
+$\mathbb{E}(\xi_1^2),\mathbb{E}(\xi_2^2)<\infty$.
 Dann gilt
 \begin{equation}
-\mathbb{E}(\xi\upsilon)^2 \le \mathbb{E}\left(\xi^2\right)\mathbb{E}\left(\upsilon^2 \right).
-\end{equation}
-:::
-
-Für einen Beweis verweisen wir auf den Beweis von Theorem 4.6.2 in @degroot2012.
-Analog zu @thm-cauchy-schwarz-ungleichung gilt zum Beispiel für Vektoren $x,y \in \mathbb{R}^n$, dass 
-\begin{equation}
-\langle x,y \rangle^2 \le \langle x,x \rangle \langle x,y \rangle.
-\end{equation}
-
-Im Kontext der probabilistischen Datenanalyse ist die Anwendung der Cauchy-Schwarz 
-Ungleichung vor allem im Beweis der sogenannten *Korrelationsungleichung* von Relevanz.
-
-:::{#thm-korrelationsungleichung}
-## Korrelationsungleichung
-$\xi$ und $\upsilon$ seien Zufallsvariablen mit $\mathbb{V}(\xi) > 0$ und $\mathbb{V}(\upsilon) > 0$. Dann gelten
-\begin{equation}
-\frac{\mathbb{C}(\xi,\upsilon)^2}{\mathbb{V}(\xi)\mathbb{V}(\upsilon)} \le 1
-\mbox{ und }
--1 \le \rho(\xi,\upsilon) \le 1.
+\mathbb{E}(\xi_1\xi_2)^2 \le \mathbb{E}\left(\xi_1^2\right)\mathbb{E}\left(\xi_2^2 \right).
 \end{equation}
 :::
 
 :::{.proof}
-Mit der Cauchy-Schwarz-Ungleichung für zwei Zufallsvariablen $\alpha$ und $\beta$ gilt, dass
+Es sei $\mathbb{E}(\xi_2^2)>0$. Weil Quadrate nichtnegativ sind, folgt
+\begin{equation}
+\begin{aligned}
+0
+&\le \mathbb{E}\left(\left(\xi_1-
+\frac{\mathbb{E}(\xi_1\xi_2)}{\mathbb{E}(\xi_2^2)}\xi_2\right)^2\right)
+\\
+&= \mathbb{E}(\xi_1^2)
+-2\frac{\mathbb{E}(\xi_1\xi_2)}{\mathbb{E}(\xi_2^2)}\mathbb{E}(\xi_1\xi_2)
++\frac{\mathbb{E}(\xi_1\xi_2)^2}{\mathbb{E}(\xi_2^2)^2}\mathbb{E}(\xi_2^2)
+\\
+&= \mathbb{E}(\xi_1^2)
+-2\frac{\mathbb{E}(\xi_1\xi_2)^2}{\mathbb{E}(\xi_2^2)}
++\frac{\mathbb{E}(\xi_1\xi_2)^2}{\mathbb{E}(\xi_2^2)}
+\\
+&= \mathbb{E}(\xi_1^2)
+-\frac{\mathbb{E}(\xi_1\xi_2)^2}{\mathbb{E}(\xi_2^2)},
+\end{aligned}
+\end{equation}
+und damit mit $\mathbb{E}(\xi_2^2)>0$
+\begin{equation}
+\frac{\mathbb{E}(\xi_1\xi_2)^2}{\mathbb{E}(\xi_2^2)}
+\le \mathbb{E}(\xi_1^2)
+\Leftrightarrow
+\mathbb{E}(\xi_1\xi_2)^2
+\le \mathbb{E}(\xi_1^2)\,\mathbb{E}(\xi_2^2).
+\end{equation}
+Falls $\mathbb{E}(\xi_2^2)=0$, gilt $\xi_2=0$ mit Wahrscheinlichkeit $1$,
+denn $\xi_2^2$ ist nichtnegativ und für jedes $\varepsilon>0$ liefert die
+Markov-Ungleichung
+\begin{equation}
+\mathbb{P}(|\xi_2|\ge\varepsilon)
+=\mathbb{P}(\xi_2^2\ge\varepsilon^2)
+\le \frac{\mathbb{E}(\xi_2^2)}{\varepsilon^2}=0.
+\end{equation}
+Damit sind beide Seiten der Cauchy-Schwarz-Ungleichung gleich $0$.
+
+:::
+
+Im Kontext der probabilistischen Datenanalyse ist die Anwendung der
+Cauchy-Schwarz-Ungleichung vor allem im Beweis der sogenannten *Korrelationsungleichung* von
+Relevanz.
+
+:::{#thm-korrelationsungleichung}
+## Korrelationsungleichung
+$\xi_1$ und $\xi_2$ seien Zufallsvariablen mit positiven, endlichen Varianzen.
+Dann gelten
+\begin{equation}
+\frac{\mathbb{C}(\xi_1,\xi_2)^2}{\mathbb{V}(\xi_1)\mathbb{V}(\xi_2)} \le 1
+\mbox{ und }
+-1 \le \rho(\xi_1,\xi_2) \le 1.
+\end{equation}
+:::
+
+:::{.proof}
+Mit der Cauchy-Schwarz-Ungleichung für zwei Zufallsvariablen $\alpha$ und
+$\beta$ gilt, dass
 \begin{equation}
 \mathbb{E}(\alpha\beta)^2 \le \mathbb{E}\left(\alpha^2\right)\mathbb{E}\left(\beta^2\right).
 \end{equation}
-Wir definieren nun $\alpha := \xi -\mathbb{E}(\xi)$ und $\beta := \upsilon - \mathbb{E}(\upsilon)$.
+Wir definieren nun $\alpha := \xi_1 -\mathbb{E}(\xi_1)$ und
+$\beta := \xi_2 - \mathbb{E}(\xi_2)$.
 Dann besagt die Cauchy-Schwarz-Ungleichung gerade, dass
 \begin{equation}
-\mathbb{E}\left((\xi -\mathbb{E}(\xi))(\upsilon-\mathbb{E}(\upsilon))\right)^2
-\le  \mathbb{E}\left((\xi -\mathbb{E}(\xi))^2 \right) \mathbb{E}\left((\upsilon-\mathbb{E}(\upsilon))^2 \right).
+\mathbb{E}\left((\xi_1 -\mathbb{E}(\xi_1))(\xi_2-\mathbb{E}(\xi_2))\right)^2
+\le  \mathbb{E}\left((\xi_1 -\mathbb{E}(\xi_1))^2 \right) \mathbb{E}\left((\xi_2-\mathbb{E}(\xi_2))^2 \right).
 \end{equation}
 Also gilt
 \begin{align}
 \begin{split}
-\mathbb{C}(\xi,\upsilon)^2
-\le \mathbb{V}(\xi)\mathbb{V}(\upsilon)
-\Leftrightarrow \frac{\mathbb{C}(\xi,\upsilon)^2}{\mathbb{V}(\xi)\mathbb{V}(\upsilon)}
+\mathbb{C}(\xi_1,\xi_2)^2
+\le \mathbb{V}(\xi_1)\mathbb{V}(\xi_2)
+\Leftrightarrow \frac{\mathbb{C}(\xi_1,\xi_2)^2}{\mathbb{V}(\xi_1)\mathbb{V}(\xi_2)}
 \le 1.
 \end{split}
 \end{align}
 Weiterhin folgt aus der Definition der Korrelation dann sofort, dass auch
 \begin{equation}
-\rho(\xi,\upsilon)^2 \le 1.
+\rho(\xi_1,\xi_2)^2 \le 1.
 \end{equation}
 Dann gilt aber auch
 \begin{equation}
-|\rho(\xi,\upsilon)| \le 1 \Leftrightarrow -1 \le \rho(\xi,\upsilon) \le 1,
+|\rho(\xi_1,\xi_2)| \le 1 \Leftrightarrow -1 \le \rho(\xi_1,\xi_2) \le 1,
 \end{equation}
 denn
 \begin{equation}
-\rho(\xi,\upsilon)^2 \le 1 \Rightarrow \sqrt{\rho(\xi,\upsilon)^2} \le \sqrt{1}
-\Rightarrow \quad\rho(\xi,\upsilon)  \le 1 \Rightarrow |\rho(\xi,\upsilon)| \le 1 \mbox{ für } \rho(\xi,\upsilon) \ge 0
+\rho(\xi_1,\xi_2)^2 \le 1 \Rightarrow \sqrt{\rho(\xi_1,\xi_2)^2} \le \sqrt{1}
+\Rightarrow \quad\rho(\xi_1,\xi_2)  \le 1 \Rightarrow |\rho(\xi_1,\xi_2)| \le 1 \mbox{ für } \rho(\xi_1,\xi_2) \ge 0
 \end{equation}
 und 
 \begin{equation}
-\rho(\xi,\upsilon)^2 \le 1 \Rightarrow \sqrt{\rho(\xi,\upsilon)^2} \le \sqrt{1}
-\Rightarrow  -\rho(\xi,\upsilon) \le 1 \Rightarrow |\rho(\xi,\upsilon)| \le 1 \mbox{ für } \rho(\xi,\upsilon) < 0.
+\rho(\xi_1,\xi_2)^2 \le 1 \Rightarrow \sqrt{\rho(\xi_1,\xi_2)^2} \le \sqrt{1}
+\Rightarrow  -\rho(\xi_1,\xi_2) \le 1 \Rightarrow |\rho(\xi_1,\xi_2)| \le 1 \mbox{ für } \rho(\xi_1,\xi_2) < 0.
 \end{equation}
 :::
 
-Die Korrelationsungleichung wird manchmal auch als *Kovarianzungleichung* bezeichnet.
-Insbesondere besagt sie, dass die Korrelation von Zufallsvariablen normalisiert ist,
+Die Korrelationsungleichung wird manchmal auch als *Kovarianzungleichung*
+bezeichnet.
+Insbesondere besagt sie, dass die Korrelation von Zufallsvariablen normalisiert
+ist,
 also immer Werte zwischen -1 und 1 inklusive annimmt (vgl. @sec-kovarianzen).
 
-Die *Jensensche Ungleichung* schließlich liefert Abschätzungen für den Erwartungswert
-einer durch eine konvexe oder konkave Funktion transformierte Zufallsvariable. 
-Sie kommt in der Betrachtung von Parameterschätzereigenschaften (vgl. @sec-parameterschaetzung) 
-und insbesondere als Grundlage der variationalen Bayesianischen Inferenz zum Einsatz.
-Wir erinnern daran, dass sich eine konvexe Funktion $g$ dadurch auszeichnet, dass
-der Funktionsgraf von $g$ über einem Intervall $[x_1,x_2]$ immer unter der 
+Die *Jensensche Ungleichung* schließlich liefert Abschätzungen für den
+Erwartungswert
+einer durch eine konvexe oder konkave Funktion transformierten Zufallsvariable. 
+Sie kommt in der Betrachtung von Parameterschätzereigenschaften (vgl.
+@sec-parameterschaetzung)
+und insbesondere als Grundlage der variationalen Bayesianischen Inferenz zum
+Einsatz.
+Wir erinnern daran, dass sich eine konvexe Funktion $g$ dadurch auszeichnet,
+dass
+der Funktionsgraf von $g$ über einem Intervall $[x_1,x_2]$ auf oder unter der 
 verbindenden Geraden zwischen den Funktionswerten $g(x_1)$ und $g(x_2)$ liegt, 
-wohingegehn bei einer konkaven Funktion $g$ dieser immer über der verbindenden 
-Geraden zwischen den Funktionswerten $g(x_1)$ zu $g(x_2)$ liegt. Wir visualisieren
+wohingegen bei einer konkaven Funktion $g$ dieser auf oder über der verbindenden
+Geraden zwischen den Funktionswerten $g(x_1)$ und $g(x_2)$ liegt. Wir
+visualisieren
 dies für eine konvexe Funktion in @fig-konvexe-funktion.
 
 :::{#thm-jensensche-ungleichung}
 ## Jensensche Ungleichung
-$\xi$ sei eine Zufallsvariable und $g : \mathbb{R} \to \mathbb{R}$ eine konvexe Funktion, d.h.
+$I \subseteq \mathbb{R}$ sei ein offenes Intervall und $\xi$ eine
+Zufallsvariable mit $\mathbb{P}(\xi \in I)=1$ und $\mathbb{E}(|\xi|)<\infty$.
+Für die betrachtete differenzierbare Funktion $g : I \to \mathbb{R}$ gelte
+$\mathbb{E}(|g(\xi)|)<\infty$. Sei $g$ konvex, d.h.
 \begin{equation}
 g(\lambda x_1 + (1-\lambda)x_2) \le \lambda g(x_1) + (1-\lambda)g(x_2)
 \end{equation}
-für alle $x_1,x_2 \in \mathbb{R}, \lambda \in [0,1]$. Dann gilt
+für alle $x_1,x_2 \in I, \lambda \in [0,1]$. Dann gilt
 \begin{equation}
 \mathbb{E}(g(\xi)) \ge g(\mathbb{E}(\xi)).
 \end{equation}
-Analog sei $g : \mathbb{R} \to \mathbb{R}$ eine konkave Funktion, d.h.
+Analog sei $g : I \to \mathbb{R}$ eine konkave Funktion, d.h.
 \begin{equation}
 g(\lambda x_1 + (1-\lambda)x_2) \ge \lambda g(x_1) + (1-\lambda)g(x_2)
 \end{equation}
-für alle $x_1,x_2 \in \mathbb{R}, \lambda \in [0,1]$. Dann gilt
+für alle $x_1,x_2 \in I, \lambda \in [0,1]$. Dann gilt
 \begin{equation}
 \mathbb{E}(g(\xi)) \le g(\mathbb{E}(\xi)).
 \end{equation}
 :::
 
 :::{.proof}
-Es sei $g$ eine konvexe Funktion. Dann gilt für die Tangente $t$ von $g$ in 
-$x_0 \in \mathbb{R}$ für alle $x \in \mathbb{R}$, dass
+Es sei $g$ konvex und differenzierbar. Dann gilt für die Tangente $t$ in
+$x_0 \in I$ für alle $x \in I$, dass
 \begin{equation}
-g(x) \ge t(x) := g(x_0) + g'(x_0)(x - x_0)
+g(x) \ge t(x) := g(x_0) + g'(x_0)(x - x_0).
 \end{equation}
 Wir setzen nun $x := \xi$ und $x_0 := \mathbb{E}(\xi)$. Dann gilt mit obiger 
 Ungleichung, dass
@@ -333,7 +411,7 @@ Erwartungswertbildung ergibt dann
 \end{split}
 \end{align}
 Sei nun $g$ eine konkave Funktion. Dann ist $-g$ eine konvexe Funktion. 
-Mit der Jensenschen Ungleichung für konvexe Funktionen folgt dann die Jensensche 
+Mit der Jensenschen Ungleichung für konvexe Funktionen folgt dann die Jensensche
 Ungleichung für konkave Funktionen aus
 \begin{align}
 \begin{split}
@@ -347,10 +425,13 @@ Ungleichung für konkave Funktionen aus
 :::
 
 Im Kontext der variationalen Bayesianischen Inferenz ist grundlegend, dass der
-Logarithmus ist eine konkave Funktion ist und damit für eine beliebige Zufallsvariable $\xi$ gilt, dass
+Logarithmus auf $]0,\infty[$ konkav ist. Mit $\mathbb{P}(\xi>0) = 1$,
+$\mathbb{E}(\xi)<\infty$ und $\mathbb{E}(|\ln\xi|)<\infty$ gilt dann
 \begin{equation}
 \mathbb{E}(\ln \xi) \le \ln \mathbb{E}(\xi).
 \end{equation}
+Dies ist die Grundlage einer Theorie zur Gehirnfunktion
+(vgl. @feynman1955, @friston2026a).
 
 ```{r, eval = FALSE, echo = FALSE}
 # figure setup
@@ -434,14 +515,17 @@ y.intersp   = 1.5,
 box.col     = "white")
 dev.off()
 ```
-![Darstellung der konvexen Funktion $g(x) := x^2$ mit $x_1 := -\sqrt{1.5}, x_2 := \sqrt{3.5}, \lambda \in [0,1]$ und $x_0 := 1$.](./_figures/308-konvexe-funktion){#fig-konvexe-funktion fig-align="center" width=80%}
+![Darstellung der konvexen Funktion $g(x) := x^2$ mit
+$x_1 := -\sqrt{1.5}, x_2 := \sqrt{3.5}, \lambda \in [0,1]$ und $x_0 := 1$
+.](./_figures/308-konvexe-funktion){#fig-konvexe-funktion fig-align="center"
+width=80%}
 
 ## Selbstkontrollfragen {.unnumbered .unlisted}
 \footnotesize
 
 1. Geben Sie die Markov-Ungleichung wieder.
-1. Geben Sie die Chebyshev -Ungleichung wieder.
-1. Geben Sie die Cauchy-Schwarz-Ungleichung wieder
+1. Geben Sie die Chebyshev-Ungleichung wieder.
+1. Geben Sie die Cauchy-Schwarz-Ungleichung wieder.
 1. Geben Sie die Korrelationsungleichung wieder.
 
 ## Lösungen {.unnumbered .unlisted}

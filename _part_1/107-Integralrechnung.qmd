@@ -265,9 +265,9 @@ R(f,Z,\xi) := \sum_{i = 1}^n f(\xi_i)\Delta x_i
 $\xi$*.
 :::
 
-$|x|$ bezeichnet den *Betrag* von $x \in \mathbb{R}$. Die Obersumme
-verwendet auf jedem Teilintervall das Supremum von $f$, die Untersumme das
-Infimum. Bei stetigem $f$ sind dies Maximum und Minimum auf dem Teilintervall.
+$|x|$ bezeichnet den *Betrag* von $x \in \mathbb{R}$.
+Grob gesprochen nutzt die Obersumme auf jedem
+Teilintervall das Maximum von $f$, die Untersumme das Minimum.
 In @fig-riemannsche-summen bilden die dunkelgrauen Rechtecke die Untersumme.
 Zusammen mit den hellgrauen Ergänzungen bilden sie die Obersumme. Für
 Riemann-integrierbares $f$ geht die Differenz zwischen Ober- und Untersumme
@@ -379,7 +379,7 @@ gelten folgende Rechenregeln:
 \end{equation}
 (Orientierung) Man setzt
 \begin{equation}
-\int_a^a f(x)\,dx := 0 \mbox{ und } \int_b^a f(x)\,dx := -\int_a^b f(x)\,dx.
+\int_b^a f(x)\,dx := -\int_a^b f(x)\,dx.
 \end{equation}
 (Integrationsvariable) Es gilt
 \begin{equation}
@@ -394,93 +394,81 @@ beiden Flächen ergeben zusammen die Fläche unter der Summenfunktion.
 ungewichteten Funktionen $f$ und $g$ sind gestrichelt eingezeichnet.
 
 ```{r, echo = F, eval = F}
-library(latex2exp)
-pdf(
-file        = "./_figures/107-linearitaet.pdf",
-width       = 10,
-height      = 3.8)
-par(
-mfrow       = c(1,3),
-mar         = c(1,1,2,1),
-family      = "sans",
-las         = 1,
-font.main   = 1)
+library(latex2exp)                                                              # integral figure layout and geometry
+pdf(                                                                            # integral figure layout and geometry
+file        = "./_figures/107-linearitaet.pdf",  # integral figure layout and geometry
+width       = 12,                                                               # integral figure layout and geometry
+height      = 4.2)                                                              # integral figure layout and geometry
+par(                                                                            # integral figure layout and geometry
+mfrow       = c(1,3),                                                           # integral figure layout and geometry
+mar         = c(0.3,1,4.0,1),                                                   # integral figure layout and geometry
+family      = "sans",                                                           # integral figure layout and geometry
+las         = 1,                                                                # integral figure layout and geometry
+font.main   = 1)                                                                # integral figure layout and geometry
 
-# Gewichtete Funktionen auf demselben Intervall
-x           = seq(0,4,length.out = 1000)
-fx          = 5*dnorm(x,0.5) + 1
-gx          = 0.4 + x/4
-c1          = 1.3
-c2          = 1.2
-cf          = c1*fx
-cg          = c2*gx
-val         = cbind(cf,cg,cf + cg)
-ttl         = c("$c_1f(x)$","$c_2g(x)$","$c_1f(x) + c_2g(x)$")
+x           = seq(0,4,length.out = 1000)                                        # integral figure layout and geometry
+fx          = 5*dnorm(x,0.5) + 1                                                # integral figure layout and geometry
+gx          = 0.4 + x/4                                                         # integral figure layout and geometry
+c1          = 1.3                                                               # integral figure layout and geometry
+c2          = 1.2                                                               # integral figure layout and geometry
+cf          = c1*fx                                                             # integral figure layout and geometry
+cg          = c2*gx                                                             # integral figure layout and geometry
+val         = cbind(cf,cg,cf + cg)                                              # integral figure layout and geometry
+ttl         = c("$c_1\\int_a^b f(x)\\, dx$",                                    # integral subplot titles
+"$c_2\\int_a^b g(x)\\, dx$",                                                    # integral figure layout and geometry
+"$c_1\\int_a^b f(x)\\, dx + c_2\\int_a^b g(x)\\, dx$")                          # integral figure layout and geometry
 
-# Einzelne Flächen und ihre Summe bei gleicher Achsenskalierung
-for (idx in 1:3) {
-    plot(
-    x,
-    val[,idx],
-    type    = "n",
-    xlim    = c(-0.3,4.3),
-    ylim    = c(-0.9,5),
-    axes    = FALSE,
-    xlab    = "",
-    ylab    = "",
-    main    = TeX(ttl[idx]))
-    if (idx == 1) {
-        polygon(
-        c(x,rev(x)),
-        c(cf,rep(0,length(x))),
-        col    = "gray80")
-    }
-    if (idx == 2) {
-        polygon(
-        c(x,rev(x)),
-        c(cg,rep(0,length(x))),
-        col    = "gray95")
-    }
-    if (idx == 3) {
-        polygon(
-        c(x,rev(x)),
-        c(cf,rep(0,length(x))),
-        col    = "gray80")
-        polygon(
-        c(x,rev(x)),
-        c(cf + cg,rev(cf)),
-        col    = "gray95")
-        lines(x,cf,lty = 2)
-    }
+for (idx in 1:3) {                                                              # draw the three integral panels
+    plot(                                                                       # integral figure layout and geometry
+    x,                                                                          # integral figure layout and geometry
+    val[,idx],                                                                  # integral figure layout and geometry
+    type    = "n",                                                              # integral figure layout and geometry
+    xlim    = c(-0.3,4.3),                                                      # integral figure layout and geometry
+    ylim    = c(-0.4,5),                                                        # integral figure layout and geometry
+    axes    = FALSE,                                                            # integral figure layout and geometry
+    xlab    = "",                                                               # integral figure layout and geometry
+    ylab    = "",                                                               # integral figure layout and geometry
+    main    = TeX(ttl[idx]), cex.main = 1.15)                                   # integral figure layout and geometry
+    if (idx == 1) {                                                             # panel-specific elements
+        polygon(                                                                # shaded integral region
+        c(x,rev(x)),                                                            # integral figure layout and geometry
+        c(cf,rep(0,length(x))),                                                 # integral figure layout and geometry
+        col = "gray80")                                                         # integral figure layout and geometry
+    }                                                                           # integral figure layout and geometry
+    if (idx == 2) {                                                             # panel-specific elements
+        polygon(                                                                # shaded integral region
+        c(x,rev(x)),                                                            # integral figure layout and geometry
+        c(cg,rep(0,length(x))),                                                 # integral figure layout and geometry
+        col = "gray95")                                                         # integral figure layout and geometry
+    }                                                                           # integral figure layout and geometry
+    if (idx == 3) {                                                             # panel-specific elements
+        polygon(                                                                # shaded integral region
+        c(x,rev(x)),                                                            # integral figure layout and geometry
+        c(cf,rep(0,length(x))),                                                 # integral figure layout and geometry
+        col = "gray80")                                                         # integral figure layout and geometry
+        polygon(                                                                # shaded integral region
+        c(x,rev(x)),                                                            # integral figure layout and geometry
+        c(cf + cg,rev(cf)),                                                     # integral figure layout and geometry
+        col = "gray95")                                                         # integral figure layout and geometry
+        lines(x,cf,lty = 2)                                                     # function curve
+    }                                                                           # integral figure layout and geometry
 
-    if (idx == 1) {
-        lines(x,fx,lty = 2,lwd = 1.5)
-        text(1.3,1.95,TeX("$f(x)$"),cex = 1.1)
-    }
-    if (idx == 2) {
-        lines(x,gx,lty = 2,lwd = 1.5)
-        text(3,0.85,TeX("$g(x)$"),cex = 1.1)
-    }
-    lines(x,val[,idx],lwd = 1.5)
-    segments(-0.1,0,4.15,0)
-    segments(-0.1,0,-0.1,4.8)
-    text(0,-0.2,TeX("$a$"),cex = 1.2)
-    text(4,-0.2,TeX("$b$"),cex = 1.2)
-    if (idx == 1) {
-        text(2,0.4,TeX("$A$"),cex = 1.3)
-        text(2,-0.65,TeX("$A = c_1\\int_a^b f(x)\\,dx$"),cex = 0.95)
-    }
-    if (idx == 2) {
-        text(2,0.3,TeX("$B$"),cex = 1.3)
-        text(2,-0.65,TeX("$B = c_2\\int_a^b g(x)\\,dx$"),cex = 0.95)
-    }
-    if (idx == 3) {
-        text(2,0.4,TeX("$A$"),cex = 1.3)
-        text(2,2.7,TeX("$B$"),cex = 1.3)
-        text(2,-0.65,TeX("$A + B$"),cex = 1.1)
-    }
-}
-dev.off()
+    if (idx == 1) {                                                             # panel-specific elements
+        lines(x,fx,lty = 2,lwd = 1.5)                                           # function curve
+        text(1.3,1.95,TeX("$f(x)$"),cex = 1.1)                                  # mathematical label
+    }                                                                           # integral figure layout and geometry
+    if (idx == 2) {                                                             # panel-specific elements
+        lines(x,gx,lty = 2,lwd = 1.5)                                           # function curve
+        text(3,0.85,TeX("$g(x)$"),cex = 1.1)                                    # mathematical label
+    }                                                                           # integral figure layout and geometry
+    lines(x,val[,idx],lwd = 1.5)                                                # function curve
+    segments(-0.1,0,4.15,0)                                                     # coordinate axis
+    segments(-0.1,0,-0.1,4.8)                                                   # coordinate axis
+    text(0,-0.2,TeX("$a$"),cex = 1.2)                                           # mathematical label
+    text(4,-0.2,TeX("$b$"),cex = 1.2)                                           # mathematical label
+}                                                                               # integral figure layout and geometry
+dev.off()                                                                       # close vector output
+
 ```
 
 ![Linearität bestimmter Integrale][img107-3]{
@@ -509,60 +497,62 @@ Die Orientierungskonvention ist mit der Additivität verträglich:
 \int_a^b f(x)\,dx + \int_b^a f(x)\,dx = 0 = \int_a^a f(x)\,dx.
 \end{equation}
 
-```{r echo = F, eval = F}
-dev.new()
-pdf(
-file        = file.path("./_figures/107-additivität-bestimmter-integrale.pdf"),
-width       = 6,
-height      = 4)
-library(latex2exp)
-par(
-family      = "sans",
-pty         = "m",
-bty         = "l",
-lwd         = 1,
-las         = 1,
-mgp         = c(2,1,0),
-xaxs        = "i",
-yaxs        = "i",
-font.main   = 1,
-cex         = 1,
-cex.main    = 1)
-
-# f(x) = x und \int_0^1 f(x)\,dx
-x           = seq(0,2.5,length=1e4)
-fx          = 5*dnorm(x,0.5) + 1
-a           = 0
-c           = 1
-b           = 2.5
-ai          = min(which(x >= a))
-ci          = max(which(x  < c))
-bi          = max(which(x  < b))
-plot(x,
-     fx,
-     type = "l",
-     ylab = " ",
-     main = TeX("$\\int_{a}^{b} f(x)\\, dx = \\int_{a}^{c} f(x)\\, dx + \\int_{c}^{b} f(x)\\, dx $"),
-     xlim = c(-.5,3),
-     xaxt = 'n',
-     yaxt = 'n',
-     xlab = '')
-
-polygon(c(x[c(ai, ai:ci, ci)]),
-        c(0, fx[ai:ci], 0),
-        col = "gray80")
-
-polygon(c(x[c(ci, ci:bi, bi)]),
-        c(0, fx[ci:bi], 0),
-        col = "gray90")
-
-text(0  ,1.1, TeX("$a$") , xpd= T, cex = 1.2)
-text(1  ,1.1, TeX("$c$") , xpd= T, cex = 1.2)
-text(2.5,1.1, TeX("$b$") , xpd= T, cex = 1.2)
-
-text(0.5  , 1.6, TeX("$\\int_{a}^{c} f(x)\\, dx$") , xpd= T, cex = 1)
-text(1.5  , 1.6, TeX("$\\int_{c}^{b} f(x)\\, dx$") , xpd= T, cex = 1)
-dev.off()
+```{r, echo = F, eval = F}
+pdf(                                                                            # vector output
+file   = './_figures/107-additivität-bestimmter-integrale.pdf',                 # filename
+width  = 6,                                                                     # width
+height = 4)                                                                     # height
+library(latex2exp)                                                              # mathematical labels
+par(                                                                            # compact layout
+family = 'sans',                                                                # font family
+mar    = c(0.2, 0.2, 2.7, 0.2),                                                 # compact outer margins
+bty    = 'n',                                                                   # explicit axes
+lwd    = 1,                                                                     # uniform line width
+xaxs   = 'i',                                                                   # exact horizontal bounds
+yaxs   = 'i')                                                                   # exact vertical bounds
+a      = 0                                                                      # left bound
+c      = 1                                                                      # partition point
+b      = 2.5                                                                    # right bound
+x      = seq(a, b, length.out = 10001)                                          # curve coordinates
+fx     = 5 * dnorm(x, 0.5) + 1                                                  # integrand
+xa     = seq(a, c, length.out = 4001)                                           # first interval
+xb     = seq(c, b, length.out = 6001)                                           # second interval
+plot(                                                                           # initialize plot
+x,                                                                              # horizontal coordinates
+fx,                                                                             # vertical coordinates
+type   = 'n',                                                                   # fills drawn before lines
+xlim   = c(-0.15, 2.65),                                                        # compact horizontal range
+ylim   = c(-0.35, 3.15),                                                        # zero baseline included
+axes   = FALSE,                                                                 # explicit axes
+xlab   = '',                                                                    # separate labels
+ylab   = '')                                                                    # no vertical label
+ttl    = paste0('$\\int_{a}^{b} f(x)\\, dx = ',                                 # total integral
+'\\int_{a}^{c} f(x)\\, dx + \\int_{c}^{b} f(x)\\, dx$')                         # partition
+title(main = TeX(ttl), line = 0.7, font.main = 1)                               # additivity title
+polygon(                                                                        # first integration region
+c(a, xa, c),                                                                    # horizontal coordinates
+c(0, 5 * dnorm(xa, 0.5) + 1, 0),                                                # vertical coordinates
+col    = 'gray80',                                                              # first fill
+border = NA)                                                                    # avoid baseline overlap
+polygon(                                                                        # second integration region
+c(c, xb, b),                                                                    # horizontal coordinates
+c(0, 5 * dnorm(xb, 0.5) + 1, 0),                                                # vertical coordinates
+col    = 'gray90',                                                              # second fill
+border = NA)                                                                    # avoid baseline overlap
+segments(                                                                       # integration boundaries
+c(a, c, b),                                                                     # horizontal starts
+0,                                                                              # vertical starts
+c(a, c, b),                                                                     # horizontal ends
+5 * dnorm(c(a, c, b), 0.5) + 1)                                                 # boundary heights
+lines(x, fx)                                                                    # continuous curve
+segments(-0.12, 0, 2.62, 0, lwd = 1)                                            # uniform x-axis
+segments(-0.12, 0, -0.12, 3.1, lwd = 1)                                         # vertical axis
+text(a, -0.17, TeX('$a$'), cex = 1.2)                                           # left bound label
+text(c, -0.17, TeX('$c$'), cex = 1.2)                                           # partition label
+text(b, -0.17, TeX('$b$'), cex = 1.2)                                           # right bound label
+text(0.5, 0.9, TeX('$\\int_{a}^{c} f(x)\\, dx$'))                               # first integral
+text(1.7, 0.9, TeX('$\\int_{c}^{b} f(x)\\, dx$'))                               # second integral
+dev.off()                                                                       # close PDF
 ```
 
 ![Additivität bestimmter Integrale][img107-4]{
@@ -618,7 +608,8 @@ for (idx in 1:2) {
     axes    = FALSE,
     xlab    = "",
     ylab    = "",
-    main    = TeX(ttl))
+    main    = "")                                                               # reserve title placement
+    title(main = TeX(ttl), line = 0.0)                                          # lower title to retain integral limits
     rect(
     head(pts,-1),
     0,
@@ -802,8 +793,10 @@ dann einen Punkt $\xi_h$ zwischen $x$ und $x+h$ mit
 \begin{equation}
 \frac{1}{h}\left(F(x+h) - F(x)\right) = \frac{1}{h}\int_x^{x+h} f(t)\,dt = f(\xi_h).
 \end{equation}
-Wegen $|\xi_h - x| \le |h|$ gilt $\xi_h \to x$ für $h \to 0$. Aus der Stetigkeit
-von $f$ folgt dann
+Für jedes hinreichend kleine $h \ne 0$ wählen wir einen solchen Punkt $\xi_h$
+und definieren $g(h) := \xi_h$. Wegen $|g(h)-x| = |\xi_h-x| \le |h|$ gilt
+$\lim_{h \to 0} g(h) = x$. Aus der Stetigkeit von $f$ in $x$ und
+@thm-grenzwertbildung-bei-stetigen-funktionen folgt dann
 \begin{equation}
 F'(x)
 := \lim_{h \to 0} \frac{1}{h}\left(F(x+h) - F(x)\right)
