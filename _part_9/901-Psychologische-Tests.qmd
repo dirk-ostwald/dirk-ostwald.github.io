@@ -976,6 +976,16 @@ Gesunde
 \endgroup
 ```
 
+::: {.content-visible when-format="html"}
+
+| Prozentrang | 10 | 20 | 25 | 30 | 35 | 40 | 45 | 50 | 55 | 60 | 65 | 70 | 75 | 80 | 85 | 90 | 95 | 99 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Depressive | 6 | 11 | 13 | 15 | 16 | 18 | 20 | 22 | 24 | 27 | 28 | 30 | 32 | 33 | 37 | 41 | 44 | 55 |
+| Gesunde | 0 | 1 | 2 | 3 | 3 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 12 | 13 | 17 | 23 | 34 |
+
+:::
+
+
 BDI-II-Summenscores für ausgewählte Prozentränge in einer Patientenstichprobe
 und bei Gesunden [@hautzinger2006, S. 29, Tabelle 11].
 
@@ -1024,15 +1034,19 @@ for (i in seq_len(n)) {
 stopifnot(all(rowSums(Y) == scores), all(Y >= 0 & Y <= 3))
 D       = data.frame(i = seq_len(n), Y, score = scores, check.names = FALSE)
 colnames(D) = c("$i$", paste0("$y_{i",1:m,"}$"), "$y_i$")
-cat("```{=latex}\n\\begingroup\n\\footnotesize\n\\setlength{\\tabcolsep}{2pt}\n",
-    "\\renewcommand{\\arraystretch}{1.4}\n",
-    "\\centering\n\\resizebox{0.96\\textwidth}{!}{%\n",
-    "\\begin{tabular}{@{}c|*{21}{c}|c@{}}\n\\hline\n", sep = "")
-cat("\\rule[-1.3ex]{0pt}{4ex}", paste(colnames(D), collapse = "\n& "), "\n\\\\\n\\hline\n", sep = "")
-for (i in seq_len(n)) {
-  cat(paste(D[i, ], collapse = "\n& "), "\n\\\\\n", sep = "")
+if (knitr::is_html_output()) {
+  print(knitr::kable(D, format = "pipe", escape = FALSE, align = "c", row.names = FALSE))
+} else {
+  cat("```{=latex}\n\\begingroup\n\\footnotesize\n\\setlength{\\tabcolsep}{2pt}\n",
+      "\\renewcommand{\\arraystretch}{1.4}\n",
+      "\\centering\n\\resizebox{0.96\\textwidth}{!}{%\n",
+      "\\begin{tabular}{@{}c|*{21}{c}|c@{}}\n\\hline\n", sep = "")
+  cat("\\rule[-1.3ex]{0pt}{4ex}", paste(colnames(D), collapse = "\n& "), "\n\\\\\n\\hline\n", sep = "")
+  for (i in seq_len(n)) {
+    cat(paste(D[i, ], collapse = "\n& "), "\n\\\\\n", sep = "")
+  }
+  cat("\\hline\n\\end{tabular}%\n}\n\\par\n\\endgroup\n```\n")
 }
-cat("\\hline\n\\end{tabular}%\n}\n\\par\n\\endgroup\n```\n")
 ```
 
 Basierend auf einem solchen Datensatz lassen sich zunächst eine Reihe
@@ -1097,6 +1111,20 @@ Empirische Standardabweichung von Item $j$
 \end{tabular}
 \endgroup
 ```
+
+::: {.content-visible when-format="html"}
+
+| Deskriptivstatistik | Bezeichnung | Formel |
+| --- | --- | --- |
+| Summe der Itemwerte von Testperson $i$ | Summenscore | $\displaystyle y_i=\sum_{j=1}^{m}y_{ij}$ |
+| Mittelwert der Summenscores | Mittelwert | $\displaystyle \bar{y}=\frac{1}{n}\sum_{i=1}^{n}y_i$ |
+| Empirische Standardabweichung der Summenscores | Standardabweichung | $\displaystyle s=\sqrt{\frac{1}{n-1}\sum_{i=1}^{n}(y_i-\bar{y})^2}$ |
+| Mittelwert von Item $j$ | Itemschwierigkeit | $\displaystyle \bar{y}_j=\frac{1}{n}\sum_{i=1}^{n}y_{ij}$ |
+| Empirische Varianz von Item $j$ | Itemvarianz | $\displaystyle s_j^2=\frac{1}{n-1}\sum_{i=1}^{n}(y_{ij}-\bar{y}_j)^2$ |
+| Empirische Standardabweichung von Item $j$ | Itemstandardabweichung | $\displaystyle s_j=\sqrt{s_j^2}$ |
+
+:::
+
 
 Standarddeskriptivstatistiken von Testrohwerten. Summenscores und
 itembezogene Maße der zentralen Tendenz und Variabilität.
@@ -1189,6 +1217,19 @@ Empirische Korrelation von Item $j$ und Summenscore
 \end{tabular}
 \endgroup
 ```
+
+::: {.content-visible when-format="html"}
+
+| Deskriptivstatistik | Bezeichnung | Formel |
+| --- | --- | --- |
+| Empirische Kovarianz von Item $j$ und Item $k$ | Itemkovarianz | $\displaystyle c_{jk}=\frac{1}{n-1}\sum_{i=1}^{n}(y_{ij}-\bar{y}_j)(y_{ik}-\bar{y}_k)$ |
+| Empirische Kovarianzmatrix | Kovarianzmatrix | $\displaystyle C=(c_{jk})_{j,k=1}^{m}= \begin{pmatrix} s_1^2 & c_{12} & \cdots & c_{1m} \\ c_{21} & s_2^2 & \cdots & c_{2m} \\ \vdots & \vdots & \ddots & \vdots \\ c_{m1} & c_{m2} & \cdots & s_m^2 \end{pmatrix}$ |
+| Empirische Korrelation von Item $j$ und Item $k$ | Itemkorrelation | $\displaystyle r_{jk}=\frac{c_{jk}}{s_js_k}$ |
+| Empirische Korrelationsmatrix | Korrelationsmatrix | $\displaystyle R=(r_{jk})_{j,k=1}^{m}= \begin{pmatrix} 1 & r_{12} & \cdots & r_{1m} \\ r_{21} & 1 & \cdots & r_{2m} \\ \vdots & \vdots & \ddots & \vdots \\ r_{m1} & r_{m2} & \cdots & 1 \end{pmatrix}$ |
+| Empirische Korrelation von Item $j$ und Summenscore | Unbereinigte Trennschärfe | $\displaystyle r_{j,y}=\frac{\sum_{i=1}^{n}(y_{ij}-\bar{y}_j)(y_i-\bar{y})}{\sqrt{\left(\sum_{i=1}^{n}(y_{ij}-\bar{y}_j)^2\right)\left(\sum_{i=1}^{n}(y_i-\bar{y})^2\right)}}$ |
+
+:::
+
 
 Standarddeskriptivstatistiken von Testrohwerten. Empirische Kovarianzen,
 Korrelationen und die zugehörigen Matrizen.

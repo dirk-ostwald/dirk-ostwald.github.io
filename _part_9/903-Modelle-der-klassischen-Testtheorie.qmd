@@ -141,10 +141,14 @@ Y = matrix(sample(10:50, n*m, replace = TRUE), nrow = n, ncol = m)
 D = as.data.frame(Y)
 colnames(D) = paste0("Testmessung ", 1:m)
 D = cbind(Person = 1:n, D)
-cat("\\begingroup\n\\footnotesize\n")
-print(knitr::kable(D, format = "latex", booktabs = TRUE, longtable = FALSE,
-                   align = "c", row.names = FALSE))
-cat("\n\\endgroup\n")
+if (knitr::is_html_output()) {
+  print(knitr::kable(D, format = "pipe", escape = FALSE, align = "c", row.names = FALSE))
+} else {
+  cat("\\begingroup\n\\footnotesize\n")
+  print(knitr::kable(D, format = "latex", booktabs = TRUE, longtable = FALSE,
+                     align = "c", row.names = FALSE))
+  cat("\n\\endgroup\n")
+}
 ```
 
 Die folgende Definition legt zunächst die Bedeutung des wahren Werts, des 
@@ -1898,6 +1902,20 @@ Parallel
 & $\mbb{V}(\tau_k)$
 \end{tabular}
 \endgroup
+
+::: {.content-visible when-format="html"}
+
+| Bezeichnung | $\mu \in \mbb{R}^m$ | $L \in \mbb{R}^{m \times 1}$ | $\Psi \in \mbb{R}^{m \times m}$ | $\tau_j = f(\tau_k)$ | $a_{jk}$ | $b_{jk}$ | $\mbb{V}(\tau_j)$ |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Essentiell kongenerisch | $\mu$ | $L$ | $\mbox{diag}(\psi_j)$ | $a_{jk} + b_{jk} \tau_k$ | $\mu_j-\frac{l_j\mu_k}{l_{k}}$ | $\frac{l_j}{l_{k}}$ | $b_{jk}^2\mbb{V}(\tau_k)$ |
+| Kongenerisch | $0_m$ | $L$ | $\mbox{diag}(\psi_j)$ | $b_{jk} \tau_k$ | - | $\frac{l_j}{l_{k}}$ | $b_{jk}^2\mbb{V}(\tau_k)$ |
+| Essentiell $\tau$-äquivalent | $\mu$ | $1_m$ | $\mbox{diag}(\psi_j)$ | $a_{jk} + \tau_k$ | $\mu_j-\mu_k$ | - | $\mbb{V}(\tau_k)$ |
+| $\tau$-äquivalent | $c\,1_m$ | $1_m$ | $\mbox{diag}(\psi_j)$ | $\tau_k$ | - | - | $\mbb{V}(\tau_k)$ |
+| Essentiell parallel | $\mu$ | $1_m$ | $\psi I_m$ | $a_{jk} + \tau_k$ | $\mu_j-\mu_k$ | - | $\mbb{V}(\tau_k)$ |
+| Parallel | $c\,1_m$ | $1_m$ | $\psi I_m$ | $\tau_k$ | - | - | $\mbb{V}(\tau_k)$ |
+
+:::
+
 
 Überblick über die Modelle kongenerischer Testmessungen: Restriktionen an den
 Mittelwertvektor $\mu$, den Faktorladungsvektor $L$ und die

@@ -17,4 +17,13 @@ local function convert(el)
   if el.t == 'RawBlock' then return pandoc.Para(content) end
   return content
 end
-return {{RawInline = repair_arraystretch, RawBlock = repair_arraystretch, Math = repair_arraystretch}, {RawInline = convert, RawBlock = convert}}
+
+-- Serve an image rather than a PDF viewer in HTML. The original PDF is
+-- retained for print; matching first-page PNGs are generated from the figures.
+local function html_pdf_image(el)
+  if FORMAT:match("html") and not el.src:match("^https?://") and el.src:match("%.pdf$") then
+    el.src = el.src:gsub("%.pdf$", "-web.png")
+  end
+  return el
+end
+return {{RawInline = repair_arraystretch, RawBlock = repair_arraystretch, Math = repair_arraystretch}, {RawInline = convert, RawBlock = convert}, {Image = html_pdf_image}}
